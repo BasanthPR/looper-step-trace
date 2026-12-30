@@ -1,5 +1,8 @@
 ## pool: a short request while long ones are outstanding
 
+**Not a test of the connection limit.** The short request was sent while the long ones were still being submitted,
+so it waited behind them. Kept as the record of a flawed design; pool_retest.jsonl is the corrected run.
+
 | run | long requests | connections | short: accepted after | short: answered after | long: median | long not yet read |
 |---|---|---|---|---|---|---|
 | 0 | 90 | shipped | 4.92 s | 5.37 s | 17.61 s | 90 |

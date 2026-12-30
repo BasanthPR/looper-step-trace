@@ -15,19 +15,25 @@ from looper_cookbook.episode_sessions.base import EpisodeSession, rollout
 from looper_cookbook.recipes.code_rl import tasks as deepcoder
 from looper_cookbook.recipes.code_rl.train import LEARNING_RATES, fitting
 from looper_sdk import SamplingParams
-from step_trace import data
+from step_trace import data, view
+from step_trace.future import Hoisting, needs_hoisting
 from step_trace.canary import metered, regrade, timed, unmetered
 from step_trace.lazy import LazyEnvironment
 from step_trace.record import Recorder, Traced
 from step_trace.summarize import summary
 from step_trace.vm import watch
 
-SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share")
+SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share", "future_imports")
 
 
 def on_demand(task):
     """The same task, with its tool's sandbox started at the first tool call."""
     return task if task.environment is None else dataclasses.replace(task, environment=LazyEnvironment.Config(task.environment, TOOLS))
+
+
+def hoisting(task):
+    """The same task, graded with any `from __future__` lines moved above the recipe's imports."""
+    return dataclasses.replace(task, verifier=Hoisting.Config(inner=task.verifier))
 
 
 def late(step, mode):
@@ -126,7 +132,8 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
         await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, **health)
         s = summary(recorder.trace(), limits=(1024,)); cost = spent(episodes); used += cost
         if state is not None: note(checkpoint=state.id, checkpoint_step=step + 1, checkpoint_tokens_used=used)
-        rows.append(dict(step=step + 1, on_demand=on, train_s=train_s, **health, last_stage=max(s["last_attempt_stages"], key=s["last_attempt_stages"].get), tokens_used=cost, **{k: v for k, v in s.items() if not isinstance(v, dict)}, instant=json.dumps(s["saved_if_instant_s"])))
+        hoisted = sum(needs_hoisting(messages) is not None for _, messages, _ in recorder.graded.values())   # would have failed unfixed
+        rows.append(dict(step=step + 1, future_imports=hoisted, on_demand=on, train_s=train_s, **health, last_stage=max(s["last_attempt_stages"], key=s["last_attempt_stages"].get), tokens_used=cost, **{k: v for k, v in s.items() if not isinstance(v, dict)}, instant=json.dumps(s["saved_if_instant_s"])))
         with open(out / "steps.csv", "w", newline="") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
         print(f"step {step + 1}:", ", ".join(f"{k} {rows[-1][k]:.2f}" if isinstance(rows[-1][k], float) else f"{k} {rows[-1][k]}" for k in SHOWN), flush=True)
     after, health = await measure(eval_tasks, greedy, sampler, at_once, *check) if rows or done else (before, health); used += spent(after) if rows or done else 0
@@ -134,6 +141,7 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
     change = 100 * (sum(e.reward for e in after) - sum(e.reward for e in before)) / len(before)
     note(change_points=round(change, 1), change_interval_95=interval([e.reward for e in after], [e.reward for e in before]))
     note(stopped=ended, steps=done + len(rows), tokens_used=used, solved_after=sum(e.reward for e in after), rewards_after=[e.reward for e in after], grading_after=health, newly_solved=wins, newly_failed=losses, p_value=sign_test(wins, losses))
+    view.write(out)
     print(json.dumps({k: v for k, v in report.items() if k != "settings" and not k.startswith("rewards")}), flush=True)
     return report
 
@@ -181,7 +189,7 @@ async def main():
     if not os.getenv("LOOPER_API_KEY"): raise SystemExit("Set LOOPER_API_KEY in your shell first.")
     formatter = message_formatter(args.model, AutoTokenizer.from_pretrained(args.model), enable_thinking=False)
     sandbox, room = DockerSandbox.Config(image=args.image, memory_mb=1024, cpus=1.0), args.max_episode_tokens - args.max_turn_tokens
-    make = lambda found: [deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens) for p in fitting(found, formatter, room=room)]
+    make = lambda found: [hoisting(deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens)) for p in fitting(found, formatter, room=room)]
     train = saved(Path("problems") / f"train-{args.problems}.json", lambda: data.problems("train", limit=args.problems))
     held = saved(Path("problems") / "livecodebench.json", lambda: data.problems("test", subsets=["lcbv5"]))
     leaked = set(data.leaks(train, held))     # no problem we train on may be one we measure on

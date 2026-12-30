@@ -152,6 +152,9 @@ def report(rows):
     lines = ["## pool: a short request while long ones are outstanding", "",
              "| run | long requests | connections | short: accepted after | short: answered after | long: median | long not yet read |",
              "|---|---|---|---|---|---|---|"]
+    if any(r["test"] == "pool" and "all_long_accepted_s" not in r for r in rows):
+        lines[2:2] = ["**Not a test of the connection limit.** The short request was sent while the long ones were still being submitted,",
+                      "so it waited behind them. Kept as the record of a flawed design; pool_retest.jsonl is the corrected run.", ""]
     lines += [f"| {r['order']} | {r['fill']} | {r['arm']} | {r['short_submit_s']} s | {r['short_total_s']} s | {r['long_median_done_s']} s | {r['long_unread']} |"
               for r in rows if r["test"] == "pool"]
     lines += ["", "## ladder: requests at once, 512-token answers", "",
