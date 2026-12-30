@@ -143,6 +143,47 @@ class Recipe(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()): report = asyncio.run(recipe.run(recipe.arguments(["--batch-size", "2", "--group-size", "4", *flags]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d), unwatched))
             rows = list(csv.DictReader((Path(d) / "steps.csv").read_text().splitlines())) if (Path(d) / "steps.csv").exists() else []
             return report, rows, sorted(p.name for p in Path(d).glob("step0*.json"))
+    def test_main_runs_from_flags_to_a_saved_checkpoint(self):
+        """main() itself, with stand-ins for Looper, Docker and the dataset. The other tests call run() and never reach it."""
+        import os, looper_sdk, transformers
+        from looper_cookbook.message_formatters import models
+        from looper_cookbook.sandboxes.docker import DockerSandbox
+        from looper_cookbook.sandboxes.local import LocalSandbox
+        trainer, sampler, formatter, built, waited = self.trainer, self.sampler, self.formatter, [], []
+        async def sampling(**_): return sampler
+        trainer.create_sampling_client = sampling
+        class Service:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *_): pass
+            async def create_training_client(self, config, timeout_s): return trainer
+            async def wait_checkpoint(self, id, timeout_s):
+                waited.append(id); return types.SimpleNamespace(state=types.SimpleNamespace(value="ready"))
+        class Client:
+            Runtime = looper_sdk.ServiceClient.Runtime
+            class Config:
+                def __init__(self, **_): pass
+                async def build(self, runtime=None): built.append(runtime); return Service()
+        problems = lambda split, **_: [recipe.deepcoder.Problem(question=f"{split} problem {i}", tests=(recipe.CodeTest(input="1", output="1"),)) for i in range(3)]
+        real = recipe.run
+        async def watchless(*args, **kwargs): return await real(*args, **kwargs, watching=unwatched)
+        async def one_second(_): return 1.0
+        argv = ["train.py", "--steps", "1", "--batch-size", "2", "--group-size", "4", "--problems", "3", "--eval-problems", "2", "--save-every", "1"]
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder), contextlib.redirect_stdout(out), \
+                patch.object(sys, "argv", argv), patch.dict(os.environ, LOOPER_API_KEY="stand-in"), \
+                patch.object(looper_sdk, "ServiceClient", Client), patch.object(recipe.data, "problems", problems), \
+                patch.object(recipe, "run", watchless), patch.object(recipe, "timed", one_second), \
+                patch.object(recipe, "metered", lambda *_: recipe.unmetered), \
+                patch.object(transformers.AutoTokenizer, "from_pretrained", lambda *a, **k: None), \
+                patch.object(models, "message_formatter", lambda *a, **k: formatter), \
+                patch.object(DockerSandbox, "Config", lambda **_: LocalSandbox.Config()):
+            asyncio.run(recipe.main())
+            report = json.loads(next(Path("runs").glob("*/report.json")).read_text())
+            page = next(Path("runs").glob("*/trace.html")).exists()
+        self.assertEqual((report["stopped"], report["steps"], page), ("finished", 1, True))
+        self.assertIn("checkpoint ready", out.getvalue()); self.assertEqual(len(waited), 1)
+        self.assertEqual(built[0].transport._pool._max_connections, 512)
+
     def test_trains_measures_and_records_every_step(self):
         report, rows, traces = self.go("--steps", "4")
         self.assertEqual((report["steps"], report["solved_before"], report["solved_after"], report["newly_solved"], report["stopped"]), (4, 0, 10, 10, "finished"))

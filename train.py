@@ -218,8 +218,8 @@ async def main():
         sampler = await trainer.create_sampling_client(max_seq_len=args.max_episode_tokens, max_concurrent_sequences=attempts, timeout_s=1200)
         idle = sorted([await timed(sandbox) for _ in range(3)])[1]
         await run(args, trainer, sampler, formatter, train_tasks, eval_tasks, Path("runs") / time.strftime("%m%d-%H%M%S"), load=metered(sandbox, idle), resumed=resumed, facts=facts)
-        saved = await (await trainer.save_state(f"code-rl-traced-{uuid4().hex[:8]}")).result(timeout_s=300)
-        print("checkpoint", (await service.wait_checkpoint(saved.id, timeout_s=900)).state.value)
+        state = await (await trainer.save_state(f"code-rl-traced-{uuid4().hex[:8]}")).result(timeout_s=300)
+        print("checkpoint", (await service.wait_checkpoint(state.id, timeout_s=900)).state.value)
 
 
 if __name__ == "__main__": asyncio.run(main())
