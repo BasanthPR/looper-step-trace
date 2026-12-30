@@ -10,4 +10,5 @@ Every paid run, in order. A forecast is committed before the run it is about, so
 | 4 | Is the 100-connection default the cause? | [forecast](../results/pool_forecast.md) | [what happened](../results/pool_what_happened.md) | Use a 512-connection pool |
 | 5 | What does each token limit lose? | | [lengths](../results/lengths.md) | Keep 2,048 for the trial |
 | 6 | Does the whole loop work? | | [two-step trial](../results/trial/README.md) | Fix cut-off answers before the long run |
-| 7 | Does stating the limit cut fewer answers off? | [forecast](../results/screen_forecast.md) | | |
+| 7 | Does stating the limit cut fewer answers off? | [forecast](../results/screen_forecast.md) | [comparison](../results/screen_compare.md) | Not by enough: stock prompt kept |
+| 8 | Which training problems can a group learn from? | [forecast](../results/screen_forecast.md) | | |

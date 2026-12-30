@@ -1,0 +1,2077 @@
+{
+ "at": "2026-12-29T18:37:08-0800",
+ "problems": [
+  236,
+  222,
+  25,
+  79,
+  111,
+  273,
+  102,
+  96,
+  247,
+  200,
+  265,
+  278,
+  282,
+  173,
+  159,
+  264,
+  227,
+  144,
+  252,
+  114,
+  283,
+  290,
+  266,
+  5
+ ],
+ "each": 4,
+ "arms": {
+  "stock": {
+   "attempts": 96,
+   "problems": 24,
+   "cut_off": 38,
+   "right": 40,
+   "mixed": 8,
+   "generated": 146375,
+   "right_per_million": 273
+  },
+  "limit_stated": {
+   "attempts": 96,
+   "problems": 24,
+   "cut_off": 31,
+   "right": 46,
+   "mixed": 13,
+   "generated": 117870,
+   "right_per_million": 390
+  }
+ },
+ "usd": 0.13329435999999997,
+ "attempts": [
+  {
+   "attempt": 54,
+   "task": 13,
+   "start": 0.09458837501006201,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    119,
+    119
+   ]
+  },
+  {
+   "attempt": 14,
+   "task": 3,
+   "start": 0.032460458984132856,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    126,
+    106
+   ]
+  },
+  {
+   "attempt": 12,
+   "task": 3,
+   "start": 0.030334584007505327,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    140,
+    120
+   ]
+  },
+  {
+   "attempt": 52,
+   "task": 13,
+   "start": 0.09287375002168119,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    226,
+    129
+   ]
+  },
+  {
+   "attempt": 49,
+   "task": 12,
+   "start": 0.08962637500371784,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    156,
+    183
+   ]
+  },
+  {
+   "attempt": 53,
+   "task": 13,
+   "start": 0.09369541698833928,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    193,
+    197
+   ]
+  },
+  {
+   "attempt": 55,
+   "task": 13,
+   "start": 0.09552812500623986,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    138,
+    168
+   ]
+  },
+  {
+   "attempt": 24,
+   "task": 6,
+   "start": 0.04569716699188575,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    264,
+    187
+   ]
+  },
+  {
+   "attempt": 13,
+   "task": 3,
+   "start": 0.031360500026494265,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    379,
+    129
+   ]
+  },
+  {
+   "attempt": 31,
+   "task": 7,
+   "start": 0.05807558400556445,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    386,
+    236
+   ]
+  },
+  {
+   "attempt": 46,
+   "task": 11,
+   "start": 0.08468824997544289,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    317,
+    328
+   ]
+  },
+  {
+   "attempt": 30,
+   "task": 7,
+   "start": 0.05572662502527237,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    370,
+    176
+   ]
+  },
+  {
+   "attempt": 11,
+   "task": 2,
+   "start": 0.029330999997910112,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    594,
+    139
+   ]
+  },
+  {
+   "attempt": 28,
+   "task": 7,
+   "start": 0.05184537498280406,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    414,
+    323
+   ]
+  },
+  {
+   "attempt": 51,
+   "task": 12,
+   "start": 0.09201883402420208,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    563,
+    287
+   ]
+  },
+  {
+   "attempt": 7,
+   "task": 1,
+   "start": 0.024648374994285405,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    564,
+    255
+   ]
+  },
+  {
+   "attempt": 40,
+   "task": 10,
+   "start": 0.07549945899518207,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    394,
+    391
+   ]
+  },
+  {
+   "attempt": 48,
+   "task": 12,
+   "start": 0.08815637498628348,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    558,
+    454
+   ]
+  },
+  {
+   "attempt": 29,
+   "task": 7,
+   "start": 0.05347583402181044,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    661,
+    231
+   ]
+  },
+  {
+   "attempt": 50,
+   "task": 12,
+   "start": 0.09072429197840393,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    657,
+    231
+   ]
+  },
+  {
+   "attempt": 10,
+   "task": 2,
+   "start": 0.028338917007204145,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    751,
+    108
+   ]
+  },
+  {
+   "attempt": 62,
+   "task": 15,
+   "start": 0.10433841700432822,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    562,
+    580
+   ]
+  },
+  {
+   "attempt": 25,
+   "task": 6,
+   "start": 0.047145708987955004,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    412,
+    705
+   ]
+  },
+  {
+   "attempt": 47,
+   "task": 11,
+   "start": 0.0865749170188792,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    851,
+    410
+   ]
+  },
+  {
+   "attempt": 27,
+   "task": 6,
+   "start": 0.05038379202596843,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1007,
+    229
+   ]
+  },
+  {
+   "attempt": 42,
+   "task": 10,
+   "start": 0.07848370901774615,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    892,
+    390
+   ]
+  },
+  {
+   "attempt": 45,
+   "task": 11,
+   "start": 0.08303179201902822,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1080,
+    278
+   ]
+  },
+  {
+   "attempt": 41,
+   "task": 10,
+   "start": 0.07690400001592934,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1158,
+    283
+   ]
+  },
+  {
+   "attempt": 15,
+   "task": 3,
+   "start": 0.03348883398575708,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1378,
+    105
+   ]
+  },
+  {
+   "attempt": 43,
+   "task": 10,
+   "start": 0.07993579201865941,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1611
+   ]
+  },
+  {
+   "attempt": 5,
+   "task": 1,
+   "start": 0.02224229200510308,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1267,
+    328
+   ]
+  },
+  {
+   "attempt": 26,
+   "task": 6,
+   "start": 0.048463292012456805,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1421,
+    249
+   ]
+  },
+  {
+   "attempt": 1,
+   "task": 0,
+   "start": 0.01640933402813971,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1486,
+    233
+   ]
+  },
+  {
+   "attempt": 37,
+   "task": 9,
+   "start": 0.06756637501530349,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 21,
+   "task": 5,
+   "start": 0.041994749975856394,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 6,
+   "task": 1,
+   "start": 0.023245416989084333,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 9,
+   "task": 2,
+   "start": 0.027186458988580853,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 17,
+   "task": 4,
+   "start": 0.03711012500571087,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 18,
+   "task": 4,
+   "start": 0.03836995898745954,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 8,
+   "task": 2,
+   "start": 0.025999250006861985,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 39,
+   "task": 9,
+   "start": 0.07359312498010695,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 44,
+   "task": 11,
+   "start": 0.08152416697703302,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 23,
+   "task": 5,
+   "start": 0.04451350000454113,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 33,
+   "task": 8,
+   "start": 0.06184137501986697,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 16,
+   "task": 4,
+   "start": 0.03449979197466746,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 58,
+   "task": 14,
+   "start": 0.09870687499642372,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 61,
+   "task": 15,
+   "start": 0.10306074999971315,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1048,
+    824
+   ]
+  },
+  {
+   "attempt": 19,
+   "task": 4,
+   "start": 0.039563917031046,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1648,
+    219
+   ]
+  },
+  {
+   "attempt": 32,
+   "task": 8,
+   "start": 0.06009420898044482,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 22,
+   "task": 5,
+   "start": 0.04316795902559534,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 57,
+   "task": 14,
+   "start": 0.09752900002058595,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 2,
+   "task": 0,
+   "start": 0.01819324999814853,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 35,
+   "task": 8,
+   "start": 0.06529175001196563,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 59,
+   "task": 14,
+   "start": 0.09967166697606444,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 34,
+   "task": 8,
+   "start": 0.06386416702298447,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 36,
+   "task": 9,
+   "start": 0.0665395840187557,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 60,
+   "task": 15,
+   "start": 0.10063975001685321,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 38,
+   "task": 9,
+   "start": 0.06868675001896918,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 63,
+   "task": 15,
+   "start": 0.10542066697962582,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 20,
+   "task": 5,
+   "start": 0.040724958991631866,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1750,
+    326
+   ]
+  },
+  {
+   "attempt": 4,
+   "task": 1,
+   "start": 0.021075917000416666,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1852,
+    428
+   ]
+  },
+  {
+   "attempt": 56,
+   "task": 14,
+   "start": 0.0963703750167042,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    1183,
+    2048
+   ]
+  },
+  {
+   "attempt": 3,
+   "task": 0,
+   "start": 0.019766875018831342,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    1416,
+    2048
+   ]
+  },
+  {
+   "attempt": 0,
+   "task": 0,
+   "start": 0.0031391250086016953,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1451,
+    2048
+   ]
+  },
+  {
+   "attempt": 39,
+   "task": 25,
+   "start": 0.3465066659846343,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    125
+   ]
+  },
+  {
+   "attempt": 15,
+   "task": 19,
+   "start": 0.131437832955271,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    264
+   ]
+  },
+  {
+   "attempt": 38,
+   "task": 25,
+   "start": 0.3391360829700716,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    146
+   ]
+  },
+  {
+   "attempt": 37,
+   "task": 25,
+   "start": 0.33171599998604506,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    81
+   ]
+  },
+  {
+   "attempt": 49,
+   "task": 28,
+   "start": 0.4282426660065539,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    298
+   ]
+  },
+  {
+   "attempt": 36,
+   "task": 25,
+   "start": 0.32283383299363777,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    129,
+    107
+   ]
+  },
+  {
+   "attempt": 35,
+   "task": 24,
+   "start": 0.31394416600232944,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    156,
+    136
+   ]
+  },
+  {
+   "attempt": 12,
+   "task": 19,
+   "start": 0.10732479096623138,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    207,
+    251
+   ]
+  },
+  {
+   "attempt": 13,
+   "task": 19,
+   "start": 0.11347404099069536,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    211,
+    269
+   ]
+  },
+  {
+   "attempt": 50,
+   "task": 28,
+   "start": 0.43581599998287857,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    158,
+    201
+   ]
+  },
+  {
+   "attempt": 46,
+   "task": 27,
+   "start": 0.4030309579684399,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    249,
+    181
+   ]
+  },
+  {
+   "attempt": 8,
+   "task": 18,
+   "start": 0.07572370796697214,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    249,
+    249
+   ]
+  },
+  {
+   "attempt": 11,
+   "task": 18,
+   "start": 0.09858958300901577,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    296,
+    245
+   ]
+  },
+  {
+   "attempt": 9,
+   "task": 18,
+   "start": 0.08272420795401558,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    170,
+    411
+   ]
+  },
+  {
+   "attempt": 33,
+   "task": 24,
+   "start": 0.29857895796885714,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    681
+   ]
+  },
+  {
+   "attempt": 55,
+   "task": 29,
+   "start": 0.47501916595501825,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    220,
+    276
+   ]
+  },
+  {
+   "attempt": 5,
+   "task": 17,
+   "start": 0.05640329100424424,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    431,
+    380
+   ]
+  },
+  {
+   "attempt": 14,
+   "task": 19,
+   "start": 0.12100804096553475,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    505,
+    280
+   ]
+  },
+  {
+   "attempt": 10,
+   "task": 18,
+   "start": 0.09041191596770659,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    544,
+    299
+   ]
+  },
+  {
+   "attempt": 34,
+   "task": 24,
+   "start": 0.30623720795847476,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    434,
+    91
+   ]
+  },
+  {
+   "attempt": 32,
+   "task": 24,
+   "start": 0.2882366660051048,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    709,
+    90
+   ]
+  },
+  {
+   "attempt": 60,
+   "task": 31,
+   "start": 0.5155945830047131,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    600,
+    257
+   ]
+  },
+  {
+   "attempt": 24,
+   "task": 22,
+   "start": 0.21754129097098485,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1218
+   ]
+  },
+  {
+   "attempt": 63,
+   "task": 31,
+   "start": 0.5377551660058089,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    525,
+    405
+   ]
+  },
+  {
+   "attempt": 56,
+   "task": 30,
+   "start": 0.4845786659861915,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    508,
+    511
+   ]
+  },
+  {
+   "attempt": 57,
+   "task": 30,
+   "start": 0.4917334159836173,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    694,
+    266
+   ]
+  },
+  {
+   "attempt": 52,
+   "task": 29,
+   "start": 0.4529329999932088,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    272,
+    569
+   ]
+  },
+  {
+   "attempt": 7,
+   "task": 17,
+   "start": 0.06869604100938886,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1247
+   ]
+  },
+  {
+   "attempt": 0,
+   "task": 16,
+   "start": 0.0160126659902744,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1004,
+    397
+   ]
+  },
+  {
+   "attempt": 45,
+   "task": 27,
+   "start": 0.3964309580042027,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    178,
+    953
+   ]
+  },
+  {
+   "attempt": 62,
+   "task": 31,
+   "start": 0.529920624976512,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    697,
+    444
+   ]
+  },
+  {
+   "attempt": 61,
+   "task": 31,
+   "start": 0.5220976659911685,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    705,
+    443
+   ]
+  },
+  {
+   "attempt": 48,
+   "task": 28,
+   "start": 0.42049754096660763,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    196,
+    1166
+   ]
+  },
+  {
+   "attempt": 54,
+   "task": 29,
+   "start": 0.46673229098087177,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1326,
+    176
+   ]
+  },
+  {
+   "attempt": 3,
+   "task": 16,
+   "start": 0.03881412500049919,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 26,
+   "task": 22,
+   "start": 0.23758304095827043,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 44,
+   "task": 27,
+   "start": 0.3897007079795003,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 23,
+   "task": 21,
+   "start": 0.20628412498626858,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 18,
+   "task": 20,
+   "start": 0.1606444579665549,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 19,
+   "task": 20,
+   "start": 0.16852687497157604,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 30,
+   "task": 23,
+   "start": 0.2726852080086246,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 22,
+   "task": 21,
+   "start": 0.19357837497955188,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 27,
+   "task": 22,
+   "start": 0.2470375410048291,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 17,
+   "task": 20,
+   "start": 0.15210279100574553,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 42,
+   "task": 26,
+   "start": 0.3721669999649748,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 29,
+   "task": 23,
+   "start": 0.26485141599550843,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 21,
+   "task": 21,
+   "start": 0.18477220798376948,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 28,
+   "task": 23,
+   "start": 0.25550991599448025,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 51,
+   "task": 28,
+   "start": 0.4466079580015503,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 47,
+   "task": 27,
+   "start": 0.41208441596245393,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 58,
+   "task": 30,
+   "start": 0.49915549997240305,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 53,
+   "task": 29,
+   "start": 0.45937654096633196,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 31,
+   "task": 23,
+   "start": 0.2805647909990512,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 16,
+   "task": 20,
+   "start": 0.14237454097019508,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 59,
+   "task": 30,
+   "start": 0.5073859159601852,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 43,
+   "task": 26,
+   "start": 0.38041504099965096,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 1,
+   "task": 16,
+   "start": 0.023889874981250614,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1661,
+    467
+   ]
+  },
+  {
+   "attempt": 2,
+   "task": 16,
+   "start": 0.029322707967367023,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1351,
+    935
+   ]
+  },
+  {
+   "attempt": 20,
+   "task": 21,
+   "start": 0.17720920796273276,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    238,
+    2048
+   ]
+  },
+  {
+   "attempt": 40,
+   "task": 26,
+   "start": 0.3565274159773253,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1895,
+    505
+   ]
+  },
+  {
+   "attempt": 4,
+   "task": 17,
+   "start": 0.04423962498549372,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    714,
+    2048
+   ]
+  },
+  {
+   "attempt": 25,
+   "task": 22,
+   "start": 0.22968895797384903,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1641,
+    958
+   ]
+  },
+  {
+   "attempt": 6,
+   "task": 17,
+   "start": 0.06302662496455014,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    989,
+    1805
+   ]
+  },
+  {
+   "attempt": 41,
+   "task": 26,
+   "start": 0.36493908299598843,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    1267,
+    2012
+   ]
+  },
+  {
+   "attempt": 37,
+   "task": 41,
+   "start": 0.3121060829726048,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    76
+   ]
+  },
+  {
+   "attempt": 38,
+   "task": 41,
+   "start": 0.32020158297382295,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    98
+   ]
+  },
+  {
+   "attempt": 39,
+   "task": 41,
+   "start": 0.33357791701564565,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    123
+   ]
+  },
+  {
+   "attempt": 53,
+   "task": 45,
+   "start": 0.4464142500073649,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    134
+   ]
+  },
+  {
+   "attempt": 52,
+   "task": 45,
+   "start": 0.4396909999777563,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    65
+   ]
+  },
+  {
+   "attempt": 4,
+   "task": 33,
+   "start": 0.03459308296442032,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    341
+   ]
+  },
+  {
+   "attempt": 36,
+   "task": 41,
+   "start": 0.3003418329753913,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    67
+   ]
+  },
+  {
+   "attempt": 33,
+   "task": 40,
+   "start": 0.27044812496751547,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    121
+   ]
+  },
+  {
+   "attempt": 34,
+   "task": 40,
+   "start": 0.28298083296976984,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    89,
+    69
+   ]
+  },
+  {
+   "attempt": 44,
+   "task": 43,
+   "start": 0.3763007500092499,
+   "reward": 0.0,
+   "stop": "answer",
+   "turn_tokens": [
+    158,
+    109
+   ]
+  },
+  {
+   "attempt": 54,
+   "task": 45,
+   "start": 0.45526374998735264,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    247
+   ]
+  },
+  {
+   "attempt": 6,
+   "task": 33,
+   "start": 0.05286829196847975,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    474
+   ]
+  },
+  {
+   "attempt": 7,
+   "task": 33,
+   "start": 0.05870933301048353,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    326,
+    46
+   ]
+  },
+  {
+   "attempt": 55,
+   "task": 45,
+   "start": 0.46520137501647696,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    109,
+    65
+   ]
+  },
+  {
+   "attempt": 3,
+   "task": 32,
+   "start": 0.030153999978210777,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    548
+   ]
+  },
+  {
+   "attempt": 35,
+   "task": 40,
+   "start": 0.29216104198712856,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    395
+   ]
+  },
+  {
+   "attempt": 5,
+   "task": 33,
+   "start": 0.04587495798477903,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    439,
+    39
+   ]
+  },
+  {
+   "attempt": 21,
+   "task": 37,
+   "start": 0.16838891699444503,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    222,
+    202
+   ]
+  },
+  {
+   "attempt": 16,
+   "task": 36,
+   "start": 0.13231229200027883,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    639
+   ]
+  },
+  {
+   "attempt": 51,
+   "task": 44,
+   "start": 0.430731458007358,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    359,
+    87
+   ]
+  },
+  {
+   "attempt": 2,
+   "task": 32,
+   "start": 0.02211745799286291,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    599,
+    46
+   ]
+  },
+  {
+   "attempt": 45,
+   "task": 43,
+   "start": 0.38420466700335965,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    424
+   ]
+  },
+  {
+   "attempt": 49,
+   "task": 44,
+   "start": 0.41347174998372793,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    440,
+    78
+   ]
+  },
+  {
+   "attempt": 48,
+   "task": 44,
+   "start": 0.4070897079654969,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    485,
+    88
+   ]
+  },
+  {
+   "attempt": 1,
+   "task": 32,
+   "start": 0.017736957990564406,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    594,
+    47
+   ]
+  },
+  {
+   "attempt": 40,
+   "task": 42,
+   "start": 0.3437589579843916,
+   "reward": 1.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    223,
+    411
+   ]
+  },
+  {
+   "attempt": 50,
+   "task": 44,
+   "start": 0.4199024169938639,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    618,
+    80
+   ]
+  },
+  {
+   "attempt": 47,
+   "task": 43,
+   "start": 0.3986603749799542,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    685,
+    153
+   ]
+  },
+  {
+   "attempt": 43,
+   "task": 42,
+   "start": 0.3676157079753466,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    901,
+    119
+   ]
+  },
+  {
+   "attempt": 0,
+   "task": 32,
+   "start": 0.011580207967199385,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1339
+   ]
+  },
+  {
+   "attempt": 46,
+   "task": 43,
+   "start": 0.39112799998838454,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    857,
+    221
+   ]
+  },
+  {
+   "attempt": 42,
+   "task": 42,
+   "start": 0.3603152499999851,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1007,
+    93
+   ]
+  },
+  {
+   "attempt": 23,
+   "task": 37,
+   "start": 0.18752779200440273,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1004,
+    283
+   ]
+  },
+  {
+   "attempt": 41,
+   "task": 42,
+   "start": 0.35300908295903355,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    993,
+    116
+   ]
+  },
+  {
+   "attempt": 32,
+   "task": 40,
+   "start": 0.2611729169730097,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1146,
+    151
+   ]
+  },
+  {
+   "attempt": 31,
+   "task": 39,
+   "start": 0.25491504196543247,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    655,
+    521
+   ]
+  },
+  {
+   "attempt": 18,
+   "task": 36,
+   "start": 0.14771279197884724,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1207,
+    227
+   ]
+  },
+  {
+   "attempt": 17,
+   "task": 36,
+   "start": 0.14124770800117403,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1397,
+    371
+   ]
+  },
+  {
+   "attempt": 15,
+   "task": 35,
+   "start": 0.12391049996949732,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 13,
+   "task": 35,
+   "start": 0.10367904196027666,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 9,
+   "task": 34,
+   "start": 0.07240937498863786,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 14,
+   "task": 35,
+   "start": 0.11556424997979775,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 11,
+   "task": 34,
+   "start": 0.08930499997222796,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 25,
+   "task": 38,
+   "start": 0.2060632499633357,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 30,
+   "task": 39,
+   "start": 0.24631633301032707,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    854,
+    510
+   ]
+  },
+  {
+   "attempt": 27,
+   "task": 38,
+   "start": 0.2222476250026375,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 12,
+   "task": 35,
+   "start": 0.09774237498641014,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 8,
+   "task": 34,
+   "start": 0.06478754198178649,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 10,
+   "task": 34,
+   "start": 0.08090758300386369,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 20,
+   "task": 37,
+   "start": 0.1627449169754982,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1406,
+    382
+   ]
+  },
+  {
+   "attempt": 60,
+   "task": 47,
+   "start": 0.5052775419899262,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 59,
+   "task": 46,
+   "start": 0.497891333012376,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 58,
+   "task": 46,
+   "start": 0.49001100001623854,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 63,
+   "task": 47,
+   "start": 0.5279499170137569,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 56,
+   "task": 46,
+   "start": 0.47265866701491177,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 57,
+   "task": 46,
+   "start": 0.47971491696080193,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 61,
+   "task": 47,
+   "start": 0.512400167004671,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 62,
+   "task": 47,
+   "start": 0.5202158329775557,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    2048
+   ]
+  },
+  {
+   "attempt": 19,
+   "task": 36,
+   "start": 0.15489366697147489,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1944,
+    128
+   ]
+  },
+  {
+   "attempt": 28,
+   "task": 39,
+   "start": 0.23163054196629673,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    1210,
+    649
+   ]
+  },
+  {
+   "attempt": 29,
+   "task": 39,
+   "start": 0.23844908300088719,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    927,
+    1451
+   ]
+  },
+  {
+   "attempt": 22,
+   "task": 37,
+   "start": 0.17637912498321384,
+   "reward": 1.0,
+   "stop": "answer",
+   "turn_tokens": [
+    2029,
+    349
+   ]
+  },
+  {
+   "attempt": 26,
+   "task": 38,
+   "start": 0.2115785829955712,
+   "reward": 0.0,
+   "stop": "max_turns",
+   "turn_tokens": [
+    800,
+    1743
+   ]
+  },
+  {
+   "attempt": 24,
+   "task": 38,
+   "start": 0.19654791697394103,
+   "reward": 0.0,
+   "stop": "max_turn_tokens",
+   "turn_tokens": [
+    826,
+    2048
+   ]
+  }
+ ]
+}
