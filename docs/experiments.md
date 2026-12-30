@@ -1,0 +1,13 @@
+# Experiment log
+
+Every paid run, in order. A forecast is committed before the run it is about, so the git history shows which came first.
+
+| # | Question | Forecast | Result | What was decided |
+|---|---|---|---|---|
+| 1 | What does Looper charge? | | [prices](../results/prices.md) | Budget by tokens; training price found later on the Billing page |
+| 2 | How does the sampler behave under load? | [forecast](../results/sampler_forecast.md) | [sampler](../results/sampler.md) | First design was flawed and is marked as such |
+| 3 | What happens at a steady arrival rate? | [forecast](../results/steady_forecast.md) | [what happened](../results/steady_what_happened.md) | Accepting requests was the slow part; my forecast was wrong |
+| 4 | Is the 100-connection default the cause? | [forecast](../results/pool_forecast.md) | [what happened](../results/pool_what_happened.md) | Use a 512-connection pool |
+| 5 | What does each token limit lose? | | [lengths](../results/lengths.md) | Keep 2,048 for the trial |
+| 6 | Does the whole loop work? | | [two-step trial](../results/trial/README.md) | Fix cut-off answers before the long run |
+| 7 | Does stating the limit cut fewer answers off? | [forecast](../results/screen_forecast.md) | | |

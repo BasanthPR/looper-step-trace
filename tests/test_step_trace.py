@@ -184,6 +184,36 @@ class Recipe(unittest.TestCase):
         self.assertIn("checkpoint ready", out.getvalue()); self.assertEqual(len(waited), 1)
         self.assertEqual(built[0].transport._pool._max_connections, 512)
 
+    def test_states_the_limit_and_trains_on_a_chosen_file(self):
+        """--state-limit reaches training and both measurements; --train-file replaces the downloaded training problems."""
+        import os, looper_sdk, transformers
+        from looper_cookbook.message_formatters import models
+        from looper_cookbook.sandboxes.docker import DockerSandbox
+        from looper_cookbook.sandboxes.local import LocalSandbox
+        asked = []
+        class Stop(Exception): pass
+        class Client:
+            Runtime = looper_sdk.ServiceClient.Runtime
+            class Config:
+                def __init__(self, **_): pass
+                async def build(self, runtime=None): raise Stop
+        problem = lambda words: recipe.deepcoder.Problem(question=words, tests=(recipe.CodeTest(input="1", output="1"),))
+        def fitting(problems, formatter, *, room):
+            asked.append([p.question for p in problems]); return problems
+        argv = ["train.py", "--state-limit", "--train-file", "chosen.json", "--eval-problems", "1"]
+        with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder), contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(sys, "argv", argv), patch.dict(os.environ, LOOPER_API_KEY="stand-in"), \
+                patch.object(looper_sdk, "ServiceClient", Client), patch.object(recipe, "fitting", fitting), \
+                patch.object(recipe.data, "problems", lambda split, **_: [problem("held out question")]), \
+                patch.object(transformers.AutoTokenizer, "from_pretrained", lambda *a, **k: None), \
+                patch.object(models, "message_formatter", lambda *a, **k: self.formatter), \
+                patch.object(DockerSandbox, "Config", lambda **_: LocalSandbox.Config()):
+            Path("chosen.json").write_text(json.dumps([dataclasses.asdict(problem("chosen training question"))]))
+            with self.assertRaises(Stop): asyncio.run(recipe.main())
+        self.assertEqual([len(a) for a in asked], [1, 1])
+        self.assertTrue(asked[0][0].startswith("chosen training question") and asked[1][0].startswith("held out question"))
+        self.assertTrue(all("cut off at 2,048 tokens" in a[0] for a in asked))
+
     def test_trains_measures_and_records_every_step(self):
         report, rows, traces = self.go("--steps", "4")
         self.assertEqual((report["steps"], report["solved_before"], report["solved_after"], report["newly_solved"], report["stopped"]), (4, 0, 10, 10, "finished"))

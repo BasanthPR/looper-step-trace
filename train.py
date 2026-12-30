@@ -21,6 +21,7 @@ from step_trace.connections import roomy
 from step_trace.future import Hoisting, needs_hoisting
 from step_trace.canary import metered, regrade, timed, unmetered
 from step_trace.lazy import LazyEnvironment
+from step_trace.prompt import stating_limit
 from step_trace.record import Recorder, Traced
 from step_trace.summarize import summary
 from step_trace.vm import watch
@@ -67,14 +68,14 @@ def interval(after, before, draws=10_000, seed=0):
 
 
 # What must be the same for a resumed run to continue the one it saved.
-SAME = ("model", "batch_size", "group_size", "seed", "problems", "eval_problems", "max_turn_tokens", "max_episode_tokens", "loss", "length_penalty")
+SAME = ("model", "batch_size", "group_size", "seed", "problems", "eval_problems", "max_turn_tokens", "max_episode_tokens", "loss", "length_penalty", "state_limit", "train_file")
 
 
 def resumption(run_dir, args):
     """The report of an earlier run that saved a checkpoint, checked against these settings."""
     old = json.loads((Path(run_dir) / "report.json").read_text())
     if "checkpoint" not in old: raise SystemExit(f"{run_dir} saved no checkpoint to resume from.")
-    changed = [k for k in SAME if old["settings"][k] != str(getattr(args, k))]
+    changed = [k for k in SAME if old["settings"].get(k, str(getattr(args, k))) != str(getattr(args, k))]
     if changed: raise SystemExit(f"Cannot resume with different {', '.join(changed)}.")
     return old
 
@@ -173,6 +174,8 @@ def arguments(given=None):
     cli.add_argument("--save-every", type=int, default=5, help="steps between saved checkpoints")
     cli.add_argument("--loss", choices=("grpo", "dapo", "dr-grpo"), default="grpo", help="one published change to the loss at a time")
     cli.add_argument("--length-penalty", type=float, default=0.0, help="largest penalty for a turn near the length limit (DAPO); 0 is off")
+    cli.add_argument("--state-limit", action="store_true", help="tell the model that a reply longer than --max-turn-tokens is cut off, in training and in both measurements")
+    cli.add_argument("--train-file", help="train on the problems in this file (lab.screen select writes one) instead of downloading the three subsets")
     cli.add_argument("--resume", help="a runs/ directory whose last checkpoint to continue from")
     cli.add_argument("--graders", type=int, default=8, help="sandboxes that run tests at once; match the Docker machine's CPUs, 0 is no limit")
     cli.add_argument("--canary-slowdown", type=float, default=1.5, help="grade zeros again after a rollout in which the canary slowed past this")
@@ -202,8 +205,10 @@ async def main():
     if not os.getenv("LOOPER_API_KEY"): raise SystemExit("Set LOOPER_API_KEY in your shell first.")
     formatter = message_formatter(args.model, AutoTokenizer.from_pretrained(args.model), enable_thinking=False)
     sandbox, room = DockerSandbox.Config(image=args.image, memory_mb=1024, cpus=1.0), args.max_episode_tokens - args.max_turn_tokens
-    make = lambda found: [hoisting(deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens)) for p in fitting(found, formatter, room=room)]
-    train = saved(Path("problems") / f"train-{args.problems}.json", lambda: data.problems("train", limit=args.problems))
+    ask = (lambda p: stating_limit(p, args.max_turn_tokens)) if args.state_limit else (lambda p: p)
+    make = lambda found: [hoisting(deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens)) for p in fitting([ask(p) for p in found], formatter, room=room)]
+    if args.train_file and not Path(args.train_file).exists(): raise SystemExit(f"{args.train_file} is missing: run lab.screen select first.")
+    train = saved(Path(args.train_file or f"problems/train-{args.problems}.json"), lambda: data.problems("train", limit=args.problems))
     held = saved(Path("problems") / "livecodebench.json", lambda: data.problems("test", subsets=["lcbv5"]))
     leaked = set(data.leaks(train, held))     # no problem we train on may be one we measure on
     print(f"{len(leaked)} training problems repeat a held-out one and are left out", flush=True)
