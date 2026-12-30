@@ -3,21 +3,23 @@
 Wrap a batch's tasks in Traced and pass them to the cookbook's own rollout(). Spans use a monotonic clock, stay in
 memory, and are written once at the end, so recording does not hold up the event loop that sends Looper's heartbeat.
 
-Stages: environment (the tool's sandbox starts), submit (the request is accepted), sample (from the request until its
+Stages: grade_wait (for a free grader, when their number is limited), environment (the tool's sandbox starts), submit (the request is accepted), sample (from the request until its
 result is back, so it covers queueing, network and GPU time, which a client cannot tell apart), tool, verify (starting
 the grader's sandbox, its tests and its removal), cleanup (the tool's sandbox is removed).
 
 A sampler that can look inside itself may add queue, prefill and decode spans: its operation carries them as `server_spans`,
 on this machine's monotonic clock. Looper reports token counts instead, prefix-cache hits included; call usage() for them.
 """
-import asyncio, dataclasses, itertools, json, time
+import asyncio, contextlib, dataclasses, itertools, json, time
 from contextlib import contextmanager
 from looper_cookbook.environments.base import Environment
 from looper_cookbook.verifiers.base import Verifier
 
 class Recorder:
-    def __init__(self):
+    def __init__(self, graders=None):
         self.spans, self.attempts, self.vm, self.operations, self.tokens = [], [], [], [], {}
+        self.gate = asyncio.Semaphore(graders) if graders else None   # how many sandboxes may run tests at once
+        self.graded, self.attempt_of = {}, {}   # kept in memory only, to grade again
         self._ids, self._zero = itertools.count(), time.monotonic()
     def now(self): return time.monotonic() - self._zero
     def add(self, attempt, stage, start, end): self.spans.append(dict(attempt=attempt, stage=stage, start=start, end=end))
@@ -26,6 +28,13 @@ class Recorder:
         start = self.now()
         try: yield
         finally: self.add(attempt, stage, start, self.now())
+    @contextlib.asynccontextmanager
+    async def turn(self, attempt):
+        """A free grader for this attempt's tests."""
+        if self.gate is None: yield; return
+        with self.span(attempt, "grade_wait"): await self.gate.acquire()
+        try: yield
+        finally: self.gate.release()
     async def usage(self):
         """Asks the sampler what each request cost. One small call a request, so make it after the rollout, not during it."""
         read = await asyncio.gather(*(op.usage() for op in self.operations if hasattr(op, "usage")), return_exceptions=True)
@@ -50,6 +59,7 @@ class _Session:
     async def __aexit__(self, *_): await self.close()
     async def run(self, client):
         episode = await self.inner.run(_Sampler(client, self.r, self.me))
+        self.r.attempt_of[id(episode)] = self.me
         self.r.attempts.append(dict(attempt=self.me, task=self.name, start=self.began, reward=episode.reward, stop=str(episode.stop_reason.value),
                                     turn_tokens=[len(t.sequence.token_ids) for t in episode.turns]))
         return episode
@@ -85,16 +95,20 @@ class _Environment(Environment):
     def sandbox(self): return self.inner.sandbox
     async def execute(self, action): return await self.inner.execute(action)
     async def step(self, action):
-        with self.r.span(self.me, "tool"): return await self.inner.step(action)
+        async with self.r.turn(self.me):
+            with self.r.span(self.me, "tool"): return await self.inner.step(action)
     async def close(self): await self.inner.close()
 
 @dataclasses.dataclass(frozen=True)
 class _VerifierConfig:
     inner: object; recorder: Recorder; me: int
-    async def build(self): return _Verifier(await self.inner.build(), self.recorder, self.me)
+    async def build(self): return _Verifier(await self.inner.build(), self.recorder, self.me, self.inner)
 
 class _Verifier(Verifier):
-    def __init__(self, inner, recorder, me): self.inner, self.r, self.me = inner, recorder, me
+    def __init__(self, inner, recorder, me, config): self.inner, self.r, self.me, self.config = inner, recorder, me, config
     async def verify(self, messages, environment):
         environment = environment.inner if isinstance(environment, _Environment) else environment
-        with self.r.span(self.me, "verify"): return await self.inner.verify(messages, environment)
+        async with self.r.turn(self.me):
+            with self.r.span(self.me, "verify"): score = await self.inner.verify(messages, environment)
+        self.r.graded[self.me] = (self.config, list(messages), bool(score.metrics.get("answered", 1.0)))
+        return score

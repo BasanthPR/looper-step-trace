@@ -42,5 +42,21 @@ async def regrade(episodes, graded, attempt_of):
         found = graded.get(attempt_of.get(id(episode)))
         if episode.reward != 0 or found is None or not found[2]: continue
         score = await (await found[0].build()).verify(found[1], None)
-        if score.reward > episode.reward: episodes[i] = dataclasses.replace(episode, reward=score.reward); repaired += 1
+        if score.reward > episode.reward:
+            episodes[i] = dataclasses.replace(episode, reward=score.reward); attempt_of[id(episodes[i])] = attempt_of[id(episode)]; repaired += 1
     return repaired
+
+
+def metered(sandbox_config, idle, **more):
+    """A block's load meter. Yields a list that holds, once the block ends, each canary's time over its idle time."""
+    @contextlib.asynccontextmanager
+    async def load():
+        slowdowns = []
+        async with meter(sandbox_config, **more) as readings: yield slowdowns
+        slowdowns.extend(r / idle for r in readings)
+    return load
+
+
+@contextlib.asynccontextmanager
+async def unmetered():
+    yield [1.0]

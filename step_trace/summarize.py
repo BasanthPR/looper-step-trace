@@ -4,7 +4,7 @@ Stage times of different attempts overlap, so they are never added up and called
 """
 import json, sys
 from collections import defaultdict
-STAGES = ("environment", "sample", "tool", "verify", "cleanup")
+STAGES = ("environment", "sample", "tool", "grade_wait", "verify", "cleanup")
 SERVER = ("queue", "prefill", "decode")   # inside "sample", when the sampler reports them
 
 def summary(trace, limits=(1024, 2048)):

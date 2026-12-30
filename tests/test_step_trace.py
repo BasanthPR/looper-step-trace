@@ -1,4 +1,4 @@
-import asyncio, contextlib, csv, io, json, sys, tempfile, types, unittest
+import asyncio, contextlib, csv, dataclasses, io, json, sys, tempfile, types, unittest
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).parent.parent), str(Path(__file__).parent)]
 try:
@@ -13,6 +13,7 @@ try:
     from looper_sdk import FinishReason, SamplingParams, SamplingUsage
     import train as recipe
     from step_trace.lazy import LazyEnvironment
+    from step_trace import canary, record
     from step_trace.record import Recorder, Traced
     HAVE = True
 except ImportError: HAVE = False
@@ -33,7 +34,7 @@ class Summary(unittest.TestCase):
         got = summary(FIXTURE)
         self.assertEqual((got["rollout_s"], got["last_attempt"], got["wait_after_last_sample_s"], got["last_first_request_s"]), (60, 1, 8, 4))
         self.assertFalse(got["last_is_longest_answer"])
-        self.assertEqual(got["last_attempt_stages"], dict(environment=4, sample=30, tool=6, verify=19, cleanup=1))
+        self.assertEqual(got["last_attempt_stages"], dict(environment=4, sample=30, tool=6, grade_wait=0, verify=19, cleanup=1))
     def test_another_attempt_takes_over_when_a_stage_is_instant(self):
         saved = summary(FIXTURE)["saved_if_instant_s"]
         self.assertEqual(saved["verify"], 7)   # attempt 0 then ends last, at 53, not attempt 1 at 41
@@ -148,6 +149,24 @@ class Recipe(unittest.TestCase):
         self.assertEqual([r["on_demand"] for r in rows], ["False", "True", "True", "False"]); self.assertEqual(len(self.built), 16)   # only the two steps that start sandboxes first
         self.assertEqual(len(self.trainer.sent), 32); self.assertTrue(all(abs(float(r["cached_prompt_share"]) - .5) < .02 for r in rows))
         self.assertEqual(sum(int(r["tokens"]) for r in rows), sum(sum(d.weights) for d in self.trainer.sent))
+    def test_a_slow_machine_has_its_zeros_graded_again_before_training(self):
+        seen = {}
+        class Flaky(Verifier):
+            """Fails each right answer the first time it sees it, as an overloaded grader does."""
+            class Config:
+                async def build(self): return Flaky()
+            async def verify(self, messages, environment):
+                key = id(messages[0]); seen[key] = seen.get(key, 0) + 1
+                return Score(reward=float(seen[key] > 1 and messages[-1]["content"] == "yes"))
+        self.train = [dataclasses.replace(t, verifier=Flaky.Config(), messages=[dict(role="user", content=f"flaky {i}")]) for i, t in enumerate(self.train)]
+        @contextlib.asynccontextmanager
+        async def busy(): yield [3.0]
+        with tempfile.TemporaryDirectory() as d:
+            with contextlib.redirect_stdout(io.StringIO()): asyncio.run(recipe.run(recipe.arguments(["--batch-size", "1", "--group-size", "4", "--steps", "1"]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d), unwatched, busy))
+            row, = csv.DictReader((Path(d) / "steps.csv").read_text().splitlines()); trace = json.loads((Path(d) / "step001.json").read_text())
+        self.assertGreater(int(row["regraded"]), 0); self.assertEqual(float(row["canary_slowdown"]), 3.0)
+        self.assertEqual(sum("first_reward" in a for a in trace["attempts"]), int(row["regraded"])); self.assertEqual(sum(a["reward"] for a in trace["attempts"]), float(row["correct"]))
+
     def test_stops_early_and_stays_inside_the_budget(self):
         full, *_ = self.go("--steps", "4"); self.trainer.step = 0
         report, rows, _ = self.go("--steps", "4", "--token-budget", str(full["tokens_used"]))
@@ -177,5 +196,35 @@ class Recipe(unittest.TestCase):
     def test_counts_the_conversation_again_on_each_turn(self):
         turn = lambda read, wrote: types.SimpleNamespace(context=[0] * read, sequence=types.SimpleNamespace(token_ids=[0] * wrote))
         self.assertEqual(recipe.spent([types.SimpleNamespace(turns=[turn(100, 10), turn(5, 20)])]), 110 + 135)
+
+@unittest.skipUnless(HAVE, "needs the Looper cookbook")
+class Guard(unittest.TestCase):
+    def test_reads_the_canary_at_least_once_and_scales_it_by_the_idle_time(self):
+        async def read(sandbox, cpu_s): return 3.0
+        async def go():
+            async with canary.metered(None, idle=1.5, read=read)() as slowdowns: pass
+            return slowdowns
+        self.assertEqual(set(asyncio.run(go())), {2.0})
+
+    def test_grades_again_only_answered_zeros(self):
+        turned = []
+        class Again:
+            async def build(self): return self
+            async def verify(self, messages, environment): turned.append(messages); return Score(reward=1.0)
+        @dataclasses.dataclass
+        class Episode: reward: float
+        episodes = [Episode(0.0), Episode(0.0), Episode(1.0)]; ids = {id(e): i for i, e in enumerate(episodes)}
+        graded = {0: (Again(), "answered", True), 1: (Again(), "no code", False), 2: (Again(), "passed", True)}
+        self.assertEqual(asyncio.run(canary.regrade(episodes, graded, ids)), 1)
+        self.assertEqual([e.reward for e in episodes], [1.0, 0.0, 1.0]); self.assertEqual(turned, ["answered"]); self.assertEqual(ids[id(episodes[0])], 0)
+
+    def test_one_grader_at_a_time_never_overlaps(self):
+        class Grade:
+            async def verify(self, messages, environment): await asyncio.sleep(.02); return Score(reward=1.0)
+        r = Recorder(graders=1)
+        async def go(): await asyncio.gather(*(record._Verifier(Grade(), r, i, None).verify([], None) for i in range(3)))
+        asyncio.run(go())
+        runs = sorted((s["start"], s["end"]) for s in r.spans if s["stage"] == "verify")
+        self.assertTrue(all(a[1] <= b[0] for a, b in zip(runs, runs[1:]))); self.assertEqual(sum(s["stage"] == "grade_wait" for s in r.spans), 3)
 
 if __name__ == "__main__": unittest.main()
