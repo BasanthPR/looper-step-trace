@@ -63,14 +63,13 @@ async def main():
 
         async def graded(model, sampler, limit, start):
             recorder = Recorder(4)          # two models at once: 8 graders in all, one for each CPU
-            attempts = [train.Traced(train.on_demand(t), recorder, start + j) for j, t in enumerate(tasks[limit][start:start + CHUNK])]
+            attempts = [Traced(train.on_demand(t), recorder, start + j) for j, t in enumerate(tasks[limit][start:start + CHUNK])]
             _, health = await train.guarded(attempts, runtimes[limit], sampler, recorder, load, 1.5)
             await recorder.usage(); trace = recorder.trace()
             for kind, count in (trace.get("tokens") or {}).items(): spent[kind] = spent.get(kind, 0) + count
             return [dict(model=model, limit=limit, problem=a["task"], reward=a["reward"], tokens=sum(a["turn_tokens"]),
                          cut_off=a["stop"] in ("max_turn_tokens", "max_episode_tokens"), slowdown=health["canary_slowdown"]) for a in trace["attempts"]]
 
-        train.Traced = Traced
         try:
             for start in range(0, len(fitted), CHUNK):
                 for limit in LIMITS:
