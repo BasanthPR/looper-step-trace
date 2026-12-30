@@ -1,0 +1,181 @@
+import asyncio, contextlib, csv, io, json, sys, tempfile, types, unittest
+from pathlib import Path
+sys.path[:0] = [str(Path(__file__).parent.parent), str(Path(__file__).parent)]
+try:
+    sys.modules.setdefault("datasets", types.SimpleNamespace(load_dataset=None))
+    from looper_cookbook.environments.coding import TOOLS
+    from looper_cookbook.environments.base import Environment, Observation
+    from looper_cookbook.episode_sessions.agent_session import AgentSession
+    from looper_cookbook.episode_sessions.base import EpisodeSession, rollout
+    from looper_cookbook.message_formatters.qwen3_5 import Qwen3_5MessageFormatter
+    import tokenizers_offline as tokenizers
+    from looper_cookbook.verifiers.base import Score, Verifier
+    from looper_sdk import FinishReason, SamplingParams, SamplingUsage
+    import train as recipe
+    from step_trace.lazy import LazyEnvironment
+    from step_trace.record import Recorder, Traced
+    HAVE = True
+except ImportError: HAVE = False
+from step_trace.summarize import summary
+from step_trace.vm import watch
+
+def spans(attempt, *stages): return [dict(attempt=attempt, stage=s, start=a, end=b) for s, a, b in stages]
+FIXTURE = dict(
+    attempts=[dict(attempt=0, task="p", start=0.0, reward=1.0, stop="answer", turn_tokens=[3000]),
+              dict(attempt=1, task="p", start=0.0, reward=0.0, stop="answer", turn_tokens=[500, 400]),
+              dict(attempt=2, task="q", start=0.0, reward=0.0, stop="max_turn_tokens", turn_tokens=[1500])],
+    spans=spans(0, ("environment", 0, 2), ("sample", 2, 52), ("verify", 52, 55), ("cleanup", 55, 56))
+        + spans(1, ("environment", 0, 4), ("sample", 4, 24), ("tool", 24, 30), ("sample", 30, 40), ("verify", 40, 59), ("cleanup", 59, 60))
+        + spans(2, ("environment", 0, 3), ("sample", 3, 33), ("cleanup", 33, 34)))
+
+class Summary(unittest.TestCase):
+    def test_names_what_held_the_rollout(self):
+        got = summary(FIXTURE)
+        self.assertEqual((got["rollout_s"], got["last_attempt"], got["wait_after_last_sample_s"], got["last_first_request_s"]), (60, 1, 8, 4))
+        self.assertFalse(got["last_is_longest_answer"])
+        self.assertEqual(got["last_attempt_stages"], dict(environment=4, sample=30, tool=6, verify=19, cleanup=1))
+    def test_another_attempt_takes_over_when_a_stage_is_instant(self):
+        saved = summary(FIXTURE)["saved_if_instant_s"]
+        self.assertEqual(saved["verify"], 7)   # attempt 0 then ends last, at 53, not attempt 1 at 41
+        self.assertEqual(saved["tool"], 4)     # attempt 0 at 56
+    def test_counts_outcomes(self):
+        got = summary(FIXTURE)
+        self.assertEqual((got["correct"], got["mixed_groups"], got["truncated"], got["tokens"], got["correct_exposed"]), (1, 1, 1, 5400, {1024: 1, 2048: 1}))
+        self.assertEqual(got["correct_per_min"], 1)
+
+class Watch(unittest.TestCase):
+    def test_stops_when_a_child_holds_the_pipe(self):
+        lines = "echo 'r b swpd free buff cache id'; echo '1 0 0 1 1 1 99'; echo '1 0 2048 2048 1024 1024 40'; sleep 60 & wait"
+        async def go():
+            r = types.SimpleNamespace(vm=[], now=lambda: 1.0)
+            async with watch(r, ("sh", "-c", lines)): await asyncio.sleep(.3)
+            return r.vm
+        self.assertEqual(asyncio.run(asyncio.wait_for(go(), 10)), [dict(at=1.0, cpu=60, free_mb=4, swapped_mb=2)])
+
+@unittest.skipUnless(HAVE, "needs the Looper cookbook")
+class Recording(unittest.TestCase):
+    def run_batch(self, lazy):
+        built = []
+        class Env(Environment):
+            class Config:
+                async def build(self): await asyncio.sleep(.05); built.append(1); return Env()
+            tools, sandbox = TOOLS, None
+            async def execute(self, action): await asyncio.sleep(.03); return Observation(content="ok")
+            async def close(self): pass
+        class Grade(Verifier):
+            class Config:
+                async def build(self): return Grade()
+            async def verify(self, messages, environment): await asyncio.sleep(.04); return Score(reward=1.0)
+        tok = tokenizers.qwen(); formatter = Qwen3_5MessageFormatter(tok, enable_thinking=False)
+        class Sampler:
+            """The first attempt calls the tool once. The others answer at once."""
+            asked = 0
+            async def sample(self, prompt, params):
+                Sampler.asked += 1; n = Sampler.asked
+                text = "<tool_call>\n<function=check_solution>\n<parameter=code>\npass\n</parameter>\n</function>\n</tool_call><|im_end|>" if n == 1 else "done<|im_end|>"
+                ids = tuple(tok.encode(text, add_special_tokens=False))
+                class Op:
+                    async def result(self):
+                        await asyncio.sleep(.1)
+                        return types.SimpleNamespace(sequences=[types.SimpleNamespace(token_ids=ids, logprobs=(-1.0,) * len(ids), finish_reason=FinishReason.STOP)])
+                return Op()
+        env = LazyEnvironment.Config(Env.Config(), TOOLS) if lazy else Env.Config()
+        task = AgentSession.Config(messages=[dict(role="user", content="q")], environment=env, verifier=Grade.Config(), max_turns=2, max_episode_tokens=8192)
+        r = Recorder(); runtime = EpisodeSession.Runtime(formatter=formatter, params=SamplingParams(max_tokens=64, temperature=1.0))
+        episodes = asyncio.run(rollout([Traced(task, r, "p")] * 3, runtime, Sampler()))
+        return episodes, r, built
+    def test_times_every_stage_through_the_cookbooks_own_rollout(self):
+        episodes, r, built = self.run_batch(lazy=False)
+        self.assertEqual([e.reward for e in episodes], [1.0] * 3); self.assertEqual(len(built), 3)
+        count = lambda k: sum(s["stage"] == k for s in r.spans)
+        self.assertEqual({k: count(k) for k in ("environment", "submit", "sample", "tool", "verify", "cleanup")}, dict(environment=3, submit=4, sample=4, tool=1, verify=3, cleanup=3))
+        self.assertTrue(all(s["end"] - s["start"] >= .09 for s in r.spans if s["stage"] == "sample"))
+        self.assertGreater(summary(json.loads(json.dumps(dict(attempts=r.attempts, spans=r.spans))))["last_first_request_s"], .04)
+    def test_a_lazy_environment_starts_only_for_the_attempt_that_calls_the_tool(self):
+        episodes, _, built = self.run_batch(lazy=True)
+        self.assertEqual([e.reward for e in episodes], [1.0] * 3); self.assertEqual(len(built), 1)
+
+@contextlib.asynccontextmanager
+async def unwatched(_): yield
+
+class Done:
+    def __init__(self, value=None): self.value = value
+    async def result(self, **_): return self.value
+
+class Trainer:
+    """Looper's trainer, without the training."""
+    def __init__(self): self.step, self.sent = 0, []
+    async def status(self): return types.SimpleNamespace(step=self.step)
+    async def forward_backward(self, data, loss): self.sent += data; return Done()
+    async def optim_step(self): self.step += 1; return Done(types.SimpleNamespace(step=self.step))
+    async def publish_weights(self): return Done()
+    async def save_state(self, name): return Done()
+
+@unittest.skipUnless(HAVE, "needs the Looper cookbook")
+class Recipe(unittest.TestCase):
+    def setUp(self):
+        built = self.built = []
+        class Env(Environment):
+            class Config:
+                async def build(self): built.append(1); return Env()
+            tools, sandbox = TOOLS, None
+            async def execute(self, action): return Observation(content="ok")
+            async def close(self): pass
+        class Grade(Verifier):
+            class Config:
+                async def build(self): return Grade()
+            async def verify(self, messages, environment): return Score(reward=float(messages[-1]["content"] == "yes"))
+        tok = tokenizers.qwen(); self.formatter = Qwen3_5MessageFormatter(tok, enable_thinking=False); trainer = self.trainer = Trainer()
+        class Sampler:
+            """Right on every other training attempt, and on held-out problems only once a step has trained."""
+            asked = 0
+            async def sample(self, prompt, params):
+                Sampler.asked += 1; right = trainer.step > 0 if params.temperature == 0 else Sampler.asked % 2; made = tuple(tok.encode(("yes" if right else "no") + "<|im_end|>", add_special_tokens=False))
+                class Op(Done):
+                    async def usage(self): return SamplingUsage(num_prompt_tokens=len(prompt), num_generated_tokens=len(made), num_cached_tokens=len(prompt) // 2)
+                return Op(types.SimpleNamespace(sequences=[types.SimpleNamespace(token_ids=made, logprobs=(-1.0,) * len(made), finish_reason=FinishReason.STOP, version=None)]))
+        self.sampler = Sampler(); make = lambda n, kind: [AgentSession.Config(messages=[dict(role="user", content=f"{kind} {i}")], environment=Env.Config(), verifier=Grade.Config(), max_episode_tokens=8192, max_turns=2) for i in range(n)]
+        self.train, self.held = make(12, "train"), make(10, "test")
+    def go(self, *flags):
+        with tempfile.TemporaryDirectory() as d:
+            with contextlib.redirect_stdout(io.StringIO()): report = asyncio.run(recipe.run(recipe.arguments(["--batch-size", "2", "--group-size", "4", *flags]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d), unwatched))
+            rows = list(csv.DictReader((Path(d) / "steps.csv").read_text().splitlines())) if (Path(d) / "steps.csv").exists() else []
+            return report, rows, sorted(p.name for p in Path(d).glob("step0*.json"))
+    def test_trains_measures_and_records_every_step(self):
+        report, rows, traces = self.go("--steps", "4")
+        self.assertEqual((report["steps"], report["solved_before"], report["solved_after"], report["newly_solved"], report["stopped"]), (4, 0, 10, 10, "finished"))
+        self.assertAlmostEqual(report["p_value"], 2 / 1024); self.assertEqual(len(traces), 4)
+        self.assertEqual([r["on_demand"] for r in rows], ["False", "True", "True", "False"]); self.assertEqual(len(self.built), 16)   # only the two steps that start sandboxes first
+        self.assertEqual(len(self.trainer.sent), 32); self.assertTrue(all(abs(float(r["cached_prompt_share"]) - .5) < .02 for r in rows))
+        self.assertEqual(sum(int(r["tokens"]) for r in rows), sum(sum(d.weights) for d in self.trainer.sent))
+    def test_stops_early_and_stays_inside_the_budget(self):
+        full, *_ = self.go("--steps", "4"); self.trainer.step = 0
+        report, rows, _ = self.go("--steps", "4", "--token-budget", str(full["tokens_used"]))
+        self.assertLess(report["steps"], 4); self.assertLessEqual(report["tokens_used"], full["tokens_used"]); self.assertIn("token budget", report["stopped"])
+    def test_a_budget_too_small_for_one_step_trains_nothing(self):
+        report, rows, _ = self.go("--token-budget", "1"); self.assertEqual((report["steps"], rows, self.trainer.step), (0, [], 0))
+    def test_a_crash_keeps_the_first_benchmark_and_finished_steps(self):
+        real, calls = self.trainer.optim_step, []
+        async def fail():
+            calls.append(1)
+            if len(calls) == 3: raise RuntimeError("lost the trainer")
+            return await real()
+        self.trainer.optim_step = fail
+        with tempfile.TemporaryDirectory() as d:
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(RuntimeError): asyncio.run(recipe.run(recipe.arguments(["--batch-size", "2", "--group-size", "4", "--steps", "4"]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d), unwatched))
+            report = json.loads((Path(d) / "report.json").read_text()); self.assertEqual((report["stopped"], report["held_out"], len(report["rewards_before"])), ("unfinished", 10, 10))
+            self.assertEqual(len((Path(d) / "steps.csv").read_text().splitlines()), 3)   # the header and two steps
+    def test_reads_problems_once(self):
+        from looper_cookbook.environments.coding import CodeTest
+        from looper_cookbook.recipes.code_rl import tasks
+        made, reads = [tasks.Problem(question="q", tests=(CodeTest(input="1", output="2"),))], []
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "x" / "p.json"; read = lambda: reads.append(1) or made
+            self.assertEqual(recipe.saved(path, read), made); self.assertEqual(recipe.saved(path, read), made); self.assertEqual(len(reads), 1)
+    def test_sign_test(self):
+        self.assertEqual((recipe.sign_test(0, 0), recipe.sign_test(5, 5), recipe.sign_test(1, 0)), (1.0, 1.0, 1.0)); self.assertAlmostEqual(recipe.sign_test(9, 1), 22 / 1024)
+    def test_counts_the_conversation_again_on_each_turn(self):
+        turn = lambda read, wrote: types.SimpleNamespace(context=[0] * read, sequence=types.SimpleNamespace(token_ids=[0] * wrote))
+        self.assertEqual(recipe.spent([types.SimpleNamespace(turns=[turn(100, 10), turn(5, 20)])]), 110 + 135)
+
+if __name__ == "__main__": unittest.main()
