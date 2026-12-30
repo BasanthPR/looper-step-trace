@@ -1,0 +1,380 @@
+{
+ "at": "2026-12-29T17:56:57-0800",
+ "high": 6144,
+ "usage": {
+  "prompt_tokens": 20316,
+  "generated_tokens": 163018,
+  "cached_tokens": 19136
+ },
+ "answers": [
+  {
+   "problem": 0,
+   "tokens": 1151,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 0,
+   "tokens": 1515,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": false
+  },
+  {
+   "problem": 1,
+   "tokens": 918,
+   "reward": 0.0,
+   "code_block": true,
+   "tool_call": false
+  },
+  {
+   "problem": 1,
+   "tokens": 1084,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 2,
+   "tokens": 2132,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 2,
+   "tokens": 2785,
+   "reward": 0.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 3,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 3,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 4,
+   "tokens": 551,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 4,
+   "tokens": 498,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 5,
+   "tokens": 1803,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 5,
+   "tokens": 4634,
+   "reward": 1.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 6,
+   "tokens": 870,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 6,
+   "tokens": 560,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 7,
+   "tokens": 3710,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": false
+  },
+  {
+   "problem": 7,
+   "tokens": 3216,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 8,
+   "tokens": 158,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 8,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 9,
+   "tokens": 310,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 9,
+   "tokens": 6144,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": false
+  },
+  {
+   "problem": 10,
+   "tokens": 4719,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 10,
+   "tokens": 1919,
+   "reward": 0.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 11,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 11,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 12,
+   "tokens": 5630,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 12,
+   "tokens": 5626,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 13,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 13,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 14,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 14,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 15,
+   "tokens": 3638,
+   "reward": 1.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 15,
+   "tokens": 3561,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 16,
+   "tokens": 943,
+   "reward": 0.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 16,
+   "tokens": 191,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 17,
+   "tokens": 497,
+   "reward": 1.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 17,
+   "tokens": 1343,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 18,
+   "tokens": 6144,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": false
+  },
+  {
+   "problem": 18,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 19,
+   "tokens": 225,
+   "reward": 1.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 19,
+   "tokens": 234,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 20,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 20,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 21,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 21,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": true
+  },
+  {
+   "problem": 22,
+   "tokens": 6144,
+   "reward": 0.0,
+   "code_block": false,
+   "tool_call": false
+  },
+  {
+   "problem": 22,
+   "tokens": 2410,
+   "reward": 0.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 23,
+   "tokens": 803,
+   "reward": 1.0,
+   "code_block": true,
+   "tool_call": true
+  },
+  {
+   "problem": 23,
+   "tokens": 936,
+   "reward": 1.0,
+   "code_block": false,
+   "tool_call": true
+  }
+ ],
+ "limits": [
+  {
+   "limit": 1024,
+   "cut_off": 34,
+   "right": 8,
+   "right_lost": 13
+  },
+  {
+   "limit": 2048,
+   "cut_off": 28,
+   "right": 13,
+   "right_lost": 8
+  },
+  {
+   "limit": 3072,
+   "cut_off": 25,
+   "right": 13,
+   "right_lost": 8
+  },
+  {
+   "limit": 4096,
+   "cut_off": 21,
+   "right": 16,
+   "right_lost": 5
+  },
+  {
+   "limit": 6144,
+   "cut_off": 0,
+   "right": 21,
+   "right_lost": 0
+  }
+ ],
+ "graded": "last code block, else the last complete check_solution call"
+}
