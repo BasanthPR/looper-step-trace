@@ -1,0 +1,10051 @@
+{
+ "at": "2026-12-29T19:31:47-0800",
+ "checkpoint": "278cc96b-b3aa-4e47-acab-ced1635fe6bc",
+ "rows": [
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 59,
+   "reward": 1.0,
+   "tokens": 161,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 1,
+   "reward": 1.0,
+   "tokens": 231,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 58,
+   "reward": 1.0,
+   "tokens": 153,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 39,
+   "reward": 1.0,
+   "tokens": 258,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 23,
+   "reward": 1.0,
+   "tokens": 287,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 0,
+   "reward": 1.0,
+   "tokens": 396,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 46,
+   "reward": 1.0,
+   "tokens": 474,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 27,
+   "reward": 1.0,
+   "tokens": 498,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 17,
+   "reward": 1.0,
+   "tokens": 572,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 47,
+   "reward": 1.0,
+   "tokens": 758,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 9,
+   "reward": 1.0,
+   "tokens": 429,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 60,
+   "reward": 1.0,
+   "tokens": 755,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 25,
+   "reward": 1.0,
+   "tokens": 728,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 28,
+   "reward": 1.0,
+   "tokens": 1057,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 37,
+   "reward": 1.0,
+   "tokens": 1064,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 63,
+   "reward": 1.0,
+   "tokens": 1070,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 3,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 14,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 8,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 33,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 21,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 6,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 11,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 41,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 40,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 13,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 55,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 26,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 38,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 32,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 49,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 18,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 12,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 24,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 42,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 22,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 30,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 35,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 48,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 51,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 61,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 31,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 45,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 56,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 34,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 52,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 62,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 29,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 57,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 16,
+   "reward": 1.0,
+   "tokens": 1233,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 54,
+   "reward": 1.0,
+   "tokens": 1652,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 44,
+   "reward": 1.0,
+   "tokens": 1254,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 7,
+   "reward": 1.0,
+   "tokens": 850,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 50,
+   "reward": 0.0,
+   "tokens": 1677,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 10,
+   "reward": 1.0,
+   "tokens": 1204,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 4,
+   "reward": 0.0,
+   "tokens": 1898,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 20,
+   "reward": 1.0,
+   "tokens": 2047,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 36,
+   "reward": 1.0,
+   "tokens": 1856,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 53,
+   "reward": 0.0,
+   "tokens": 2560,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 5,
+   "reward": 1.0,
+   "tokens": 1360,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 15,
+   "reward": 0.0,
+   "tokens": 2464,
+   "cut_off": false,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 19,
+   "reward": 0.0,
+   "tokens": 2910,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 43,
+   "reward": 0.0,
+   "tokens": 3583,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 2,
+   "reward": 0.0,
+   "tokens": 3663,
+   "cut_off": true,
+   "slowdown": 1.171159881705592
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 39,
+   "reward": 1.0,
+   "tokens": 128,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 1,
+   "reward": 1.0,
+   "tokens": 120,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 27,
+   "reward": 1.0,
+   "tokens": 197,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 58,
+   "reward": 1.0,
+   "tokens": 56,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 59,
+   "reward": 1.0,
+   "tokens": 130,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 0,
+   "reward": 1.0,
+   "tokens": 211,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 23,
+   "reward": 1.0,
+   "tokens": 135,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 16,
+   "reward": 1.0,
+   "tokens": 205,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 60,
+   "reward": 1.0,
+   "tokens": 279,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 52,
+   "reward": 1.0,
+   "tokens": 354,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 25,
+   "reward": 1.0,
+   "tokens": 336,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 28,
+   "reward": 1.0,
+   "tokens": 299,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 21,
+   "reward": 0.0,
+   "tokens": 266,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 17,
+   "reward": 1.0,
+   "tokens": 376,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 46,
+   "reward": 1.0,
+   "tokens": 318,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 44,
+   "reward": 0.0,
+   "tokens": 380,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 3,
+   "reward": 0.0,
+   "tokens": 481,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 24,
+   "reward": 0.0,
+   "tokens": 511,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 14,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 36,
+   "reward": 1.0,
+   "tokens": 503,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 42,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 53,
+   "reward": 0.0,
+   "tokens": 516,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 40,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 30,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 26,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 47,
+   "reward": 1.0,
+   "tokens": 471,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 56,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 51,
+   "reward": 0.0,
+   "tokens": 498,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 22,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 45,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 34,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 49,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 13,
+   "reward": 0.0,
+   "tokens": 515,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 63,
+   "reward": 1.0,
+   "tokens": 539,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 41,
+   "reward": 1.0,
+   "tokens": 498,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 2,
+   "reward": 0.0,
+   "tokens": 583,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 4,
+   "reward": 1.0,
+   "tokens": 567,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 31,
+   "reward": 1.0,
+   "tokens": 657,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 57,
+   "reward": 0.0,
+   "tokens": 615,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 7,
+   "reward": 1.0,
+   "tokens": 520,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 19,
+   "reward": 0.0,
+   "tokens": 646,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 33,
+   "reward": 0.0,
+   "tokens": 636,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 37,
+   "reward": 0.0,
+   "tokens": 707,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 43,
+   "reward": 0.0,
+   "tokens": 773,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 10,
+   "reward": 1.0,
+   "tokens": 818,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 12,
+   "reward": 0.0,
+   "tokens": 530,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 54,
+   "reward": 1.0,
+   "tokens": 864,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 50,
+   "reward": 1.0,
+   "tokens": 824,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 48,
+   "reward": 0.0,
+   "tokens": 815,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 15,
+   "reward": 0.0,
+   "tokens": 938,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 5,
+   "reward": 1.0,
+   "tokens": 753,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 20,
+   "reward": 1.0,
+   "tokens": 676,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 35,
+   "reward": 1.0,
+   "tokens": 805,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 61,
+   "reward": 0.0,
+   "tokens": 646,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 29,
+   "reward": 0.0,
+   "tokens": 1080,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 11,
+   "reward": 1.0,
+   "tokens": 776,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 62,
+   "reward": 0.0,
+   "tokens": 1117,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 32,
+   "reward": 0.0,
+   "tokens": 1239,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 55,
+   "reward": 1.0,
+   "tokens": 1002,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 38,
+   "reward": 1.0,
+   "tokens": 1505,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 8,
+   "reward": 0.0,
+   "tokens": 1672,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 18,
+   "reward": 0.0,
+   "tokens": 1650,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 9,
+   "reward": 1.0,
+   "tokens": 704,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 6,
+   "reward": 1.0,
+   "tokens": 1271,
+   "cut_off": false,
+   "slowdown": 1.1466267617310455
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 28,
+   "reward": 1.0,
+   "tokens": 582,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 1,
+   "reward": 1.0,
+   "tokens": 231,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 0,
+   "reward": 1.0,
+   "tokens": 396,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 39,
+   "reward": 1.0,
+   "tokens": 258,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 58,
+   "reward": 1.0,
+   "tokens": 153,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 9,
+   "reward": 1.0,
+   "tokens": 429,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 60,
+   "reward": 1.0,
+   "tokens": 758,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 23,
+   "reward": 1.0,
+   "tokens": 287,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 17,
+   "reward": 1.0,
+   "tokens": 572,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 27,
+   "reward": 1.0,
+   "tokens": 498,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 59,
+   "reward": 1.0,
+   "tokens": 161,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 46,
+   "reward": 1.0,
+   "tokens": 476,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 47,
+   "reward": 1.0,
+   "tokens": 746,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 16,
+   "reward": 1.0,
+   "tokens": 1231,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 63,
+   "reward": 1.0,
+   "tokens": 1027,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 25,
+   "reward": 1.0,
+   "tokens": 728,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 21,
+   "reward": 1.0,
+   "tokens": 1401,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 54,
+   "reward": 1.0,
+   "tokens": 1621,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 36,
+   "reward": 1.0,
+   "tokens": 1516,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 7,
+   "reward": 1.0,
+   "tokens": 810,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 44,
+   "reward": 1.0,
+   "tokens": 1647,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 53,
+   "reward": 0.0,
+   "tokens": 1134,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 10,
+   "reward": 1.0,
+   "tokens": 1208,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 24,
+   "reward": 0.0,
+   "tokens": 2070,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 62,
+   "reward": 0.0,
+   "tokens": 1978,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 15,
+   "reward": 1.0,
+   "tokens": 1988,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 4,
+   "reward": 1.0,
+   "tokens": 2073,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 50,
+   "reward": 0.0,
+   "tokens": 2711,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 52,
+   "reward": 1.0,
+   "tokens": 2433,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 35,
+   "reward": 0.0,
+   "tokens": 2094,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 20,
+   "reward": 1.0,
+   "tokens": 1858,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 5,
+   "reward": 1.0,
+   "tokens": 1363,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 13,
+   "reward": 0.0,
+   "tokens": 3871,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 48,
+   "reward": 0.0,
+   "tokens": 2742,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 37,
+   "reward": 1.0,
+   "tokens": 3608,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 30,
+   "reward": 1.0,
+   "tokens": 3772,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 29,
+   "reward": 1.0,
+   "tokens": 4334,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 41,
+   "reward": 1.0,
+   "tokens": 4113,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 31,
+   "reward": 0.0,
+   "tokens": 4876,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 8,
+   "reward": 1.0,
+   "tokens": 4173,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 3,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 14,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 2,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 12,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 18,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 6,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 40,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 11,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 32,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 34,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 26,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 38,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 43,
+   "reward": 0.0,
+   "tokens": 5281,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 45,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 22,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 61,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 57,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 51,
+   "reward": 1.0,
+   "tokens": 6080,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 49,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 33,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 42,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 56,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 55,
+   "reward": 0.0,
+   "tokens": 6417,
+   "cut_off": false,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 19,
+   "reward": 0.0,
+   "tokens": 7156,
+   "cut_off": true,
+   "slowdown": 1.1199780825308572
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 0,
+   "reward": 1.0,
+   "tokens": 211,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 21,
+   "reward": 0.0,
+   "tokens": 281,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 3,
+   "reward": 0.0,
+   "tokens": 484,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 12,
+   "reward": 0.0,
+   "tokens": 469,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 4,
+   "reward": 1.0,
+   "tokens": 549,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 1,
+   "reward": 1.0,
+   "tokens": 120,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 25,
+   "reward": 1.0,
+   "tokens": 336,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 28,
+   "reward": 1.0,
+   "tokens": 299,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 7,
+   "reward": 1.0,
+   "tokens": 549,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 46,
+   "reward": 1.0,
+   "tokens": 331,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 19,
+   "reward": 0.0,
+   "tokens": 534,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 16,
+   "reward": 1.0,
+   "tokens": 205,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 23,
+   "reward": 1.0,
+   "tokens": 135,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 5,
+   "reward": 1.0,
+   "tokens": 748,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 13,
+   "reward": 0.0,
+   "tokens": 589,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 10,
+   "reward": 1.0,
+   "tokens": 835,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 17,
+   "reward": 1.0,
+   "tokens": 372,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 59,
+   "reward": 1.0,
+   "tokens": 130,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 44,
+   "reward": 0.0,
+   "tokens": 383,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 27,
+   "reward": 1.0,
+   "tokens": 197,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 24,
+   "reward": 0.0,
+   "tokens": 502,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 39,
+   "reward": 1.0,
+   "tokens": 128,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 2,
+   "reward": 0.0,
+   "tokens": 583,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 53,
+   "reward": 0.0,
+   "tokens": 560,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 15,
+   "reward": 0.0,
+   "tokens": 938,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 11,
+   "reward": 1.0,
+   "tokens": 779,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 36,
+   "reward": 1.0,
+   "tokens": 420,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 60,
+   "reward": 1.0,
+   "tokens": 280,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 54,
+   "reward": 1.0,
+   "tokens": 854,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 55,
+   "reward": 0.0,
+   "tokens": 884,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 32,
+   "reward": 1.0,
+   "tokens": 1218,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 9,
+   "reward": 1.0,
+   "tokens": 697,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 52,
+   "reward": 1.0,
+   "tokens": 380,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 51,
+   "reward": 0.0,
+   "tokens": 878,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 43,
+   "reward": 1.0,
+   "tokens": 760,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 20,
+   "reward": 1.0,
+   "tokens": 721,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 29,
+   "reward": 1.0,
+   "tokens": 954,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 49,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 58,
+   "reward": 1.0,
+   "tokens": 56,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 47,
+   "reward": 1.0,
+   "tokens": 471,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 40,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 22,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 56,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 37,
+   "reward": 1.0,
+   "tokens": 874,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 63,
+   "reward": 1.0,
+   "tokens": 529,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 57,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 34,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 6,
+   "reward": 0.0,
+   "tokens": 1330,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 35,
+   "reward": 1.0,
+   "tokens": 1386,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 41,
+   "reward": 0.0,
+   "tokens": 433,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 50,
+   "reward": 1.0,
+   "tokens": 801,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 33,
+   "reward": 0.0,
+   "tokens": 613,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 42,
+   "reward": 0.0,
+   "tokens": 1781,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 38,
+   "reward": 0.0,
+   "tokens": 1563,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 62,
+   "reward": 0.0,
+   "tokens": 1133,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 31,
+   "reward": 1.0,
+   "tokens": 634,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 45,
+   "reward": 0.0,
+   "tokens": 1587,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 8,
+   "reward": 0.0,
+   "tokens": 2063,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 48,
+   "reward": 0.0,
+   "tokens": 589,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 26,
+   "reward": 1.0,
+   "tokens": 2708,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 14,
+   "reward": 0.0,
+   "tokens": 3397,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 18,
+   "reward": 0.0,
+   "tokens": 5640,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 61,
+   "reward": 0.0,
+   "tokens": 645,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 30,
+   "reward": 0.0,
+   "tokens": 1170,
+   "cut_off": false,
+   "slowdown": 1.125780361625022
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 122,
+   "reward": 1.0,
+   "tokens": 367,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 86,
+   "reward": 1.0,
+   "tokens": 138,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 117,
+   "reward": 1.0,
+   "tokens": 135,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 94,
+   "reward": 1.0,
+   "tokens": 258,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 114,
+   "reward": 1.0,
+   "tokens": 361,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 64,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 68,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 83,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 88,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 67,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 98,
+   "reward": 1.0,
+   "tokens": 1077,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 71,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 87,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 74,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 69,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 78,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 91,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 76,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 79,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 66,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 97,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 72,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 85,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 90,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 104,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 75,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 81,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 84,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 105,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 73,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 96,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 124,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 82,
+   "reward": 1.0,
+   "tokens": 1021,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 99,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 115,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 127,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 125,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 118,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 65,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 116,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 70,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 89,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 111,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 100,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 80,
+   "reward": 1.0,
+   "tokens": 742,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 93,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 113,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 119,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 123,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 121,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 110,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 95,
+   "reward": 1.0,
+   "tokens": 931,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 120,
+   "reward": 1.0,
+   "tokens": 1397,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 77,
+   "reward": 0.0,
+   "tokens": 1093,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 92,
+   "reward": 1.0,
+   "tokens": 437,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 102,
+   "reward": 1.0,
+   "tokens": 1257,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 112,
+   "reward": 0.0,
+   "tokens": 1492,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 101,
+   "reward": 1.0,
+   "tokens": 687,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 109,
+   "reward": 0.0,
+   "tokens": 2153,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 108,
+   "reward": 1.0,
+   "tokens": 665,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 126,
+   "reward": 0.0,
+   "tokens": 2429,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 106,
+   "reward": 1.0,
+   "tokens": 1162,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 107,
+   "reward": 1.0,
+   "tokens": 2197,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 103,
+   "reward": 1.0,
+   "tokens": 2273,
+   "cut_off": false,
+   "slowdown": 1.1183070289793986
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 73,
+   "reward": 0.0,
+   "tokens": 681,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 120,
+   "reward": 1.0,
+   "tokens": 331,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 79,
+   "reward": 0.0,
+   "tokens": 831,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 82,
+   "reward": 1.0,
+   "tokens": 465,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 66,
+   "reward": 0.0,
+   "tokens": 843,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 95,
+   "reward": 1.0,
+   "tokens": 627,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 77,
+   "reward": 1.0,
+   "tokens": 653,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 109,
+   "reward": 0.0,
+   "tokens": 822,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 69,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 64,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 94,
+   "reward": 1.0,
+   "tokens": 547,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 70,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 80,
+   "reward": 1.0,
+   "tokens": 492,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 71,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 99,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 114,
+   "reward": 1.0,
+   "tokens": 165,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 68,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 74,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 113,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 119,
+   "reward": 0.0,
+   "tokens": 741,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 105,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 72,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 87,
+   "reward": 1.0,
+   "tokens": 895,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 121,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 110,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 124,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 67,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 76,
+   "reward": 0.0,
+   "tokens": 1356,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 90,
+   "reward": 1.0,
+   "tokens": 922,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 92,
+   "reward": 1.0,
+   "tokens": 736,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 75,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 81,
+   "reward": 0.0,
+   "tokens": 867,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 111,
+   "reward": 1.0,
+   "tokens": 778,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 102,
+   "reward": 0.0,
+   "tokens": 1090,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 117,
+   "reward": 1.0,
+   "tokens": 66,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 122,
+   "reward": 1.0,
+   "tokens": 160,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 98,
+   "reward": 1.0,
+   "tokens": 1092,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 86,
+   "reward": 1.0,
+   "tokens": 372,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 83,
+   "reward": 1.0,
+   "tokens": 1367,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 101,
+   "reward": 1.0,
+   "tokens": 447,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 106,
+   "reward": 1.0,
+   "tokens": 568,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 103,
+   "reward": 1.0,
+   "tokens": 945,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 104,
+   "reward": 1.0,
+   "tokens": 533,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 123,
+   "reward": 1.0,
+   "tokens": 622,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 97,
+   "reward": 1.0,
+   "tokens": 761,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 89,
+   "reward": 0.0,
+   "tokens": 1262,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 126,
+   "reward": 0.0,
+   "tokens": 740,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 85,
+   "reward": 0.0,
+   "tokens": 1520,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 93,
+   "reward": 0.0,
+   "tokens": 783,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 65,
+   "reward": 0.0,
+   "tokens": 1930,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 91,
+   "reward": 0.0,
+   "tokens": 962,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 116,
+   "reward": 0.0,
+   "tokens": 1225,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 78,
+   "reward": 0.0,
+   "tokens": 1044,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 96,
+   "reward": 0.0,
+   "tokens": 1253,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 108,
+   "reward": 1.0,
+   "tokens": 540,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 127,
+   "reward": 1.0,
+   "tokens": 732,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 125,
+   "reward": 0.0,
+   "tokens": 1506,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 107,
+   "reward": 0.0,
+   "tokens": 1264,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 88,
+   "reward": 1.0,
+   "tokens": 1039,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 115,
+   "reward": 0.0,
+   "tokens": 1824,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 118,
+   "reward": 0.0,
+   "tokens": 1615,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 112,
+   "reward": 1.0,
+   "tokens": 512,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 100,
+   "reward": 0.0,
+   "tokens": 1487,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 84,
+   "reward": 0.0,
+   "tokens": 712,
+   "cut_off": false,
+   "slowdown": 1.1409594029418244
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 86,
+   "reward": 1.0,
+   "tokens": 138,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 114,
+   "reward": 1.0,
+   "tokens": 361,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 117,
+   "reward": 1.0,
+   "tokens": 135,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 80,
+   "reward": 1.0,
+   "tokens": 663,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 122,
+   "reward": 1.0,
+   "tokens": 367,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 92,
+   "reward": 1.0,
+   "tokens": 437,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 94,
+   "reward": 1.0,
+   "tokens": 393,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 101,
+   "reward": 1.0,
+   "tokens": 687,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 77,
+   "reward": 1.0,
+   "tokens": 860,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 120,
+   "reward": 1.0,
+   "tokens": 1416,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 82,
+   "reward": 1.0,
+   "tokens": 667,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 98,
+   "reward": 1.0,
+   "tokens": 1099,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 95,
+   "reward": 1.0,
+   "tokens": 820,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 87,
+   "reward": 0.0,
+   "tokens": 2169,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 115,
+   "reward": 0.0,
+   "tokens": 2558,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 108,
+   "reward": 1.0,
+   "tokens": 679,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 106,
+   "reward": 1.0,
+   "tokens": 1378,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 104,
+   "reward": 1.0,
+   "tokens": 2443,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 111,
+   "reward": 1.0,
+   "tokens": 1473,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 90,
+   "reward": 1.0,
+   "tokens": 2878,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 68,
+   "reward": 1.0,
+   "tokens": 3235,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 102,
+   "reward": 1.0,
+   "tokens": 1679,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 127,
+   "reward": 0.0,
+   "tokens": 3800,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 81,
+   "reward": 1.0,
+   "tokens": 3412,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 126,
+   "reward": 0.0,
+   "tokens": 3810,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 79,
+   "reward": 0.0,
+   "tokens": 4684,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 91,
+   "reward": 1.0,
+   "tokens": 4139,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 83,
+   "reward": 0.0,
+   "tokens": 5078,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 64,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 67,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 100,
+   "reward": 0.0,
+   "tokens": 5399,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 78,
+   "reward": 1.0,
+   "tokens": 5306,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 65,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 73,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 70,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 88,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 71,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 89,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 76,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 72,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 74,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 99,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 97,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 103,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 116,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 125,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 93,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 118,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 119,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 109,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 107,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 110,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 66,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 85,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 69,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 105,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 121,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 113,
+   "reward": 0.0,
+   "tokens": 5661,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 124,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 75,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 84,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 112,
+   "reward": 1.0,
+   "tokens": 2632,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 123,
+   "reward": 1.0,
+   "tokens": 6491,
+   "cut_off": false,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 96,
+   "reward": 0.0,
+   "tokens": 11502,
+   "cut_off": true,
+   "slowdown": 1.1478054270861495
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 120,
+   "reward": 1.0,
+   "tokens": 342,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 122,
+   "reward": 1.0,
+   "tokens": 160,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 117,
+   "reward": 1.0,
+   "tokens": 65,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 75,
+   "reward": 0.0,
+   "tokens": 902,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 82,
+   "reward": 1.0,
+   "tokens": 465,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 114,
+   "reward": 1.0,
+   "tokens": 165,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 108,
+   "reward": 1.0,
+   "tokens": 537,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 104,
+   "reward": 1.0,
+   "tokens": 533,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 95,
+   "reward": 1.0,
+   "tokens": 612,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 77,
+   "reward": 1.0,
+   "tokens": 650,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 81,
+   "reward": 0.0,
+   "tokens": 911,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 86,
+   "reward": 1.0,
+   "tokens": 372,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 97,
+   "reward": 1.0,
+   "tokens": 834,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 123,
+   "reward": 0.0,
+   "tokens": 344,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 71,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 67,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 84,
+   "reward": 0.0,
+   "tokens": 897,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 70,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 92,
+   "reward": 1.0,
+   "tokens": 806,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 74,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 106,
+   "reward": 1.0,
+   "tokens": 568,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 78,
+   "reward": 0.0,
+   "tokens": 1004,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 101,
+   "reward": 1.0,
+   "tokens": 457,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 126,
+   "reward": 0.0,
+   "tokens": 740,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 116,
+   "reward": 0.0,
+   "tokens": 1051,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 119,
+   "reward": 0.0,
+   "tokens": 718,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 112,
+   "reward": 1.0,
+   "tokens": 495,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 80,
+   "reward": 1.0,
+   "tokens": 488,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 102,
+   "reward": 1.0,
+   "tokens": 1101,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 88,
+   "reward": 1.0,
+   "tokens": 1037,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 94,
+   "reward": 1.0,
+   "tokens": 547,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 109,
+   "reward": 0.0,
+   "tokens": 787,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 73,
+   "reward": 0.0,
+   "tokens": 923,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 121,
+   "reward": 0.0,
+   "tokens": 956,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 87,
+   "reward": 1.0,
+   "tokens": 886,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 125,
+   "reward": 0.0,
+   "tokens": 974,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 90,
+   "reward": 1.0,
+   "tokens": 1104,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 66,
+   "reward": 0.0,
+   "tokens": 1245,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 69,
+   "reward": 0.0,
+   "tokens": 1785,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 127,
+   "reward": 1.0,
+   "tokens": 739,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 103,
+   "reward": 1.0,
+   "tokens": 930,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 111,
+   "reward": 1.0,
+   "tokens": 708,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 65,
+   "reward": 0.0,
+   "tokens": 1707,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 89,
+   "reward": 0.0,
+   "tokens": 1290,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 91,
+   "reward": 0.0,
+   "tokens": 953,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 68,
+   "reward": 0.0,
+   "tokens": 2053,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 100,
+   "reward": 0.0,
+   "tokens": 1408,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 110,
+   "reward": 0.0,
+   "tokens": 1284,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 72,
+   "reward": 0.0,
+   "tokens": 1512,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 124,
+   "reward": 0.0,
+   "tokens": 1489,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 76,
+   "reward": 0.0,
+   "tokens": 1996,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 98,
+   "reward": 1.0,
+   "tokens": 1091,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 79,
+   "reward": 0.0,
+   "tokens": 1734,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 85,
+   "reward": 0.0,
+   "tokens": 1566,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 64,
+   "reward": 0.0,
+   "tokens": 2245,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 113,
+   "reward": 0.0,
+   "tokens": 1435,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 83,
+   "reward": 1.0,
+   "tokens": 1500,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 93,
+   "reward": 1.0,
+   "tokens": 1450,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 105,
+   "reward": 0.0,
+   "tokens": 1751,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 115,
+   "reward": 0.0,
+   "tokens": 1822,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 99,
+   "reward": 0.0,
+   "tokens": 1540,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 107,
+   "reward": 1.0,
+   "tokens": 1124,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 118,
+   "reward": 1.0,
+   "tokens": 1861,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 96,
+   "reward": 1.0,
+   "tokens": 1861,
+   "cut_off": false,
+   "slowdown": 1.2006377190250959
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 183,
+   "reward": 0.0,
+   "tokens": 695,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 180,
+   "reward": 0.0,
+   "tokens": 304,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 158,
+   "reward": 1.0,
+   "tokens": 727,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 145,
+   "reward": 1.0,
+   "tokens": 295,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 135,
+   "reward": 1.0,
+   "tokens": 151,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 149,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 132,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 128,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 131,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 144,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 137,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 143,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 169,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 165,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 182,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 136,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 187,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 148,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 170,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 179,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 186,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 181,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 130,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 160,
+   "reward": 1.0,
+   "tokens": 300,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 150,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 155,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 134,
+   "reward": 1.0,
+   "tokens": 437,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 174,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 129,
+   "reward": 1.0,
+   "tokens": 405,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 176,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 154,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 178,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 157,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 159,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 188,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 184,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 163,
+   "reward": 1.0,
+   "tokens": 966,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 190,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 191,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 185,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 162,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 142,
+   "reward": 1.0,
+   "tokens": 720,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 168,
+   "reward": 1.0,
+   "tokens": 579,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 153,
+   "reward": 1.0,
+   "tokens": 269,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 177,
+   "reward": 1.0,
+   "tokens": 489,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 146,
+   "reward": 0.0,
+   "tokens": 474,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 173,
+   "reward": 1.0,
+   "tokens": 512,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 166,
+   "reward": 1.0,
+   "tokens": 998,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 147,
+   "reward": 1.0,
+   "tokens": 555,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 175,
+   "reward": 1.0,
+   "tokens": 736,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 133,
+   "reward": 0.0,
+   "tokens": 1281,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 189,
+   "reward": 0.0,
+   "tokens": 1327,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 141,
+   "reward": 0.0,
+   "tokens": 971,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 156,
+   "reward": 0.0,
+   "tokens": 1888,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 139,
+   "reward": 0.0,
+   "tokens": 2375,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 151,
+   "reward": 0.0,
+   "tokens": 2572,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 172,
+   "reward": 0.0,
+   "tokens": 2623,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 161,
+   "reward": 1.0,
+   "tokens": 1339,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 164,
+   "reward": 1.0,
+   "tokens": 946,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 167,
+   "reward": 1.0,
+   "tokens": 1014,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 171,
+   "reward": 0.0,
+   "tokens": 2327,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 152,
+   "reward": 1.0,
+   "tokens": 2683,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 140,
+   "reward": 1.0,
+   "tokens": 2684,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 138,
+   "reward": 0.0,
+   "tokens": 3585,
+   "cut_off": false,
+   "slowdown": 1.2337869434790907
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 129,
+   "reward": 1.0,
+   "tokens": 190,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 161,
+   "reward": 1.0,
+   "tokens": 281,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 147,
+   "reward": 1.0,
+   "tokens": 333,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 158,
+   "reward": 1.0,
+   "tokens": 146,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 139,
+   "reward": 0.0,
+   "tokens": 684,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 132,
+   "reward": 0.0,
+   "tokens": 702,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 156,
+   "reward": 0.0,
+   "tokens": 601,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 153,
+   "reward": 1.0,
+   "tokens": 144,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 128,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 159,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 154,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 135,
+   "reward": 1.0,
+   "tokens": 79,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 133,
+   "reward": 1.0,
+   "tokens": 898,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 151,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 174,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 130,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 182,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 146,
+   "reward": 0.0,
+   "tokens": 268,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 141,
+   "reward": 0.0,
+   "tokens": 694,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 142,
+   "reward": 1.0,
+   "tokens": 414,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 137,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 170,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 184,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 165,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 131,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 179,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 188,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 169,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 175,
+   "reward": 1.0,
+   "tokens": 536,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 177,
+   "reward": 1.0,
+   "tokens": 226,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 145,
+   "reward": 1.0,
+   "tokens": 99,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 148,
+   "reward": 0.0,
+   "tokens": 935,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 187,
+   "reward": 0.0,
+   "tokens": 638,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 168,
+   "reward": 1.0,
+   "tokens": 288,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 150,
+   "reward": 0.0,
+   "tokens": 532,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 138,
+   "reward": 0.0,
+   "tokens": 365,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 185,
+   "reward": 1.0,
+   "tokens": 413,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 152,
+   "reward": 0.0,
+   "tokens": 1093,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 160,
+   "reward": 1.0,
+   "tokens": 535,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 172,
+   "reward": 0.0,
+   "tokens": 573,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 136,
+   "reward": 1.0,
+   "tokens": 1258,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 186,
+   "reward": 0.0,
+   "tokens": 526,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 166,
+   "reward": 1.0,
+   "tokens": 427,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 167,
+   "reward": 1.0,
+   "tokens": 158,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 163,
+   "reward": 1.0,
+   "tokens": 212,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 171,
+   "reward": 1.0,
+   "tokens": 862,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 189,
+   "reward": 1.0,
+   "tokens": 532,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 190,
+   "reward": 1.0,
+   "tokens": 285,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 180,
+   "reward": 1.0,
+   "tokens": 258,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 173,
+   "reward": 1.0,
+   "tokens": 326,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 164,
+   "reward": 0.0,
+   "tokens": 424,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 183,
+   "reward": 1.0,
+   "tokens": 474,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 178,
+   "reward": 0.0,
+   "tokens": 421,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 157,
+   "reward": 0.0,
+   "tokens": 951,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 191,
+   "reward": 0.0,
+   "tokens": 319,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 140,
+   "reward": 1.0,
+   "tokens": 1667,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 144,
+   "reward": 0.0,
+   "tokens": 1807,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 162,
+   "reward": 0.0,
+   "tokens": 872,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 134,
+   "reward": 1.0,
+   "tokens": 284,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 181,
+   "reward": 1.0,
+   "tokens": 873,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 155,
+   "reward": 0.0,
+   "tokens": 1333,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 143,
+   "reward": 0.0,
+   "tokens": 954,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 149,
+   "reward": 0.0,
+   "tokens": 1440,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 176,
+   "reward": 1.0,
+   "tokens": 711,
+   "cut_off": false,
+   "slowdown": 1.290678361649702
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 158,
+   "reward": 1.0,
+   "tokens": 727,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 135,
+   "reward": 1.0,
+   "tokens": 151,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 129,
+   "reward": 1.0,
+   "tokens": 405,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 153,
+   "reward": 1.0,
+   "tokens": 275,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 145,
+   "reward": 1.0,
+   "tokens": 326,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 173,
+   "reward": 1.0,
+   "tokens": 477,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 147,
+   "reward": 1.0,
+   "tokens": 553,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 168,
+   "reward": 1.0,
+   "tokens": 579,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 180,
+   "reward": 0.0,
+   "tokens": 304,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 183,
+   "reward": 0.0,
+   "tokens": 697,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 177,
+   "reward": 1.0,
+   "tokens": 489,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 160,
+   "reward": 1.0,
+   "tokens": 304,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 142,
+   "reward": 1.0,
+   "tokens": 720,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 134,
+   "reward": 1.0,
+   "tokens": 443,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 164,
+   "reward": 1.0,
+   "tokens": 849,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 175,
+   "reward": 1.0,
+   "tokens": 758,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 167,
+   "reward": 1.0,
+   "tokens": 1156,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 163,
+   "reward": 1.0,
+   "tokens": 979,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 155,
+   "reward": 0.0,
+   "tokens": 2202,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 146,
+   "reward": 0.0,
+   "tokens": 474,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 133,
+   "reward": 0.0,
+   "tokens": 1141,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 141,
+   "reward": 0.0,
+   "tokens": 1006,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 138,
+   "reward": 0.0,
+   "tokens": 1445,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 189,
+   "reward": 0.0,
+   "tokens": 1006,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 139,
+   "reward": 0.0,
+   "tokens": 1867,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 161,
+   "reward": 1.0,
+   "tokens": 1339,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 166,
+   "reward": 1.0,
+   "tokens": 1309,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 185,
+   "reward": 1.0,
+   "tokens": 2170,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 131,
+   "reward": 0.0,
+   "tokens": 3957,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 171,
+   "reward": 0.0,
+   "tokens": 2083,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 191,
+   "reward": 1.0,
+   "tokens": 2349,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 132,
+   "reward": 1.0,
+   "tokens": 5020,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 187,
+   "reward": 1.0,
+   "tokens": 2968,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 156,
+   "reward": 1.0,
+   "tokens": 5284,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 128,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 136,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 172,
+   "reward": 0.0,
+   "tokens": 3502,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 137,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 159,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 144,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 150,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 162,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 130,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 151,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 169,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 157,
+   "reward": 1.0,
+   "tokens": 5610,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 186,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 181,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 149,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 174,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 179,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 152,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 190,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 170,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 140,
+   "reward": 0.0,
+   "tokens": 6408,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 188,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 184,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 143,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 178,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 154,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 148,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 182,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 176,
+   "reward": 1.0,
+   "tokens": 5115,
+   "cut_off": false,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 165,
+   "reward": 0.0,
+   "tokens": 8412,
+   "cut_off": true,
+   "slowdown": 1.1231270479519389
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 129,
+   "reward": 1.0,
+   "tokens": 163,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 139,
+   "reward": 0.0,
+   "tokens": 684,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 145,
+   "reward": 1.0,
+   "tokens": 99,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 146,
+   "reward": 1.0,
+   "tokens": 269,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 167,
+   "reward": 1.0,
+   "tokens": 158,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 150,
+   "reward": 0.0,
+   "tokens": 579,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 138,
+   "reward": 0.0,
+   "tokens": 480,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 147,
+   "reward": 1.0,
+   "tokens": 296,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 158,
+   "reward": 1.0,
+   "tokens": 146,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 142,
+   "reward": 1.0,
+   "tokens": 414,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 134,
+   "reward": 1.0,
+   "tokens": 297,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 153,
+   "reward": 1.0,
+   "tokens": 159,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 148,
+   "reward": 0.0,
+   "tokens": 944,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 133,
+   "reward": 1.0,
+   "tokens": 899,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 136,
+   "reward": 0.0,
+   "tokens": 1101,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 160,
+   "reward": 1.0,
+   "tokens": 535,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 141,
+   "reward": 1.0,
+   "tokens": 882,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 172,
+   "reward": 0.0,
+   "tokens": 573,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 128,
+   "reward": 0.0,
+   "tokens": 1075,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 157,
+   "reward": 0.0,
+   "tokens": 936,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 131,
+   "reward": 0.0,
+   "tokens": 1270,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 173,
+   "reward": 1.0,
+   "tokens": 308,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 162,
+   "reward": 0.0,
+   "tokens": 1094,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 155,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 179,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 166,
+   "reward": 1.0,
+   "tokens": 413,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 163,
+   "reward": 1.0,
+   "tokens": 212,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 170,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 184,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 190,
+   "reward": 1.0,
+   "tokens": 285,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 191,
+   "reward": 1.0,
+   "tokens": 316,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 174,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 168,
+   "reward": 1.0,
+   "tokens": 288,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 177,
+   "reward": 1.0,
+   "tokens": 226,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 189,
+   "reward": 0.0,
+   "tokens": 556,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 161,
+   "reward": 1.0,
+   "tokens": 278,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 183,
+   "reward": 1.0,
+   "tokens": 474,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 135,
+   "reward": 1.0,
+   "tokens": 71,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 180,
+   "reward": 1.0,
+   "tokens": 260,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 130,
+   "reward": 0.0,
+   "tokens": 1262,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 152,
+   "reward": 0.0,
+   "tokens": 1028,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 178,
+   "reward": 0.0,
+   "tokens": 469,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 144,
+   "reward": 0.0,
+   "tokens": 1741,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 175,
+   "reward": 1.0,
+   "tokens": 551,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 187,
+   "reward": 0.0,
+   "tokens": 1291,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 185,
+   "reward": 1.0,
+   "tokens": 428,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 156,
+   "reward": 0.0,
+   "tokens": 607,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 164,
+   "reward": 0.0,
+   "tokens": 696,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 186,
+   "reward": 0.0,
+   "tokens": 525,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 176,
+   "reward": 1.0,
+   "tokens": 706,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 149,
+   "reward": 0.0,
+   "tokens": 1265,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 140,
+   "reward": 0.0,
+   "tokens": 1442,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 132,
+   "reward": 0.0,
+   "tokens": 1351,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 151,
+   "reward": 0.0,
+   "tokens": 987,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 188,
+   "reward": 0.0,
+   "tokens": 1667,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 143,
+   "reward": 0.0,
+   "tokens": 1108,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 165,
+   "reward": 0.0,
+   "tokens": 2182,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 154,
+   "reward": 0.0,
+   "tokens": 1145,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 181,
+   "reward": 1.0,
+   "tokens": 782,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 137,
+   "reward": 0.0,
+   "tokens": 2517,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 169,
+   "reward": 0.0,
+   "tokens": 5560,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 159,
+   "reward": 0.0,
+   "tokens": 5907,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 171,
+   "reward": 1.0,
+   "tokens": 2715,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 182,
+   "reward": 0.0,
+   "tokens": 916,
+   "cut_off": false,
+   "slowdown": 1.190734287501758
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 226,
+   "reward": 1.0,
+   "tokens": 517,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 251,
+   "reward": 1.0,
+   "tokens": 318,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 233,
+   "reward": 1.0,
+   "tokens": 959,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 243,
+   "reward": 1.0,
+   "tokens": 568,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 194,
+   "reward": 1.0,
+   "tokens": 563,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 229,
+   "reward": 1.0,
+   "tokens": 761,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 235,
+   "reward": 0.0,
+   "tokens": 882,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 192,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 201,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 195,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 193,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 204,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 221,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 196,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 206,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 210,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 205,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 209,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 230,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 199,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 202,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 222,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 197,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 218,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 200,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 238,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 247,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 239,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 215,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 213,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 240,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 236,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 211,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 208,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 198,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 203,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 250,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 231,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 214,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 234,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 242,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 237,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 219,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 225,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 248,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 207,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 224,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 216,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 228,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 212,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 253,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 254,
+   "reward": 1.0,
+   "tokens": 955,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 244,
+   "reward": 0.0,
+   "tokens": 1133,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 246,
+   "reward": 0.0,
+   "tokens": 3070,
+   "cut_off": true,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 223,
+   "reward": 1.0,
+   "tokens": 1543,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 232,
+   "reward": 1.0,
+   "tokens": 1510,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 249,
+   "reward": 1.0,
+   "tokens": 976,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 217,
+   "reward": 1.0,
+   "tokens": 1207,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 241,
+   "reward": 0.0,
+   "tokens": 2239,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 227,
+   "reward": 0.0,
+   "tokens": 2384,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 255,
+   "reward": 0.0,
+   "tokens": 2553,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 245,
+   "reward": 1.0,
+   "tokens": 1747,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 220,
+   "reward": 1.0,
+   "tokens": 1457,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 252,
+   "reward": 1.0,
+   "tokens": 2338,
+   "cut_off": false,
+   "slowdown": 1.2101391013608145
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 195,
+   "reward": 1.0,
+   "tokens": 437,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 226,
+   "reward": 1.0,
+   "tokens": 457,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 193,
+   "reward": 1.0,
+   "tokens": 797,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 235,
+   "reward": 1.0,
+   "tokens": 769,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 244,
+   "reward": 0.0,
+   "tokens": 704,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 220,
+   "reward": 0.0,
+   "tokens": 745,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 215,
+   "reward": 0.0,
+   "tokens": 800,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 230,
+   "reward": 0.0,
+   "tokens": 883,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 238,
+   "reward": 1.0,
+   "tokens": 690,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 192,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 203,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 204,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 198,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 197,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 223,
+   "reward": 1.0,
+   "tokens": 792,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 242,
+   "reward": 0.0,
+   "tokens": 860,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 206,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 199,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 219,
+   "reward": 0.0,
+   "tokens": 981,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 196,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 211,
+   "reward": 0.0,
+   "tokens": 989,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 202,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 212,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 213,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 205,
+   "reward": 0.0,
+   "tokens": 1323,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 201,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 248,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 247,
+   "reward": 0.0,
+   "tokens": 1049,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 200,
+   "reward": 0.0,
+   "tokens": 1686,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 231,
+   "reward": 0.0,
+   "tokens": 1293,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 225,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 222,
+   "reward": 1.0,
+   "tokens": 787,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 216,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 208,
+   "reward": 0.0,
+   "tokens": 1383,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 241,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 209,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 240,
+   "reward": 0.0,
+   "tokens": 663,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 214,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 234,
+   "reward": 0.0,
+   "tokens": 1156,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 194,
+   "reward": 1.0,
+   "tokens": 332,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 249,
+   "reward": 1.0,
+   "tokens": 461,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 252,
+   "reward": 1.0,
+   "tokens": 1184,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 251,
+   "reward": 1.0,
+   "tokens": 771,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 229,
+   "reward": 1.0,
+   "tokens": 820,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 227,
+   "reward": 0.0,
+   "tokens": 1010,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 253,
+   "reward": 0.0,
+   "tokens": 668,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 254,
+   "reward": 0.0,
+   "tokens": 668,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 210,
+   "reward": 0.0,
+   "tokens": 423,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 243,
+   "reward": 1.0,
+   "tokens": 392,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 232,
+   "reward": 1.0,
+   "tokens": 755,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 221,
+   "reward": 0.0,
+   "tokens": 1160,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 237,
+   "reward": 0.0,
+   "tokens": 801,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 239,
+   "reward": 0.0,
+   "tokens": 1005,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 250,
+   "reward": 1.0,
+   "tokens": 992,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 228,
+   "reward": 0.0,
+   "tokens": 1142,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 246,
+   "reward": 0.0,
+   "tokens": 992,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 217,
+   "reward": 1.0,
+   "tokens": 859,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 236,
+   "reward": 0.0,
+   "tokens": 1393,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 218,
+   "reward": 0.0,
+   "tokens": 1737,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 207,
+   "reward": 0.0,
+   "tokens": 937,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 224,
+   "reward": 0.0,
+   "tokens": 1636,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 255,
+   "reward": 0.0,
+   "tokens": 837,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 233,
+   "reward": 1.0,
+   "tokens": 860,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 245,
+   "reward": 1.0,
+   "tokens": 1427,
+   "cut_off": false,
+   "slowdown": 1.1094647982375758
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 229,
+   "reward": 1.0,
+   "tokens": 780,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 235,
+   "reward": 1.0,
+   "tokens": 761,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 233,
+   "reward": 1.0,
+   "tokens": 1008,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 251,
+   "reward": 1.0,
+   "tokens": 318,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 252,
+   "reward": 0.0,
+   "tokens": 1247,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 217,
+   "reward": 1.0,
+   "tokens": 733,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 226,
+   "reward": 1.0,
+   "tokens": 517,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 243,
+   "reward": 1.0,
+   "tokens": 629,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 244,
+   "reward": 0.0,
+   "tokens": 1133,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 254,
+   "reward": 1.0,
+   "tokens": 958,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 249,
+   "reward": 1.0,
+   "tokens": 1080,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 232,
+   "reward": 1.0,
+   "tokens": 1512,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 224,
+   "reward": 0.0,
+   "tokens": 2559,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 227,
+   "reward": 0.0,
+   "tokens": 2273,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 223,
+   "reward": 1.0,
+   "tokens": 1772,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 193,
+   "reward": 1.0,
+   "tokens": 3566,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 253,
+   "reward": 1.0,
+   "tokens": 2471,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 241,
+   "reward": 1.0,
+   "tokens": 2433,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 194,
+   "reward": 1.0,
+   "tokens": 3219,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 245,
+   "reward": 1.0,
+   "tokens": 3387,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 250,
+   "reward": 1.0,
+   "tokens": 3817,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 221,
+   "reward": 1.0,
+   "tokens": 4159,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 192,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 236,
+   "reward": 0.0,
+   "tokens": 5052,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 195,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 201,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 196,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 240,
+   "reward": 1.0,
+   "tokens": 4827,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 198,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 197,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 208,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 210,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 204,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 200,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 219,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 214,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 207,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 216,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 215,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 220,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 211,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 213,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 218,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 209,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 225,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 199,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 237,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 231,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 242,
+   "reward": 0.0,
+   "tokens": 5740,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 203,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 239,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 212,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 206,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 205,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 238,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 234,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 202,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 247,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 248,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 222,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 228,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 230,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 255,
+   "reward": 0.0,
+   "tokens": 7024,
+   "cut_off": false,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 246,
+   "reward": 0.0,
+   "tokens": 7152,
+   "cut_off": true,
+   "slowdown": 1.175496318112522
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 193,
+   "reward": 0.0,
+   "tokens": 807,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 215,
+   "reward": 0.0,
+   "tokens": 794,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 192,
+   "reward": 0.0,
+   "tokens": 1323,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 244,
+   "reward": 0.0,
+   "tokens": 724,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 197,
+   "reward": 0.0,
+   "tokens": 1202,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 220,
+   "reward": 0.0,
+   "tokens": 875,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 194,
+   "reward": 1.0,
+   "tokens": 332,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 217,
+   "reward": 1.0,
+   "tokens": 887,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 243,
+   "reward": 1.0,
+   "tokens": 392,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 235,
+   "reward": 1.0,
+   "tokens": 722,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 207,
+   "reward": 0.0,
+   "tokens": 927,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 221,
+   "reward": 0.0,
+   "tokens": 1098,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 223,
+   "reward": 1.0,
+   "tokens": 791,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 238,
+   "reward": 1.0,
+   "tokens": 732,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 226,
+   "reward": 1.0,
+   "tokens": 463,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 233,
+   "reward": 1.0,
+   "tokens": 906,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 242,
+   "reward": 0.0,
+   "tokens": 865,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 211,
+   "reward": 0.0,
+   "tokens": 1005,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 241,
+   "reward": 1.0,
+   "tokens": 811,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 201,
+   "reward": 0.0,
+   "tokens": 1622,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 249,
+   "reward": 1.0,
+   "tokens": 472,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 237,
+   "reward": 0.0,
+   "tokens": 1026,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 216,
+   "reward": 0.0,
+   "tokens": 1097,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 206,
+   "reward": 0.0,
+   "tokens": 1806,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 227,
+   "reward": 0.0,
+   "tokens": 1010,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 199,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 203,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 202,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 229,
+   "reward": 1.0,
+   "tokens": 817,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 196,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 204,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 198,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 255,
+   "reward": 0.0,
+   "tokens": 840,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 208,
+   "reward": 0.0,
+   "tokens": 1313,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 212,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 232,
+   "reward": 1.0,
+   "tokens": 764,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 230,
+   "reward": 1.0,
+   "tokens": 867,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 234,
+   "reward": 0.0,
+   "tokens": 1207,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 205,
+   "reward": 0.0,
+   "tokens": 1273,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 239,
+   "reward": 0.0,
+   "tokens": 980,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 253,
+   "reward": 1.0,
+   "tokens": 822,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 254,
+   "reward": 0.0,
+   "tokens": 732,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 251,
+   "reward": 1.0,
+   "tokens": 771,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 246,
+   "reward": 0.0,
+   "tokens": 881,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 236,
+   "reward": 0.0,
+   "tokens": 1156,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 222,
+   "reward": 1.0,
+   "tokens": 824,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 252,
+   "reward": 0.0,
+   "tokens": 1256,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 247,
+   "reward": 0.0,
+   "tokens": 1139,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 200,
+   "reward": 0.0,
+   "tokens": 2041,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 195,
+   "reward": 0.0,
+   "tokens": 644,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 224,
+   "reward": 0.0,
+   "tokens": 1032,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 225,
+   "reward": 0.0,
+   "tokens": 1945,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 248,
+   "reward": 0.0,
+   "tokens": 2576,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 219,
+   "reward": 0.0,
+   "tokens": 2876,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 214,
+   "reward": 0.0,
+   "tokens": 2881,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 228,
+   "reward": 0.0,
+   "tokens": 3253,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 210,
+   "reward": 0.0,
+   "tokens": 2604,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 250,
+   "reward": 1.0,
+   "tokens": 1860,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 231,
+   "reward": 0.0,
+   "tokens": 2737,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 209,
+   "reward": 0.0,
+   "tokens": 3273,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 218,
+   "reward": 0.0,
+   "tokens": 1462,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 245,
+   "reward": 0.0,
+   "tokens": 1453,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 213,
+   "reward": 0.0,
+   "tokens": 5696,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 240,
+   "reward": 1.0,
+   "tokens": 2506,
+   "cut_off": false,
+   "slowdown": 1.1480397675034386
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 267,
+   "reward": 0.0,
+   "tokens": 1369,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 260,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 256,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 265,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 257,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 259,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 261,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 274,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 264,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 271,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 268,
+   "reward": 1.0,
+   "tokens": 832,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 273,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 277,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 278,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 270,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 263,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 275,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 266,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 258,
+   "reward": 0.0,
+   "tokens": 1085,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 272,
+   "reward": 0.0,
+   "tokens": 1681,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 269,
+   "reward": 1.0,
+   "tokens": 1116,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 262,
+   "reward": 1.0,
+   "tokens": 1300,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "base",
+   "limit": 2048,
+   "problem": 276,
+   "reward": 1.0,
+   "tokens": 1498,
+   "cut_off": false,
+   "slowdown": 1.12064450658644
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 258,
+   "reward": 0.0,
+   "tokens": 713,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 261,
+   "reward": 0.0,
+   "tokens": 825,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 257,
+   "reward": 0.0,
+   "tokens": 961,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 263,
+   "reward": 1.0,
+   "tokens": 552,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 268,
+   "reward": 1.0,
+   "tokens": 558,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 265,
+   "reward": 0.0,
+   "tokens": 541,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 264,
+   "reward": 0.0,
+   "tokens": 726,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 276,
+   "reward": 1.0,
+   "tokens": 863,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 256,
+   "reward": 0.0,
+   "tokens": 1442,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 262,
+   "reward": 0.0,
+   "tokens": 695,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 260,
+   "reward": 0.0,
+   "tokens": 1004,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 273,
+   "reward": 0.0,
+   "tokens": 753,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 266,
+   "reward": 0.0,
+   "tokens": 1129,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 275,
+   "reward": 0.0,
+   "tokens": 2048,
+   "cut_off": true,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 270,
+   "reward": 0.0,
+   "tokens": 1363,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 269,
+   "reward": 1.0,
+   "tokens": 1044,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 272,
+   "reward": 1.0,
+   "tokens": 774,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 278,
+   "reward": 1.0,
+   "tokens": 694,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 259,
+   "reward": 0.0,
+   "tokens": 1422,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 274,
+   "reward": 0.0,
+   "tokens": 1692,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 271,
+   "reward": 0.0,
+   "tokens": 2006,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 267,
+   "reward": 1.0,
+   "tokens": 1194,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "trained",
+   "limit": 2048,
+   "problem": 277,
+   "reward": 0.0,
+   "tokens": 1026,
+   "cut_off": false,
+   "slowdown": 1.101984585580245
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 273,
+   "reward": 0.0,
+   "tokens": 823,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 272,
+   "reward": 0.0,
+   "tokens": 929,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 268,
+   "reward": 1.0,
+   "tokens": 833,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 267,
+   "reward": 0.0,
+   "tokens": 1369,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 269,
+   "reward": 1.0,
+   "tokens": 1108,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 276,
+   "reward": 1.0,
+   "tokens": 1270,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 258,
+   "reward": 1.0,
+   "tokens": 1944,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 262,
+   "reward": 0.0,
+   "tokens": 3396,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 256,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 265,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 260,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 257,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 271,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 266,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 277,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 270,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 259,
+   "reward": 0.0,
+   "tokens": 6068,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 264,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 275,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 278,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 261,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 274,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "base",
+   "limit": 6144,
+   "problem": 263,
+   "reward": 1.0,
+   "tokens": 6061,
+   "cut_off": false,
+   "slowdown": 1.049973412680898
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 265,
+   "reward": 0.0,
+   "tokens": 541,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 262,
+   "reward": 0.0,
+   "tokens": 699,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 272,
+   "reward": 1.0,
+   "tokens": 774,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 263,
+   "reward": 1.0,
+   "tokens": 621,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 268,
+   "reward": 1.0,
+   "tokens": 558,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 276,
+   "reward": 1.0,
+   "tokens": 853,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 256,
+   "reward": 0.0,
+   "tokens": 1274,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 261,
+   "reward": 0.0,
+   "tokens": 825,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 264,
+   "reward": 0.0,
+   "tokens": 749,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 269,
+   "reward": 1.0,
+   "tokens": 1023,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 258,
+   "reward": 0.0,
+   "tokens": 706,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 267,
+   "reward": 1.0,
+   "tokens": 1186,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 266,
+   "reward": 0.0,
+   "tokens": 1132,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 259,
+   "reward": 0.0,
+   "tokens": 1299,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 273,
+   "reward": 0.0,
+   "tokens": 740,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 271,
+   "reward": 0.0,
+   "tokens": 1444,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 260,
+   "reward": 0.0,
+   "tokens": 1848,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 274,
+   "reward": 0.0,
+   "tokens": 1680,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 275,
+   "reward": 0.0,
+   "tokens": 2593,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 257,
+   "reward": 0.0,
+   "tokens": 1292,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 278,
+   "reward": 1.0,
+   "tokens": 698,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 270,
+   "reward": 0.0,
+   "tokens": 6144,
+   "cut_off": true,
+   "slowdown": 1.051156048283187
+  },
+  {
+   "model": "trained",
+   "limit": 6144,
+   "problem": 277,
+   "reward": 0.0,
+   "tokens": 965,
+   "cut_off": false,
+   "slowdown": 1.051156048283187
+  }
+ ],
+ "usd": 1.08135596
+}
