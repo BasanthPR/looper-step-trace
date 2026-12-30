@@ -56,10 +56,9 @@ def worst_case(trials, encode):
     return total
 
 
-async def submit(sampler, params_for, request):
-    prompt, longest, n = request
+async def submit_call(sampler, params, prompt, n):
     began = time.monotonic()
-    operation = await sampler.sample(prompt, params=params_for(longest), n=n)
+    operation = await sampler.sample(prompt, params=params, n=n)
     return dict(operation=operation, began=began, accepted=time.monotonic())
 
 
@@ -67,6 +66,27 @@ async def finish(call):
     call["result"] = await call["operation"].result(timeout_s=1200)
     call["done"] = time.monotonic()
     return call
+
+
+async def one_call(sampler, params, prompt, n):
+    return await finish(await submit_call(sampler, params, prompt, n))
+
+
+async def usage_of(calls):
+    """The tokens those calls are billed for, as the service counts them."""
+    reading = asyncio.Semaphore(32)
+
+    async def used(call):
+        async with reading:
+            return await call["operation"].usage()
+
+    usage = await asyncio.gather(*(used(c) for c in calls))
+    return {f"{k}_tokens": sum(getattr(u, f"num_{k}_tokens") for u in usage) for k in ("prompt", "generated", "cached")}
+
+
+def submit(sampler, params_for, request):
+    prompt, longest, n = request
+    return submit_call(sampler, params_for(longest), prompt, n)
 
 
 async def one(sampler, params_for, request):
@@ -88,17 +108,10 @@ async def run_trial(sampler, params_for, trial, tag, encode, settle=2.0):
     main = await asyncio.gather(*(one(sampler, params_for, r) for r in requests["main"]))
     first = await asyncio.gather(*first)
     wall = max(c["done"] for c in first + main) - began
-    reading = asyncio.Semaphore(32)
-
-    async def used(call):
-        async with reading:
-            return await call["operation"].usage()
-
-    usage = await asyncio.gather(*(used(c) for c in first + main))
+    used = await usage_of(first + main)
     sequences = [s for c in main for s in c["result"].sequences]
     row = dict(trial, wall_s=round(wall, 2), requests=len(first) + len(main),
-               prompt_tokens=sum(u.num_prompt_tokens for u in usage), generated_tokens=sum(u.num_generated_tokens for u in usage),
-               cached_tokens=sum(u.num_cached_tokens for u in usage),
+               **used,
                calls=[[round(c["accepted"] - c["began"], 3), round(c["done"] - c["began"], 3), sum(len(s.token_ids) for s in c["result"].sequences)] for c in main],
                distinct_answers=len({tuple(s.token_ids) for s in sequences}), answers=len(sequences))
     if trial["test"] == "pool":
