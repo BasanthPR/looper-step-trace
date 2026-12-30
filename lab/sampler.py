@@ -56,21 +56,33 @@ def worst_case(trials, encode):
     return total
 
 
-async def one(sampler, params_for, request):
+async def submit(sampler, params_for, request):
     prompt, longest, n = request
     began = time.monotonic()
     operation = await sampler.sample(prompt, params=params_for(longest), n=n)
-    accepted = time.monotonic()
-    result = await operation.result(timeout_s=1200)
-    return dict(operation=operation, began=began, accepted=accepted, done=time.monotonic(), result=result)
+    return dict(operation=operation, began=began, accepted=time.monotonic())
+
+
+async def finish(call):
+    call["result"] = await call["operation"].result(timeout_s=1200)
+    call["done"] = time.monotonic()
+    return call
+
+
+async def one(sampler, params_for, request):
+    return await finish(await submit(sampler, params_for, request))
 
 
 async def run_trial(sampler, params_for, trial, tag, encode, settle=2.0):
     requests = build(trial, tag, encode)
     began = time.monotonic()
-    first = [asyncio.create_task(one(sampler, params_for, r)) for r in requests["first"]]
+    # Every 'first' request is accepted before anything else is sent: submissions queue behind one another, and a
+    # first version that only waited 2 s measured that queue instead of the connection pool.
+    submitted = await asyncio.gather(*(submit(sampler, params_for, r) for r in requests["first"]))
+    all_in = round(time.monotonic() - began, 2)
+    first = [asyncio.create_task(finish(c)) for c in submitted]
     if trial["test"] == "pool":
-        await asyncio.sleep(settle)                 # every long request is in and being waited for
+        await asyncio.sleep(settle)                 # every long request is now being waited for
     else:
         await asyncio.gather(*first)                # the warm-up is done before the cache is asked for
     main = await asyncio.gather(*(one(sampler, params_for, r) for r in requests["main"]))
@@ -91,7 +103,7 @@ async def run_trial(sampler, params_for, trial, tag, encode, settle=2.0):
                distinct_answers=len({tuple(s.token_ids) for s in sequences}), answers=len(sequences))
     if trial["test"] == "pool":
         probe = main[0]
-        row.update(short_submit_s=round(probe["accepted"] - probe["began"], 2), short_total_s=round(probe["done"] - probe["began"], 2),
+        row.update(all_long_accepted_s=all_in, short_submit_s=round(probe["accepted"] - probe["began"], 2), short_total_s=round(probe["done"] - probe["began"], 2),
                    long_unread=sum(c["done"] > probe["began"] for c in first),
                    long_first_done_s=round(min(c["done"] - c["began"] for c in first), 2),
                    long_median_done_s=round(statistics.median(c["done"] - c["began"] for c in first), 2))
