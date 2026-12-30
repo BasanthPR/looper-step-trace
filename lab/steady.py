@@ -98,6 +98,8 @@ def report(rows):
     both = lambda pair, unit="": f"{pair[0]}{unit}, {pair[1]}{unit}"
     lines += [f"| {r['order']} {r.get('pool', '')} | {r['rate']} | {r['requests']} | {r['done_per_s']} | {r['generated_per_s']:,} | {both(r['accept_s'])} | "
               f"{both(r['latency_s'])} | {both(r['length'])} | {r['at_limit']} | {both(r['sent_late_s'])} |" for r in rows if r["test"] == "steady"]
+    if not any(r["test"] == "fanout" for r in rows):
+        return "\n".join(lines) + "\n"
     lines += ["", "## eight answers to 8 problems: one request or eight, adapter sampler", "",
               "| run | mode | wall | requests | prompt tokens billed | cached | generated |", "|---|---|---|---|---|---|---|"]
     lines += [f"| {r['order']} | {r['mode']} | {r['wall_s']} s | {r['requests']} | {r['prompt_tokens']:,} | {r['cached_tokens']:,} | {r['generated_tokens']:,} |"

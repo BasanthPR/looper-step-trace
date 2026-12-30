@@ -8,6 +8,8 @@ is the time from sending a request until the sampler took it, and "generating" f
 import html, json, sys
 from pathlib import Path
 
+from step_trace.summarize import summary
+
 # The stages in the order an attempt meets them, with colours checked for colour blindness in this order: light, dark.
 STAGES = (("environment", "sandbox start", "#257de0", "#338ced"), ("submit", "waiting to be accepted", "#f47230", "#e76624"),
           ("generate", "generating", "#00b894", "#00a888"), ("tool", "tool run", "#f2a600", "#d28e05"),
@@ -46,6 +48,10 @@ def step(trace, number):
              ("attempts right", f"{sum(a['reward'] == 1 for a in attempts)} of {len(attempts)}"),
              ("problems that can teach", f"{sum(len(set(g)) > 1 for g in groups.values())} of {len(groups)}"),
              ("cut off", str(sum(a["stop"].startswith("max_") for a in attempts))), ("graded again", str(about.get("regraded", "–")))]
+    if any(s["stage"] == "sample" for s in trace["spans"]):
+        s = summary(trace)
+        tiles += [("request p50 / p95", f"{s['request_p50_s']:.1f} / {s['request_p95_s']:.1f} s"), ("most in flight", str(s["peak_in_flight"])),
+                  ("sampling cost", f"${s['sampling_usd']:.3f}" if s["sampling_usd"] is not None else "–")]
     x = lambda t: LEFT + WIDE * (t - begin) / total
     height = len(order) * ROW + 24
     marks = []

@@ -9,12 +9,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from looper_cookbook import train_rl
+from looper_cookbook.algorithms.length_penalty import LengthPenalty
 from looper_cookbook.datasets.tasks import TaskDataset
 from looper_cookbook.environments.coding import TOOLS, CodeTest
 from looper_cookbook.episode_sessions.base import EpisodeSession, rollout
 from looper_cookbook.recipes.code_rl import tasks as deepcoder
 from looper_cookbook.recipes.code_rl.train import LEARNING_RATES, fitting
-from looper_sdk import SamplingParams
+from looper_sdk import Dapo, Grpo, SamplingParams
 from step_trace import data, view
 from step_trace.connections import roomy
 from step_trace.future import Hoisting, needs_hoisting
@@ -24,7 +25,7 @@ from step_trace.record import Recorder, Traced
 from step_trace.summarize import summary
 from step_trace.vm import watch
 
-SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share", "future_imports")
+SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share", "future_imports", "request_p95_s", "peak_in_flight", "cut_off_scored_wrong", "sampling_usd")
 
 
 def on_demand(task):
@@ -66,7 +67,7 @@ def interval(after, before, draws=10_000, seed=0):
 
 
 # What must be the same for a resumed run to continue the one it saved.
-SAME = ("model", "batch_size", "group_size", "seed", "problems", "eval_problems", "max_turn_tokens", "max_episode_tokens")
+SAME = ("model", "batch_size", "group_size", "seed", "problems", "eval_problems", "max_turn_tokens", "max_episode_tokens", "loss", "length_penalty")
 
 
 def resumption(run_dir, args):
@@ -100,10 +101,19 @@ async def measure(tasks, runtime, sampler, at_once, graders, load, limit):
     return episodes, dict(canary_slowdown=max(h["canary_slowdown"] for h in seen), regraded=sum(h["regraded"] for h in seen))
 
 
+def loop_config(args):
+    """GRPO as the recipe ships it, or with one published change: DAPO's clip-higher, Dr. GRPO's undivided advantage,
+    or DAPO's soft penalty on turns near the length limit (which the cookbook applies only to groups that can teach)."""
+    loss = dict(grpo=Grpo(), dapo=Dapo(), **{"dr-grpo": Grpo(scale_by_std=False)})[args.loss]
+    penalty = LengthPenalty(max_tokens=args.max_turn_tokens, buffer_tokens=args.max_turn_tokens // 4, factor=args.length_penalty) if args.length_penalty else None
+    return train_rl.Config(params=SamplingParams(max_tokens=args.max_turn_tokens, temperature=1.0), group_size=args.group_size, save_every=args.save_every,
+                           loss=loss, length_penalty=penalty)
+
+
 async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, watching=watch, load=unmetered, resumed=None, facts=None):
     """The loop: measure, then sample, grade and train for each step, then measure again. Returns the run's report."""
     out.mkdir(parents=True, exist_ok=True)
-    loop = train_rl.Config(params=SamplingParams(max_tokens=args.max_turn_tokens, temperature=1.0), group_size=args.group_size, save_every=args.save_every)
+    loop = loop_config(args)
     runtime, greedy = EpisodeSession.Runtime(formatter=formatter, params=loop.params), train_rl.eval_runtime(loop, formatter)
     names = {id(task): i for i, task in enumerate(train_tasks)}; dataset = TaskDataset(train_tasks, batch_size=args.batch_size, seed=args.seed)
     at_once, used, rows, report = args.batch_size * args.group_size, 0, [], dict(settings={k: str(v) for k, v in vars(args).items()})
@@ -161,6 +171,8 @@ def arguments(given=None):
     cli.add_argument("--sandbox-start", choices=("alternate", "on-demand", "before"), default="alternate", help="when the tool's sandbox starts; before is Goaly's recipe, alternate compares the two")
     cli.add_argument("--token-budget", type=int, default=12_000_000, help="stop before a step expected to pass this many tokens, read and written; judged by the largest step so far")
     cli.add_argument("--save-every", type=int, default=5, help="steps between saved checkpoints")
+    cli.add_argument("--loss", choices=("grpo", "dapo", "dr-grpo"), default="grpo", help="one published change to the loss at a time")
+    cli.add_argument("--length-penalty", type=float, default=0.0, help="largest penalty for a turn near the length limit (DAPO); 0 is off")
     cli.add_argument("--resume", help="a runs/ directory whose last checkpoint to continue from")
     cli.add_argument("--graders", type=int, default=8, help="sandboxes that run tests at once; match the Docker machine's CPUs, 0 is no limit")
     cli.add_argument("--canary-slowdown", type=float, default=1.5, help="grade zeros again after a rollout in which the canary slowed past this")
