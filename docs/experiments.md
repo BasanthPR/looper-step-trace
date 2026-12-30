@@ -12,4 +12,6 @@ Every paid run, in order. A forecast is committed before the run it is about, so
 | 6 | Does the whole loop work? | | [two-step trial](../results/trial/README.md) | Fix cut-off answers before the long run |
 | 7 | Does stating the limit cut fewer answers off? | [forecast](../results/screen_forecast.md) | [comparison](../results/screen_compare.md) | Not by enough: stock prompt kept |
 | 8 | Which training problems can a group learn from? | [forecast](../results/screen_forecast.md) | [screen](../results/screen_select.md) | Train on the 93 of 300 solved sometimes |
-| 9 | What do 20 steps change? | [forecast](../results/long_run_forecast.md) | | |
+| 9 | What do 20 steps change? | [forecast](../results/long_run_forecast.md) | [the run](../results/long_run/README.md) | 84 to 111 of 279, far above forecast, so checked before believing |
+| 10 | Is that gain better programming, or shorter answers? | [forecast and rule](../results/recheck_forecast.md) | [the check](../results/long_run/README.md#the-check) | Shorter answers. No claim of better programming |
+| 11 | Does temperature 0 repeat? | | [16 prompts twice](../results/repeat.json) | No: 5 of 16 identical. Report it to Goaly |

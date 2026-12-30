@@ -42,3 +42,11 @@ Little's law.
 
 Both flags are off. One change at a time, a forecast committed before the run, and the same problems either side. Twenty
 steps will not show which loss is better; they can show whether the trace moves as forecast.
+
+## Before believing a gain (learned from the 20-step run)
+
+- Score both models at a token limit neither should hit. A limit that cuts one of them more than the other measures length,
+  not skill.
+- Write the forecast and the rule for a surprising result before the run, and commit them.
+- Repeat one measurement. The hosted sampler does not repeat at temperature 0, so one pass has noise that an interval over
+  problems does not show.

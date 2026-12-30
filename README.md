@@ -3,8 +3,10 @@
 For each Code RL training step on Goaly's Looper: what it waited for, what it cost, and whether its rewards can be trusted.
 It builds on the Looper cookbook's `code_rl` recipe (GRPO with LoRA, DeepCoder problems, Docker sandboxes).
 
-**Status:** the sampler has been load-tested on Looper. No training step has run yet, so nothing here says anything
-about what the model learns.
+**Status:** a 20-step run on Looper is done. LiveCodeBench went from 84 to 111 of 279, but a check showed that is mostly the
+model learning to answer within the 2,048-token limit, not better programming. It does write much shorter answers at about
+the same accuracy. Start with [the run write-up](results/long_run/README.md); every paid run is in
+[the experiment log](docs/experiments.md).
 
 ## Before you begin
 
@@ -18,6 +20,9 @@ Python 3.12, `uv`, and Docker. Looper calls spend credit.
 Set `LOOPER_API_KEY` in your shell (never in a file in this repo), then:
 
     uv run python train.py --steps 2 --save-every 2      # a paid two-step trial
+    uv run python -m lab.screen select                   # keep training problems solved sometimes (about $1)
+    uv run python train.py --train-file problems/train-mixed.json --steps 20 --token-budget 14000000
+    uv run python -m lab.recheck results/long_run/report.json   # is a gain only shorter answers? (about $1)
 
 Each run writes `runs/<time>/`: one trace a step, `steps.csv`, `report.json` and `trace.html`.
 
@@ -55,7 +60,11 @@ Forecasts were committed before the runs they predict, and the misses are record
   of 21 right answers were lost. Higher limits cost about 40% more tokens per right answer.
 - **Reward load** (`results/grader_load_forecast.md`, free): on 8 CPUs, a correct program needing 2 s of CPU never failed
   at 16 graders at once, failed about 63% of the time at 24, and almost always at 32. A synthetic program.
-- **Prices** (`results/prices.md`): dollars a million tokens for Qwen3.5-9B. Training tokens are not priced yet.
+- **Prices** (`results/prices.md`): dollars a million tokens for Qwen3.5-9B. Training tokens are $0.75 a million, from the Billing page.
+
+- **The long run** (`results/long_run/README.md`): 84 to 111 of 279 at 2,048 tokens; at 6,144, 107 against 116, which is not
+  distinguishable from no change. Replies got much shorter.
+- **Repeatability** (`results/repeat.json`): at temperature 0, 5 of 16 identical prompts gave identical replies.
 
 ## Limits
 
