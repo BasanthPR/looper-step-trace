@@ -1,6 +1,6 @@
 """Black-box load tests of Looper's hosted sampler, as one client sees it.
 
-Looper returns no server timings, so each test changes one thing and runs both orders.
+The SDK returns no per-request server timings, so each test changes one thing and runs both orders.
 
   pool     does a short request wait when 90 or 110 long ones are outstanding, with the SDK's connections and with more?
   ladder   throughput and latency from 1 to 256 requests at once

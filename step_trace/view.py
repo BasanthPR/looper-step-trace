@@ -85,7 +85,7 @@ details{{margin-top:6px}} table{{border-collapse:collapse;font-size:12px}} td,th
 @media (prefers-color-scheme: dark){{body{{background:#191919;color:#efefef}} .tiles span,svg text{{color:#9c9c9c;fill:#9c9c9c}} svg .strong{{fill:#efefef}} .grid,td,th{{stroke:#333;border-color:#333}} {dark}}}
 </style><h1>{html.escape(title)}</h1>
 <p>One row per attempt, in the order they finished; a step cannot train until the bottom row is done. Hover a bar for its time.
-Looper returns no server timings, so queueing inside the sampler is part of "generating".</p>
+The SDK returns no per-request server timings, so queueing inside the sampler is part of "generating"; Looper's Performer page gives queue percentiles for a whole run.</p>
 <p class="legend">{legend}</p>
 {"".join(step(t, n) for n, t in traces)}</html>"""
 

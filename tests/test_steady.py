@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 from lab import steady
+from step_trace import connections
 from test_sampler_load import Fake
 
 
@@ -31,6 +32,23 @@ class Steady(unittest.IsolatedAsyncioTestCase):
                 await steady.run_all(fake, 32, 2048, lambda t, i: [t, i], out=Path(folder) / "s.jsonl", trials=trials, cap=0.0101)
         self.assertEqual([r["requests"] for r in rows], [10, 8, 64])
         self.assertIn("| eight requests |", steady.report(rows))
+
+
+    async def test_the_pool_trials_switch_connections_in_order(self):
+        self.assertEqual([t["pool"] for t in steady.pool_plan()], ["sdk", "wide", "wide", "sdk"])
+        used, trials = [], [dict(test="steady", rate=50, count=5, seed=1, pool=p) for p in ("sdk", "wide")]
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "r.jsonl"
+            await steady.run_all(Fake(), 32, 2048, lambda t, i: [t, i], out=out, trials=trials, cap=10, switch=used.append)
+            rows = [json.loads(line) for line in out.read_text().splitlines()]
+        self.assertEqual((used, [r["pool"] for r in rows]), (["sdk", "wide"], ["sdk", "wide"]))
+
+
+class Connections(unittest.TestCase):
+    def test_the_recipe_gets_room_for_more_than_a_step_of_requests(self):
+        runtime = connections.roomy()
+        self.assertEqual(runtime.transport._pool._max_connections, 512)
+        self.assertGreater(512, 16 * 8)                                  # Code RL's default attempts a step
 
 
 if __name__ == "__main__":

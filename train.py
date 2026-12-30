@@ -16,6 +16,7 @@ from looper_cookbook.recipes.code_rl import tasks as deepcoder
 from looper_cookbook.recipes.code_rl.train import LEARNING_RATES, fitting
 from looper_sdk import SamplingParams
 from step_trace import data, view
+from step_trace.connections import roomy
 from step_trace.future import Hoisting, needs_hoisting
 from step_trace.canary import metered, regrade, timed, unmetered
 from step_trace.lazy import LazyEnvironment
@@ -200,7 +201,7 @@ async def main():
     config = TrainingConfig(**(dict(init_checkpoint_id=resumed["checkpoint"]) if resumed else dict(model=args.model)), kind=Lora(rank=32), max_seq_len=args.max_episode_tokens, tokens_per_step=attempts * args.max_episode_tokens,
         optimizer=AdamW(learning_rate=LEARNING_RATES["lora"], betas=(0.9, 0.95), max_grad_norm=1.0))
     # Leaving this block closes the session, which retires its run and its sampler.
-    async with await ServiceClient.Config(project=args.project, display_name="code-rl-traced").build() as service:
+    async with await ServiceClient.Config(project=args.project, display_name="code-rl-traced").build(runtime=roomy()) as service:
         trainer = await service.create_training_client(config, timeout_s=1200)
         sampler = await trainer.create_sampling_client(max_seq_len=args.max_episode_tokens, max_concurrent_sequences=attempts, timeout_s=1200)
         idle = sorted([await timed(sandbox) for _ in range(3)])[1]

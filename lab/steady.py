@@ -11,6 +11,7 @@ import argparse, asyncio, json, os, random, time
 from pathlib import Path
 
 from lab import sampler as load
+from step_trace.connections import CONNECTIONS
 
 ROWS = Path("results/steady.jsonl")
 RATES, SECONDS, LONGEST = (2, 6, 12), 15, 2048
@@ -64,16 +65,18 @@ def plan():
             + [dict(test="fanout", mode=m) for m in ("one request", "eight requests", "eight requests", "one request")])
 
 
-async def run_all(sampler, params, longest, render, out=ROWS, trials=None, cap=1.0):
+async def run_all(sampler, params, longest, render, out=ROWS, trials=None, cap=1.0, switch=None):
     """`render(tag, i)` is the i-th prompt of a trial. Each trial gets its own tag, so none reuses another's cache."""
     spent = load.CLIENT
     for t, trial in enumerate(trials or plan()):
+        if "pool" in trial:
+            switch(trial["pool"])
         if trial["test"] == "steady":
             row = await window(sampler, params, longest, [render(t, i) for i in range(trial["count"])], trial["rate"], trial["seed"])
         else:
             row = await fan(sampler, params, [render(t, i) for i in range(8)], trial["mode"])
         spent += row["prompt_tokens"] * load.PROMPT + row["generated_tokens"] * load.SAMPLE
-        row.update(order=t, spent_so_far=round(spent, 4))
+        row.update(order=t, spent_so_far=round(spent, 4), **({"pool": trial["pool"]} if "pool" in trial else {}))
         with out.open("a") as f:
             f.write(json.dumps(row) + "\n")
         print({k: v for k, v in row.items() if k != "calls"}, flush=True)
@@ -82,13 +85,18 @@ async def run_all(sampler, params, longest, render, out=ROWS, trials=None, cap=1
     return spent
 
 
+def pool_plan(rate=12):
+    """The busiest rate on the SDK's own connections and on more, A-B-B-A. Same arrival times every time."""
+    return [dict(test="steady", rate=rate, count=rate * SECONDS, seed=rate, pool=pool) for pool in ("sdk", "wide", "wide", "sdk")]
+
+
 def report(rows):
     lines = ["## steady arrivals on the adapter sampler", "",
              "Seconds are median, p95, counted from when the request was due.", "",
              "| run | arrivals/s | requests | answered/s | tokens/s | accepted after | answered after | answer length | at the limit | sent late |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     both = lambda pair, unit="": f"{pair[0]}{unit}, {pair[1]}{unit}"
-    lines += [f"| {r['order']} | {r['rate']} | {r['requests']} | {r['done_per_s']} | {r['generated_per_s']:,} | {both(r['accept_s'])} | "
+    lines += [f"| {r['order']} {r.get('pool', '')} | {r['rate']} | {r['requests']} | {r['done_per_s']} | {r['generated_per_s']:,} | {both(r['accept_s'])} | "
               f"{both(r['latency_s'])} | {both(r['length'])} | {r['at_limit']} | {both(r['sent_late_s'])} |" for r in rows if r["test"] == "steady"]
     lines += ["", "## eight answers to 8 problems: one request or eight, adapter sampler", "",
               "| run | mode | wall | requests | prompt tokens billed | cached | generated |", "|---|---|---|---|---|---|---|"]
@@ -98,7 +106,10 @@ def report(rows):
 
 
 async def main():
-    parser = argparse.ArgumentParser(); parser.add_argument("--report", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--report", action="store_true")
+    parser.add_argument("--pool", action="store_true", help="only the busiest rate, with and without more connections")
+    args = parser.parse_args()
+    out = ROWS.with_name("steady_pool.jsonl") if args.pool else ROWS
     if not args.report:
         import train
         from looper_cookbook.environments.coding import TOOLS
@@ -108,7 +119,7 @@ async def main():
         from step_trace import data
         from transformers import AutoTokenizer
         if not os.getenv("LOOPER_API_KEY"): raise SystemExit("Set LOOPER_API_KEY in your shell first.")
-        if ROWS.exists(): raise SystemExit(f"{ROWS} exists; move it away before paying for another run.")
+        if out.exists(): raise SystemExit(f"{out} exists; move it away before paying for another run.")
         formatter = message_formatter(load.MODEL, AutoTokenizer.from_pretrained(load.MODEL), enable_thinking=False)
         problems = train.saved(Path("problems") / "train-100.json", lambda: data.problems("train", limit=100))
         stamp = time.strftime("%H%M%S")
@@ -123,13 +134,16 @@ async def main():
             print(f"run and adapter sampler ready after {time.monotonic() - began:.0f} s", flush=True)
             params = SamplingParams(max_tokens=LONGEST, temperature=1.0, stop_token_ids=tuple(formatter.stop_token_ids))
             await fan(sampler, params, [render(99, i) for i in range(2)], "one request")          # warm-up, not recorded
+            pools = dict(sdk=sampler.transport, wide=load.widened(sampler.transport, CONNECTIONS))
             try:
-                spent = await run_all(sampler, params, LONGEST, render)
+                spent = await run_all(sampler, params, LONGEST, render, out=out, trials=pool_plan() if args.pool else None,
+                                      cap=1.0, switch=lambda name: setattr(sampler, "transport", pools[name]))
                 print(f"done; about ${spent:.2f} by token counts", flush=True)
             finally:
+                sampler.transport = pools["sdk"]
                 await sampler.stop()
-    text = report([json.loads(line) for line in ROWS.read_text().splitlines()])
-    ROWS.with_suffix(".md").write_text(text); print(text)
+    text = report([json.loads(line) for line in out.read_text().splitlines()])
+    out.with_suffix(".md").write_text(text); print(text)
 
 
 if __name__ == "__main__":
