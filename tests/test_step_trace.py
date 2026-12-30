@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import asyncio, contextlib, csv, dataclasses, io, json, sys, tempfile, types, unittest
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).parent.parent), str(Path(__file__).parent)]
@@ -105,12 +106,12 @@ class Done:
 
 class Trainer:
     """Looper's trainer, without the training."""
-    def __init__(self): self.step, self.sent = 0, []
+    def __init__(self): self.step, self.sent, self.run_id = 0, [], "run"
     async def status(self): return types.SimpleNamespace(step=self.step)
     async def forward_backward(self, data, loss): self.sent += data; return Done()
     async def optim_step(self): self.step += 1; return Done(types.SimpleNamespace(step=self.step))
     async def publish_weights(self): return Done()
-    async def save_state(self, name): return Done()
+    async def save_state(self, name): return Done(types.SimpleNamespace(id=name))
 
 @unittest.skipUnless(HAVE, "needs the Looper cookbook")
 class Recipe(unittest.TestCase):
@@ -184,6 +185,44 @@ class Recipe(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(RuntimeError): asyncio.run(recipe.run(recipe.arguments(["--batch-size", "2", "--group-size", "4", "--steps", "4"]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d), unwatched))
             report = json.loads((Path(d) / "report.json").read_text()); self.assertEqual((report["stopped"], report["held_out"], len(report["rewards_before"])), ("unfinished", 10, 10))
             self.assertEqual(len((Path(d) / "steps.csv").read_text().splitlines()), 3)   # the header and two steps
+    def test_resume_continues_the_saved_run_and_keeps_its_first_benchmark(self):
+        flags = ["--batch-size", "2", "--group-size", "4", "--save-every", "2"]
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            go = lambda steps, out, **more: asyncio.run(recipe.run(recipe.arguments([*flags, "--steps", steps]), self.trainer, self.sampler, self.formatter, self.train, self.held, Path(d) / out, unwatched, **more))
+            first = go("2", "a")
+            self.assertEqual((first["checkpoint"], first["checkpoint_step"]), ("run-step-2", 2))
+            old = recipe.resumption(Path(d) / "a", recipe.arguments([*flags, "--steps", "4"]))
+            with self.assertRaises(SystemExit): recipe.resumption(Path(d) / "a", recipe.arguments([*flags, "--seed", "1"]))
+            self.trainer.step = 0                  # a resumed run may count from 0 again
+            report = go("4", "b", resumed=old)
+            rows = list(csv.DictReader((Path(d) / "b" / "steps.csv").read_text().splitlines()))
+        self.assertEqual((report["steps"], [r["step"] for r in rows], report["resumed_from"]), (4, ["3", "4"], "run-step-2"))
+        self.assertEqual((report["solved_before"], report["rewards_before"]), (first["solved_before"], first["rewards_before"]))
+        self.assertEqual((report["checkpoint"], report["checkpoint_step"]), ("run-step-2", 4))   # saves are named by the new run's own steps
+        self.assertGreater(report["tokens_used"], first["checkpoint_tokens_used"])
+    def test_interval_is_for_the_change_problem_by_problem(self):
+        before = [0.0] * 60 + [1.0] * 40
+        self.assertEqual(recipe.interval(before, before), [0.0, 0.0])
+        low, high = recipe.interval([1.0] * 10 + before[10:], before)            # ten newly solved, none lost
+        self.assertTrue(3 < low < 10 < high < 17, (low, high))
+    def test_finds_training_problems_that_repeat_a_held_out_one(self):
+        from looper_cookbook.environments.coding import CodeTest
+        from looper_cookbook.recipes.code_rl import tasks
+        from step_trace import data
+        def problem(words, *cases): return tasks.Problem(question=tasks.question(words, None), tests=tuple(CodeTest(input=a, output=b) for a, b in cases))
+        held = [problem("Given an array of integers, return the largest sum of any contiguous run of it.", ("1", "1"), ("2", "2"), ("3", "3"))]
+        train = [problem("Given an array of integers,  return the LARGEST sum of any contiguous run of it!", ("9", "9")),
+                 problem("Count the vowels in a line of text and print how many of them there are.", ("a", "1")),
+                 problem("A quite different wording of the same task.", ("1", "1"), ("2", "2"), ("3", "3")),
+                 problem("Add two numbers and print their total.", ("1", "1"))]
+        self.assertEqual(" ".join(data.statement(train[3].question)), "add two numbers and print their total")
+        self.assertEqual(data.leaks(train, held), [0, 2])      # the shared instructions alone do not make a match
+    def test_takes_the_first_rows_of_each_subset(self):
+        from step_trace import data
+        row = lambda i: dict(problem=f"Task {i}", tests=[dict(input="1", output="1", type="stdin_stdout")])
+        read = lambda subset, split: iter([dict(problem=" ", tests=[]), row(1), row(2), row(3)])
+        with patch.object(data.deepcoder, "problem", lambda r, **_: r["problem"].strip() or None):
+            self.assertEqual(data.problems("train", subsets=["a", "b"], limit=2, read=read), ["Task 1", "Task 2"] * 2)
     def test_reads_problems_once(self):
         from looper_cookbook.environments.coding import CodeTest
         from looper_cookbook.recipes.code_rl import tasks

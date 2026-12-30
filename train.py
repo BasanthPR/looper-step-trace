@@ -4,7 +4,7 @@ Reinforcement learning (GRPO, LoRA) on DeepCoder's training problems, measured o
 after. Built on Goaly's Code RL recipe, with four additions: a trace of every attempt, a guard that keeps a busy machine from
 failing right answers, tool sandboxes that start only when the model first uses them, and a token budget.
 """
-import argparse, asyncio, csv, dataclasses, json, math, os, time
+import argparse, asyncio, csv, dataclasses, json, math, os, random, time
 from pathlib import Path
 from uuid import uuid4
 
@@ -15,6 +15,7 @@ from looper_cookbook.episode_sessions.base import EpisodeSession, rollout
 from looper_cookbook.recipes.code_rl import tasks as deepcoder
 from looper_cookbook.recipes.code_rl.train import LEARNING_RATES, fitting
 from looper_sdk import SamplingParams
+from step_trace import data
 from step_trace.canary import metered, regrade, timed, unmetered
 from step_trace.lazy import LazyEnvironment
 from step_trace.record import Recorder, Traced
@@ -49,6 +50,27 @@ def sign_test(wins, losses):
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(k, n + 1)) / 2**n) if n else 1.0
 
 
+def interval(after, before, draws=10_000, seed=0):
+    """A 95% bootstrap interval for the change in problems solved, in percentage points, drawing problems with their two
+    scores together. It says how much the choice of problems could move the result, not another training seed."""
+    gains, rng = [a - b for a, b in zip(after, before, strict=True)], random.Random(seed)
+    means = sorted(100 * sum(rng.choices(gains, k=len(gains))) / len(gains) for _ in range(draws))
+    return [round(means[int(0.025 * draws)], 1), round(means[int(0.975 * draws) - 1], 1)]
+
+
+# What must be the same for a resumed run to continue the one it saved.
+SAME = ("model", "batch_size", "group_size", "seed", "problems", "eval_problems", "max_turn_tokens", "max_episode_tokens")
+
+
+def resumption(run_dir, args):
+    """The report of an earlier run that saved a checkpoint, checked against these settings."""
+    old = json.loads((Path(run_dir) / "report.json").read_text())
+    if "checkpoint" not in old: raise SystemExit(f"{run_dir} saved no checkpoint to resume from.")
+    changed = [k for k in SAME if old["settings"][k] != str(getattr(args, k))]
+    if changed: raise SystemExit(f"Cannot resume with different {', '.join(changed)}.")
+    return old
+
+
 async def guarded(attempts, runtime, sampler, recorder, load, limit):
     """A rollout with the canary beside it. If the machine slowed past limit, every answer that scored 0 is graded again."""
     async with load() as slowdowns: episodes = list(await rollout(attempts, runtime, sampler))
@@ -71,7 +93,7 @@ async def measure(tasks, runtime, sampler, at_once, graders, load, limit):
     return episodes, dict(canary_slowdown=max(h["canary_slowdown"] for h in seen), regraded=sum(h["regraded"] for h in seen))
 
 
-async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, watching=watch, load=unmetered):
+async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, watching=watch, load=unmetered, resumed=None, facts=None):
     """The loop: measure, then sample, grade and train for each step, then measure again. Returns the run's report."""
     out.mkdir(parents=True, exist_ok=True)
     loop = train_rl.Config(params=SamplingParams(max_tokens=args.max_turn_tokens, temperature=1.0), group_size=args.group_size, save_every=args.save_every)
@@ -80,12 +102,19 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
     at_once, used, rows, report = args.batch_size * args.group_size, 0, [], dict(settings={k: str(v) for k, v in vars(args).items()})
     await (await trainer.publish_weights()).result()
     check = (args.graders, load, args.canary_slowdown)
-    before, health = await measure(eval_tasks, greedy, sampler, at_once, *check); reserve = spent(before); used += reserve
     note = lambda **more: (report.update(more), (out / "report.json").write_text(json.dumps(report, indent=1)))   # kept up to date, in case the run dies
-    note(stopped="unfinished", held_out=len(before), solved_before=sum(e.reward for e in before), rewards_before=[e.reward for e in before], grading_before=health, tokens_used=used)
+    if resumed:     # the model before training was measured by the run that saved the checkpoint, not by this one
+        done, used = resumed["checkpoint_step"], resumed["checkpoint_tokens_used"]
+        before = [argparse.Namespace(reward=r) for r in resumed["rewards_before"]]
+        health, reserve = resumed["grading_before"], resumed["before_tokens"]
+        note(resumed_from=resumed["checkpoint"], checkpoint=resumed["checkpoint"], checkpoint_step=done, checkpoint_tokens_used=used)
+    else:
+        before, health = await measure(eval_tasks, greedy, sampler, at_once, *check); done, reserve = 0, spent(before); used += reserve
+    note(**(facts or {}), stopped="unfinished", held_out=len(before), solved_before=sum(e.reward for e in before), rewards_before=[e.reward for e in before], grading_before=health, before_tokens=reserve, tokens_used=used)
     print(f"held-out before: {sum(e.reward for e in before):.0f} of {len(before)} solved, {reserve:,} tokens", flush=True)
     ended = "finished"
-    for step in range((await trainer.status()).step, args.steps):
+    offset = done - (await trainer.status()).step     # a resumed run may count its own steps from 0 again
+    for step in range(done, args.steps):
         # An estimate with a quarter to spare: answers can grow as the model trains.
         largest = max((r["tokens_used"] for r in rows), default=0)
         if used + 1.25 * (largest + reserve) > args.token_budget: ended = f"token budget, before step {step + 1}"; break
@@ -93,15 +122,18 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
         attempts = [Traced(on_demand(t) if on else t, recorder, names[id(t)]) for t in batch for _ in range(args.group_size)]
         async with watching(recorder): episodes, health = await guarded(attempts, runtime, sampler, recorder, load, args.canary_slowdown)
         groups = [episodes[i:i + args.group_size] for i in range(0, len(episodes), args.group_size)]
-        began = time.monotonic(); await train_rl.train_step(trainer, groups, loop, step=step); train_s = time.monotonic() - began
+        began = time.monotonic(); _, state = await train_rl.train_step(trainer, groups, loop, step=step - offset); train_s = time.monotonic() - began
         await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, **health)
         s = summary(recorder.trace(), limits=(1024,)); cost = spent(episodes); used += cost
+        if state is not None: note(checkpoint=state.id, checkpoint_step=step + 1, checkpoint_tokens_used=used)
         rows.append(dict(step=step + 1, on_demand=on, train_s=train_s, **health, last_stage=max(s["last_attempt_stages"], key=s["last_attempt_stages"].get), tokens_used=cost, **{k: v for k, v in s.items() if not isinstance(v, dict)}, instant=json.dumps(s["saved_if_instant_s"])))
         with open(out / "steps.csv", "w", newline="") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
         print(f"step {step + 1}:", ", ".join(f"{k} {rows[-1][k]:.2f}" if isinstance(rows[-1][k], float) else f"{k} {rows[-1][k]}" for k in SHOWN), flush=True)
-    after, health = await measure(eval_tasks, greedy, sampler, at_once, *check) if rows else (before, health); used += spent(after) if rows else 0
+    after, health = await measure(eval_tasks, greedy, sampler, at_once, *check) if rows or done else (before, health); used += spent(after) if rows or done else 0
     wins, losses = (sum(a.reward > b.reward for a, b in zip(x, y, strict=True)) for x, y in ((after, before), (before, after)))
-    note(stopped=ended, steps=len(rows), tokens_used=used, solved_after=sum(e.reward for e in after), rewards_after=[e.reward for e in after], grading_after=health, newly_solved=wins, newly_failed=losses, p_value=sign_test(wins, losses))
+    change = 100 * (sum(e.reward for e in after) - sum(e.reward for e in before)) / len(before)
+    note(change_points=round(change, 1), change_interval_95=interval([e.reward for e in after], [e.reward for e in before]))
+    note(stopped=ended, steps=done + len(rows), tokens_used=used, solved_after=sum(e.reward for e in after), rewards_after=[e.reward for e in after], grading_after=health, newly_solved=wins, newly_failed=losses, p_value=sign_test(wins, losses))
     print(json.dumps({k: v for k, v in report.items() if k != "settings" and not k.startswith("rewards")}), flush=True)
     return report
 
@@ -119,7 +151,8 @@ def arguments(given=None):
     cli.add_argument("--max-episode-tokens", type=int, default=8192)
     cli.add_argument("--sandbox-start", choices=("alternate", "on-demand", "before"), default="alternate", help="when the tool's sandbox starts; before is Goaly's recipe, alternate compares the two")
     cli.add_argument("--token-budget", type=int, default=12_000_000, help="stop before a step expected to pass this many tokens, read and written; judged by the largest step so far")
-    cli.add_argument("--save-every", type=int, default=10)
+    cli.add_argument("--save-every", type=int, default=5, help="steps between saved checkpoints")
+    cli.add_argument("--resume", help="a runs/ directory whose last checkpoint to continue from")
     cli.add_argument("--graders", type=int, default=8, help="sandboxes that run tests at once; match the Docker machine's CPUs, 0 is no limit")
     cli.add_argument("--canary-slowdown", type=float, default=1.5, help="grade zeros again after a rollout in which the canary slowed past this")
     cli.add_argument("--image", default="python:3.12-slim")
@@ -138,33 +171,32 @@ def saved(path, read):
     return [deepcoder.Problem(**{**p, "tests": tuple(CodeTest(**t) for t in p["tests"])}) for p in json.loads(path.read_text())]
 
 
-def held_out():
-    """LiveCodeBench's part of the held-out split, without the Codeforces problems the dataset keeps beside it."""
-    from datasets import load_dataset
-    rows = load_dataset(deepcoder.DATASET, name="lcbv5", split="test", revision=deepcoder.REVISION, streaming=True)
-    return [p for p in (deepcoder.problem(row, max_tests=32, max_test_chars=65_536) for row in rows) if p is not None]
-
-
 async def main():
     from looper_cookbook.message_formatters.models import message_formatter
     from looper_cookbook.sandboxes.docker import DockerSandbox
     from looper_sdk import AdamW, Lora, ServiceClient, TrainingConfig
     from transformers import AutoTokenizer
     args = arguments()
+    resumed = resumption(args.resume, args) if args.resume else None
     if not os.getenv("LOOPER_API_KEY"): raise SystemExit("Set LOOPER_API_KEY in your shell first.")
     formatter = message_formatter(args.model, AutoTokenizer.from_pretrained(args.model), enable_thinking=False)
     sandbox, room = DockerSandbox.Config(image=args.image, memory_mb=1024, cpus=1.0), args.max_episode_tokens - args.max_turn_tokens
     make = lambda found: [deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens) for p in fitting(found, formatter, room=room)]
-    train_tasks, eval_tasks = make(saved(Path("problems") / f"train-{args.problems}.json", lambda: deepcoder.load("train", limit=args.problems))), make(saved(Path("problems") / "livecodebench.json", held_out)[:args.eval_problems])
+    train = saved(Path("problems") / f"train-{args.problems}.json", lambda: data.problems("train", limit=args.problems))
+    held = saved(Path("problems") / "livecodebench.json", lambda: data.problems("test", subsets=["lcbv5"]))
+    leaked = set(data.leaks(train, held))     # no problem we train on may be one we measure on
+    print(f"{len(leaked)} training problems repeat a held-out one and are left out", flush=True)
+    facts = dict(leaked_training_problems=len(leaked), training_problems_checked=len(train))
+    train_tasks, eval_tasks = make([p for i, p in enumerate(train) if i not in leaked]), make(held[:args.eval_problems])
     attempts = args.batch_size * args.group_size; print(f"{len(train_tasks)} training problems, {len(eval_tasks)} held out, {args.steps * attempts} training attempts at most")
-    config = TrainingConfig(model=args.model, kind=Lora(rank=32), max_seq_len=args.max_episode_tokens, tokens_per_step=attempts * args.max_episode_tokens,
+    config = TrainingConfig(**(dict(init_checkpoint_id=resumed["checkpoint"]) if resumed else dict(model=args.model)), kind=Lora(rank=32), max_seq_len=args.max_episode_tokens, tokens_per_step=attempts * args.max_episode_tokens,
         optimizer=AdamW(learning_rate=LEARNING_RATES["lora"], betas=(0.9, 0.95), max_grad_norm=1.0))
     # Leaving this block closes the session, which retires its run and its sampler.
     async with await ServiceClient.Config(project=args.project, display_name="code-rl-traced").build() as service:
         trainer = await service.create_training_client(config, timeout_s=1200)
         sampler = await trainer.create_sampling_client(max_seq_len=args.max_episode_tokens, max_concurrent_sequences=attempts, timeout_s=1200)
         idle = sorted([await timed(sandbox) for _ in range(3)])[1]
-        await run(args, trainer, sampler, formatter, train_tasks, eval_tasks, Path("runs") / time.strftime("%m%d-%H%M%S"), load=metered(sandbox, idle))
+        await run(args, trainer, sampler, formatter, train_tasks, eval_tasks, Path("runs") / time.strftime("%m%d-%H%M%S"), load=metered(sandbox, idle), resumed=resumed, facts=facts)
         saved = await (await trainer.save_state(f"code-rl-traced-{uuid4().hex[:8]}")).result(timeout_s=300)
         print("checkpoint", (await service.wait_checkpoint(saved.id, timeout_s=900)).state.value)
 
