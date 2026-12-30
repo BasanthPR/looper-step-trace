@@ -29,3 +29,14 @@ Cost: at most $1.04, stops at $2.
    client's connections.
 2. With all long requests accepted first: 110 outstanding on the SDK's connections delays the short request's acceptance
    by at least 5 s; with 90, or with a larger pool, it is accepted within 1 s.
+
+## What happened (follow-up, $0.58)
+
+1. **Submission rate: partly right.** 128 one-token submissions on open connections took 5.3 to 7.2 s (18 to 24 a second),
+   as predicted under 30. 128 status reads took 2.2 to 2.8 s, not under 2 s. Submissions are about 2.5x slower than status
+   reads on the same connections, but the reads are not instant either, so client and service are not fully separated.
+   Open and new connections made no clear difference. One burst of 128 had a submission that took 60.8 s, about the SDK's
+   60 s request deadline; the other three did not.
+2. **Connection limit: wrong.** With 110 outstanding on the SDK's connections the short request was accepted after 2.46 s
+   and 0.96 s, not 5 s or more. The other six trials took 0.33 to 0.81 s. The direction fits the limit, the size is small,
+   and two trials do not show it. Long answers finish at different times, so a connection frees soon.
