@@ -1,0 +1,3 @@
+training problems checked: 300; held out: 279; repeats found: 0
+most similar training/held-out pair: 0.081 (a repeat is 0.5 or more)
+planted copies with changed case and spacing caught: 28/28; with a sentence added: 28/28
