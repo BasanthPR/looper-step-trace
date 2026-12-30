@@ -47,7 +47,7 @@ def step(trace, number):
     tiles = [("rollout", f"{total:.1f} s"), ("train and publish", f"{about['train_and_publish_s']:.1f} s" if "train_and_publish_s" in about else "–"),
              ("attempts right", f"{sum(a['reward'] == 1 for a in attempts)} of {len(attempts)}"),
              ("problems that can teach", f"{sum(len(set(g)) > 1 for g in groups.values())} of {len(groups)}"),
-             ("cut off", str(sum(a["stop"].startswith("max_") for a in attempts))), ("graded again", str(about.get("regraded", "–")))]
+             ("cut off", str(sum(a["stop"] in ("max_turn_tokens", "max_episode_tokens") for a in attempts))), ("graded again", str(about.get("regraded", "–")))]
     if any(s["stage"] == "sample" for s in trace["spans"]):
         s = summary(trace)
         tiles += [("request p50 / p95", f"{s['request_p50_s']:.1f} / {s['request_p95_s']:.1f} s"), ("most in flight", str(s["peak_in_flight"])),

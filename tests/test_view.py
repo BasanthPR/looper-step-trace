@@ -29,6 +29,9 @@ class View(unittest.TestCase):
         self.assertIn("Step 1: waited for attempt 1, mostly generating (7.0 s of its 10.0 s)", text)
         self.assertIn("<b>1 of 1</b><span>problems that can teach</span>", text)
         self.assertEqual(text.count("<rect "), 5)
+        self.assertIn("<b>1</b><span>cut off</span>", text)
+        out_of_turns = dict(TRACE, attempts=[TRACE["attempts"][0], dict(TRACE["attempts"][1], stop="max_turns")])
+        self.assertIn("<b>0</b><span>cut off</span>", view.page([("1", out_of_turns)], "t"))   # ran out of turns, not tokens
 
 
 if __name__ == "__main__":
