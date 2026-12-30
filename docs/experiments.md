@@ -11,4 +11,5 @@ Every paid run, in order. A forecast is committed before the run it is about, so
 | 5 | What does each token limit lose? | | [lengths](../results/lengths.md) | Keep 2,048 for the trial |
 | 6 | Does the whole loop work? | | [two-step trial](../results/trial/README.md) | Fix cut-off answers before the long run |
 | 7 | Does stating the limit cut fewer answers off? | [forecast](../results/screen_forecast.md) | [comparison](../results/screen_compare.md) | Not by enough: stock prompt kept |
-| 8 | Which training problems can a group learn from? | [forecast](../results/screen_forecast.md) | | |
+| 8 | Which training problems can a group learn from? | [forecast](../results/screen_forecast.md) | [screen](../results/screen_select.md) | Train on the 93 of 300 solved sometimes |
+| 9 | What do 20 steps change? | [forecast](../results/long_run_forecast.md) | | |
