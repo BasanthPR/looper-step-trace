@@ -1,0 +1,25 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "sampler_ready_s": 117.3,
+ "at": "2026-12-29T17:09:09-0800",
+ "mixes": [
+  {
+   "mix": "mostly_reading",
+   "requests": 8,
+   "answers_each": 1,
+   "seconds": 6.52,
+   "prompt_tokens": 24120,
+   "generated_tokens": 128,
+   "cached_tokens": 0
+  },
+  {
+   "mix": "mostly_writing",
+   "requests": 4,
+   "answers_each": 8,
+   "seconds": 7.51,
+   "prompt_tokens": 104,
+   "generated_tokens": 25991,
+   "cached_tokens": 0
+  }
+ ]
+}
