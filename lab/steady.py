@@ -118,8 +118,8 @@ async def main():
         async with await ServiceClient.Config(project=os.environ.get("LOOPER_PROJECT", "step-trace"), display_name="steady-rate").build() as service:
             began = time.monotonic()
             trainer = await service.create_training_client(config, timeout_s=1800)
-            await (await trainer.publish_weights()).result(timeout_s=600)
             sampler = await trainer.create_sampling_client(max_seq_len=8192, max_concurrent_sequences=256, timeout_s=1800)
+            await (await trainer.publish_weights()).result(timeout_s=600)          # only after the sampler exists
             print(f"run and adapter sampler ready after {time.monotonic() - began:.0f} s", flush=True)
             params = SamplingParams(max_tokens=LONGEST, temperature=1.0, stop_token_ids=tuple(formatter.stop_token_ids))
             await fan(sampler, params, [render(99, i) for i in range(2)], "one request")          # warm-up, not recorded
