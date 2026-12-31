@@ -1,0 +1,188 @@
+"""The checks on the 2048 and translation recipes. Offline, without the recipes themselves."""
+
+import asyncio
+import json
+import types
+import unittest
+from unittest import mock
+
+import fakes
+
+from transfer import game2048, players, translate
+from transfer.stats import paired, verdict
+
+BOARD = [2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+
+
+class Players(unittest.TestCase):
+    def test_each_tile_merges_once_a_move(self):
+        after, points = players.slide([2, 2, 4, 0] + [0] * 12, players.LEFT)
+        self.assertEqual((after[:4], points), ([4, 4, 0, 0], 4))
+
+    def test_tiles_slide_towards_the_side_named(self):
+        board = [0, 2, 0, 0] + [0] * 12
+        landed = {a: players.slide(board, a)[0].index(2) for a in range(4)}
+        self.assertEqual(
+            landed, {players.UP: 1, players.RIGHT: 3, players.DOWN: 13, players.LEFT: 0}
+        )
+
+    def test_the_biggest_merge_is_found(self):
+        self.assertEqual(players.best_merges(BOARD, [0, 1, 2, 3]), [players.UP, players.DOWN])
+
+    def test_merge_share_skips_boards_where_every_move_earns_the_same(self):
+        nothing_to_merge = [2] + [0] * 15
+        choices = [
+            (BOARD, [0, 1, 2, 3], 0),
+            (BOARD, [0, 1, 2, 3], 1),
+            (nothing_to_merge, [1, 2], 1),
+        ]
+        self.assertEqual(players.merge_share(choices), 0.5)
+        self.assertIsNone(players.merge_share(choices[2:]))
+
+    def test_the_boards_are_none_the_recipe_uses(self):
+        trained_on = 4 + 200 * 8  # its longest default run at its largest batch
+        self.assertGreater(players.FIRST_BOARD, trained_on)
+
+
+class Stats(unittest.TestCase):
+    def test_a_steady_gain_is_up_and_noise_is_not_clear(self):
+        before = [float(i % 7) for i in range(60)]
+        gain = paired(before, [b + 1 for b in before])
+        noise = paired(before, [b + (-1) ** i for i, b in enumerate(before)])
+        self.assertEqual((gain["change"], verdict(gain)), (1, "up"))
+        self.assertEqual(verdict(noise), "not clear")
+
+    def test_pairs_must_match(self):
+        with self.assertRaises(ValueError):
+            paired([1.0], [1.0, 2.0])
+
+
+def shown(board, legal):
+    return json.dumps(dict(info_state=[float(t) for t in board], legal_actions=legal))
+
+
+def call(action):
+    function = dict(name="step", arguments=dict(action_id=action))
+    return dict(role="assistant", content="", tool_calls=[dict(type="function", function=function)])
+
+
+class Games(unittest.TestCase):
+    def test_only_moves_the_game_accepted_are_read(self):
+        later = [4, 4] + [0] * 14
+        messages = [
+            dict(role="system", content="Play 2048."),
+            dict(role="user", content=shown(BOARD, [0, 1, 2, 3])),
+            call(9),
+            dict(role="tool", name="step", content="Illegal action_id 9. Legal actions: [0]."),
+            call(3),
+            dict(role="tool", name="step", content=shown(later, [1, 2])),
+            dict(role="assistant", content="I stop here."),
+        ]
+        self.assertEqual(game2048.choices(messages), [(BOARD, [0, 1, 2, 3], 3)])
+
+    def test_the_meter_counts_every_request_and_prices_cached_tokens_apart(self):
+        async def ask():
+            meter = game2048.Meter()
+            sampler = meter.watch(fakes.Sampler(lambda *_: "yes"))
+            for _ in range(3):
+                await (await sampler.sample([0] * 100, params=None)).result()
+            await meter.settle()
+            return meter
+
+        meter = asyncio.run(ask())
+        self.assertEqual((meter.tokens["prompt"], meter.tokens["cached"]), (300, 150))
+        self.assertEqual(len(meter.seconds), 3)
+        generated = meter.tokens["generated"] * 0.41e-6
+        self.assertAlmostEqual(meter.usd(), 150 * 0.15e-6 + 150 * 0.03e-6 + generated)
+
+    def test_a_whole_game_is_played_in_conversations_until_it_ends(self):
+        rows = self.play(moves_a_talk=[24, 24, 5], whole=True)
+        self.assertEqual((rows["score_24"], rows["score_end"], rows["moves"]), (24, 53, 53))
+        self.assertEqual(len(rows["conversations"]), 3)
+
+    def test_a_capped_game_is_one_conversation(self):
+        rows = self.play(moves_a_talk=[24, 24, 5], whole=False)
+        self.assertEqual((rows["score_24"], rows["score_end"], rows["moves"]), (24, None, 24))
+
+    def test_a_model_that_stops_moving_ends_its_game(self):
+        rows = self.play(moves_a_talk=[24, 0, 24], whole=True)
+        self.assertEqual((rows["moves"], rows["finished"]), (24, False))
+
+    def play(self, moves_a_talk, whole):
+        """Plays a scripted game in which each move earns a point."""
+        talks = iter(moves_a_talk)
+        observation = types.SimpleNamespace(info_state=BOARD)
+        board = types.SimpleNamespace(
+            steps=0,
+            total_reward=0.0,
+            result=types.SimpleNamespace(done=False, observation=observation),
+        )
+
+        async def close():
+            board.closed = True
+
+        board.close = close
+
+        class Session:
+            def __init__(self, *_):
+                pass
+
+            async def run(self, _):
+                board.steps += (moves := next(talks))
+                board.total_reward += moves
+                board.result.done = moves == 5
+                metrics = dict(
+                    game_score=board.total_reward, first_valid_move=1.0, invalid_action=0.0
+                )
+                reason = types.SimpleNamespace(value="max_turns")
+                return types.SimpleNamespace(
+                    metrics=metrics, messages=[], turns=[], stop_reason=reason
+                )
+
+        async def built(value=None):
+            return value
+
+        task = types.SimpleNamespace(
+            verifier=types.SimpleNamespace(build=built),
+            environment=types.SimpleNamespace(build=lambda: built(board), seed=1),
+        )
+        with mock.patch.dict("sys.modules", game=types.SimpleNamespace(GameSession=Session)):
+            row = asyncio.run(game2048.play(task, None, None, whole))
+        self.assertTrue(board.closed)
+        return row
+
+
+class Sentences(unittest.TestCase):
+    DEV = [(f"Line {i}.", f"Linea {i}.") for i in range(8)] + [("Line 7.", "Otra linea 7.")]
+
+    def test_copies_that_differ_only_in_case_or_punctuation_are_left_out(self):
+        five, tests = translate.everyday(self.DEV, ["LINE 6!"])
+        self.assertEqual([e for e, _ in five], [f"Line {i}." for i in range(5)])
+        self.assertEqual([t["english"] for t in tests], ["Line 5.", "Line 7."])
+        self.assertEqual(tests[1]["references"], ["Linea 7.", "Otra linea 7."])
+
+    def test_no_test_sentence_is_trained_on(self):
+        train = [(f"Word {i}", "x") for i in range(6)] + [("word 3!", "y")]
+        with mock.patch.object(translate, "PAIRS", 5):
+            pairs = translate.training_pairs(train, [dict(english="Word 3.")], seed=0)
+        self.assertEqual({e for e, _ in pairs}, {f"Word {i}" for i in (0, 1, 2, 4, 5)})
+
+    def test_the_answers_are_read_without_their_end_marker(self):
+        tokens = dict(prompt=0, generated=0)
+        sampler = fakes.Sampler(lambda *_: "Hola.")
+        (answer,) = asyncio.run(
+            translate.translate(sampler, fakes.FORMATTER, [dict(english="Hi.")], tokens)
+        )
+        self.assertEqual((answer["text"], answer["cut_off"]), ("Hola.", False))
+        self.assertGreater(tokens["prompt"], 0)
+
+    def test_every_arm_makes_one_pass_except_the_recipes(self):
+        for name, arm in translate.ARMS.items():
+            passes = (
+                arm["batch"] * arm["steps"] / (5 if arm["pairs"] == "five" else translate.PAIRS)
+            )
+            self.assertEqual(passes, 10 if name == "five pairs" else 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -119,7 +119,11 @@ def game(job):
             at_cap = score
     capped = score if at_cap is None else at_cap
     return dict(
-        player=name, seed=seed, score_24=capped, score_end=score, moves=moves,
+        player=name,
+        seed=seed,
+        score_24=capped,
+        score_end=score,
+        moves=moves,
         merge_share=merge_share(choices),
     )
 
