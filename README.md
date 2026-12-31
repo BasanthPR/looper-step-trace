@@ -1,90 +1,205 @@
 # looper-step-trace
 
-A coding agent trained on Goaly's Looper, with every step traced to answer two questions: what is a step waiting for, and
-can the result be believed?
+I trained a small coding agent with reinforcement learning on [Looper](https://looper.goaly.ai/wiki/index.html), Goaly's hosted
+post-training service, and recorded what every training step was waiting for. I wanted to answer two questions:
 
-It builds on the Looper cookbook's `code_rl` recipe: GRPO with LoRA on Qwen3.5-9B, DeepCoder problems, Docker sandboxes. The
-main run is 20 steps and 1,256 attempts.
+1. Where does the time in a step go, and can I predict what a change will save before paying to try it?
+2. When the benchmark goes up, what did the model learn?
 
-## Steps ran 1.78 times faster when sampling overlapped training
+What I found, in short:
 
-The recipe samples a batch, then trains on it. In the 20-step run, finishing the attempts took 58% of a step and training 42%,
-one after the other. Letting the next batch sample while the last one trains:
+- **Steps ran 1.78 times faster** when the next batch was sampled while the last one trained. I had forecast 1.6. Training itself got 13%
+  slower with the two running side by side. ([test](results/overlap.md))
+- **The benchmark went from 84 to 111 of 279, and the gain depended on the token limit.** With more room to answer, I could no longer show
+  that the trained model was better. ([check](results/long_run/README.md#the-check))
+- **The agent almost stopped calling its testing tool,** from 53% of attempts to 1%, while its score went up.
+  ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
 
-| Mean of steps 3 to 7, two runs each | In turns (the recipe) | Overlapped |
+It is one training run and a four-run speed test, for about $16 of Looper credit. [What it doesn't show](#what-it-doesnt-show) matters as much
+as the list above.
+
+## The setup
+
+The base is the [Looper cookbook](https://github.com/goalyinc/looper-cookbook)'s `code_rl` recipe. A model gets a programming problem and
+two turns. It can run its program with a testing tool, then it answers, and hidden tests decide whether the answer earns 1 or 0. Eight attempts
+at each of eight problems make a step. GRPO then raises the odds of whatever the better attempts in each group of eight did.
+
+```mermaid
+flowchart LR
+    P[8 problems] --> S[Sample 8 attempts each<br/>on Looper]
+    S <--> T[Testing tool<br/>local Docker sandbox]
+    S --> G[Hidden tests<br/>local Docker sandbox]
+    G --> U[Train and publish weights<br/>on Looper]
+    U -->|next step| S
+```
+
+| | |
+|---|---|
+| Model and method | Qwen3.5-9B, LoRA rank 32, GRPO, 2,048 tokens a turn, thinking off |
+| Training problems | 93 from [DeepCoder](https://www.together.ai/blog/deepcoder), [screened](results/screen_select.md) for ones the base model solves sometimes |
+| Main run | 20 steps, 1,256 attempts, about 24 minutes, about $2.90 |
+| Benchmark | 279 LiveCodeBench problems, one greedy answer each, before and after |
+
+**Looper and its cookbook provide** the model, GRPO, the training service, the rollout and both training loops, including the one that overlaps.
+**This project adds** the per-attempt trace, the replay that predicts step time, the test of that prediction, the checks on the benchmark
+result, and some guards around the recipe.
+
+## 1. What was a step waiting for?
+
+I started with a trace: for every attempt, when it was sent, accepted, answered, run and graded. Each step becomes
+[one timeline](results/long_run/trace.html) (download it and open it in a browser).
+
+In the main run, the rollout and the training took turns. After the first step, 58% of the time went on finishing the 64 attempts and 42% on
+training and publishing the new weights. Within a rollout, the wait was mostly for the slowest answers: half the attempts were done
+9.4 s (median) before the last one. ([breakdown](results/long_run/README.md#what-each-step-waited-for))
+
+The obvious fix is to sample the next batch while the last one trains. It isn't a new idea. [AReaL](https://arxiv.org/abs/2505.24298) is built
+on it, Goaly has [written about it](https://goaly.ai/blog/post-training-rl-infra), and the cookbook ships it as `train_rl_async`. What I didn't
+know was how much it would save on this workload.
+
+## 2. Predict, then test
+
+I replayed the recorded times through the asynchronous loop's rules, and it said 1.93 times faster. The replay assumes that two batches never
+get in each other's way, which seemed optimistic, so the [forecast I committed](results/overlap_forecast.md) was 1.6, with a range of 1.3 to
+1.9. I also wrote down the rule: claim a speedup only if both overlapped runs beat both of the others.
+
+![Timeline of steps 3 to 7 at policy lag 0 and 1](docs/figures/overlap.svg)
+
+| Mean of steps 3 to 7, two runs each | Policy lag 0 | Policy lag 1 |
 |---|---|---|
 | Seconds a step | 53.1 | 29.8 |
-| Trainer waiting for attempts | 30.2 s | 4.0 s |
+| Trainer waiting for attempts | 30.1 s | 4.0 s |
 | Training and publishing weights | 22.9 s | 25.8 s |
-| Problems with mixed scores, which GRPO learns from (all 7 steps) | 98 of 112 | 98 of 112 |
+| Groups GRPO can learn from, all 7 steps | 98 of 112 | 98 of 112 |
 
-The overlapped loop is Looper's own `train_rl_async` with a policy lag of 1. What is mine is the measurement, the
-forecast and the test. Replaying the long run's traces said 1.9 times; I expected less, and committed 1.6 (1.3 to 1.9) before running. Counting the slow first step, a whole 7-step run was
-1.47 times faster. Whether the model learns as well this way is not tested. ([overlap test](results/overlap.md))
+A policy lag of 1 lets a batch be sampled with weights one update old. Both columns ran in `train_rl_async`, so only the lag differs. The
+stock `train_rl` loop also takes turns, but I didn't time it in this test.
 
-## The benchmark gain was mostly at the recipe's token limit
+The speedup was 1.78 times. Two caveats belong next to it. The first step took about 130 s either way, so a whole seven-step run was 1.47
+times faster. And training took 13% longer when it shared the service with sampling. Slightly longer batches explain some
+of that, not all. From outside I can't tell whether the update, the weight publication or the sampler is what they compete for.
+([full result](results/overlap.md))
 
-After 20 steps LiveCodeBench went from 84 to 111 of 279. That was far above my forecast, so I ran both models again at three limits:
+After this change a step is about 87% training. Making sampling faster still would gain very little.
 
-| Token limit | Base | Trained | Difference in points (95% interval) |
-|---|---|---|---|
-| 2,048 (the recipe's) | 79 | 111 | +11.5 (6.8 to 16.5) |
-| 6,144 | 107 | 116 | +3.2 (-2.2 to 8.2) |
-| 16,384 | 121 | 114 | -2.5 (-7.9 to 2.9) |
+## 3. The benchmark went up. Was the model better?
 
-These are fresh answers, and the sampler does not repeat itself, which is why the base model has 79 here and 84 in the run. Of
-the 41 problems the trained model gained at 2,048, the base model had been cut off on 29. The model learned to finish inside the
-limit; I have no evidence that it programs better. This effect was published in November 2026 as
-[Budget Internalization](https://arxiv.org/abs/2611.26172), and this is one small case of it. ([the run and its checks](results/long_run/README.md))
+After 20 steps LiveCodeBench went from 84 to 111 of 279. I had forecast a change of no more than 3 points either way and got 9.7. I had also
+written down what I would do with a surprise like that: rerun before believing it.
 
-## Two smaller findings
+The recipe stops an answer at 2,048 tokens and scores it 0. So I had both models answer everything again, at that limit and at two larger ones.
 
-- **The agent stopped testing its code.** Attempts that called the recipe's testing tool fell from 53% to 1%, and the score didn't show it.
-  The two-turn limit is a suspect, not a proven cause. ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
-- **Temperature 0 did not repeat.** 5 of 16 prompts gave the same tokens twice. ([comparison](results/repeat.json))
+![Problems solved by each model at three token limits](docs/figures/token_limits.svg)
 
-## Limits
+| Tokens a turn | Base | Trained | Difference in points (95% interval) | Base answers cut off |
+|---|---|---|---|---|
+| 2,048 (the recipe's) | 79 | 111 | +11.5 (6.8 to 16.5) | 172 |
+| 6,144 | 107 | 116 | +3.2 (-2.2 to 8.2) | 129 |
+| 16,384 | 121 | 114 | -2.5 (-7.9 to 2.9) | 77 |
 
-- One training run and one seed. The speed test is two runs a side.
-- Every time is measured from the client. It can't show whether Looper's GPUs were busy, or tell queueing from decoding.
-- Nothing here touches GPU kernels, the serving engine or multi-node training. Those are behind Looper's API.
+Of the 41 problems the trained model gained at 2,048 tokens, the base model had been cut off on 29. The training did something useful: with a
+2,048-token budget, this model solves more problems. But most of what I can see is a model that learned to finish in time. I can't claim
+that it programs better, and with 279 problems I can't rule out a small real gain or loss at the larger limits.
 
-Forecasts and rules were committed before the runs they are about, and the misses are kept in the [experiment log](docs/experiments.md).
+This has a name. *Budget Internalization* ([Zavidnyi et al., November 2026](https://arxiv.org/abs/2611.26172)) reports the same shape on smaller
+models. I found the paper after seeing the result. Mine is one small case of it, on a 9B model trained through a hosted service.
+
+## 4. What the score didn't show
+
+![Share of attempts that called the testing tool at each training step](docs/figures/tool_use.svg)
+
+By the end the agent had almost stopped calling the tool that runs its code. I missed this in my first write-up, because the score was going up and
+nothing I printed showed it. My first explanation, that the reward had punished the tool all along, was wrong too. In steps 1 to 9 the attempts
+that used the tool scored better than the rest of their groups.
+
+I don't know the cause. The two-turn limit is my main suspect, because an attempt that spends its last turn on a tool call can't answer
+afterwards. A run with a third turn would test that. `used_tool` is now printed at every step.
+
+## What broke along the way
+
+| What happened | What I did |
+|---|---|
+| In the first trial 81% of the generated tokens went to groups where every attempt scored the same, which teach GRPO nothing | Screened 300 problems and kept the 93 the base model solves sometimes. The main run wasted 17%, though it differed in other ways as well |
+| Past 100 requests in flight, requests waited up to 16.5 s (p95) just to be accepted | Traced it to the HTTP client's default of [100 connections](https://www.python-httpx.org/advanced/resource-limits/). With 512 it was 2.3 to 3.7 s. This was a separate [load test](results/pool_what_happened.md); the main run never had more than 64 in flight |
+| With 24 or more graders on 8 CPUs, [correct programs timed out and scored 0](results/grader_load_forecast.md) | Grade 8 at a time, with a known-good program running beside them. If it slows past 1.5 times, that step is graded again |
+| The grader failed correct programs that begin with `from __future__` | Moved those lines to the top before grading ([fix](step_trace/future.py)) |
+| At temperature 0, only 5 of 16 prompts [gave the same answer twice](results/repeat.json) | Stopped treating one benchmark score as exact. [Batching](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) causes this on other systems; I don't know the cause here |
+
+## What it doesn't show
+
+- **Whether a policy lag of 1 is safe.** The overlapped runs had fewer correct attempts, 410 of 896 against 455. Older weights would explain some
+  of that while the model is improving fast. Seven steps can't separate it from real harm.
+- **Anything about seeds.** One training run, one seed. The speed test is two runs a side on a shared service.
+- **What Looper's GPUs were doing.** Every time here was measured from the client.
+- **Kernels, the serving engine or multi-node training.** Those are on Looper's side of the API.
+
+## What I'd do next
+
+1. Run lags 0 and 1 for long enough to compare what the models learn, scored at two token limits. Speed only counts if the learning holds.
+2. Find what slows training beside sampling. That needs server timings for the update, the publication and the samples in flight.
+3. Repeat the main run with a third turn and see whether the agent keeps testing its code.
+4. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
+   In my traces grading mattered more as the answers got shorter.
+
+## How I worked
+
+I treated the training step as one system: find what it waits for, change one thing, and check that the result means what it seems to mean.
+
+- **Measure first.** I traced whole steps before trying to speed anything up. Sampling and training were taking turns, so that is what I changed, and the
+  speed test changes only that.
+- **Forecast before paying.** Where I had a prediction, I committed it, and the rule for judging it, before the paid run. The misses are in the
+  [experiment log](docs/experiments.md).
+- **Doubt good news.** LiveCodeBench went from 84 to 111 of 279. I ran both models again with more room to answer, and the lead was gone.
+- **Fail for free.** The training loop and the comparison experiments also run start to finish in the tests, against stand-ins for Looper.
+  Spending caps are in the code.
+- **Keep the evidence.** The figures are drawn from the recorded rows, and a test fails if they stop matching.
+- **Ask to be proven wrong.** I directed coding agents on the build and set separate ones to attack it. Those reviews caught the drop in tool use, a wrong
+  explanation and a mislabelled baseline. The corrections are written where the mistakes were.
+
+The choices that shaped the project, and what I gave up for each, are in [design decisions](docs/decisions.md).
 
 ## Run it
 
-Python 3.12, `uv` and Docker. The tests are free; everything after them spends Looper credit.
+You need Python 3.12, [uv](https://docs.astral.sh/uv/) and Docker. The tests and the analysis of the saved results are free and need no account:
 
-    uv sync
-    uv run python -m unittest discover -s tests
+```bash
+uv sync
+uv run python -m unittest discover -s tests
+uv run python -m step_trace.waits results/long_run    # what each step waited for
+uv run python -m lab.overlap forecast                 # the replay behind the forecast
+uv run python -m lab.figures                          # redraw the figures
+```
 
-Set `LOOPER_API_KEY` in your shell, never in a file here, then:
+The rest spends Looper credit. Set `LOOPER_API_KEY` in your shell, never in a file here.
 
-    uv run python train.py --steps 2 --save-every 2          # two-step trial, about $0.50
-    uv run python -m lab.screen select                       # keep problems the model sometimes solves, about $1
-    uv run python train.py --train-file problems/train-mixed.json --steps 20 --token-budget 14000000      # about $3
-    uv run python -m step_trace.waits runs/<time>            # what each step waited for, free
-    uv run python -m lab.recheck runs/<time>/report.json --out results/my_recheck.json     # is a gain only a limit? about $1
+```bash
+uv run python train.py --steps 2 --save-every 2                         # two-step trial, about $0.50
+uv run python -m lab.screen select                                      # pick training problems, about $1
+uv run python train.py --train-file problems/train-mixed.json \
+    --steps 20 --token-budget 14000000                                  # the main run, about $3
+uv run python -m lab.recheck runs/<time>/report.json --out results/my_recheck.json    # at other limits, about $1
+```
 
-A run writes `runs/<time>/`: one trace a step, `steps.csv`, `report.json` and `trace.html`, which opens in a browser. The first run
-downloads the problems, including LiveCodeBench's 2.4 GB of tests.
+A run writes one trace per step, `steps.csv`, `report.json` and `trace.html` to `runs/<time>/`. The first run downloads the problems, including
+2.4 GB of LiveCodeBench tests. `--resume` continues from a checkpoint and refuses if the problems have changed.
 
-## What it adds to the recipe
+## Where things are
 
-- **A trace of every attempt,** and `step_trace.waits`, which says what each step waited for.
-- **Checks on a gain:** a leak check, a paired interval, and `lab.recheck` at other limits.
-- **A fix for `from __future__`,** which the recipe's grader would fail even in a right program.
-- **A token budget and `--resume`.**
-
-## Files
-
-| path | purpose |
+| Path | What it is |
 |---|---|
-| `train.py` | the training loop and its flags |
-| `step_trace/` | trace, step-time report, page, reward guard and fixes |
-| `results/` | forecasts, raw rows and write-ups |
-| `lab/` | the experiments, one script each |
-| `docs/` | [experiment log](docs/experiments.md), [practices applied and not](docs/practices.md) |
-| `tests/` | offline tests with a stand-in trainer, sampler and grader |
+| [`train.py`](train.py) | The training loop, with the trace, the guards and the before-and-after benchmark |
+| [`step_trace/`](step_trace) | Recording, the step-time breakdown, the timeline page and the fixes to the recipe |
+| [`lab/`](lab) | One script per experiment |
+| [`results/`](results) | Forecasts, raw rows and write-ups |
+| [`docs/`](docs) | [Experiment log](docs/experiments.md), [design decisions](docs/decisions.md), [practices used and not used](docs/practices.md) |
+| [`tests/`](tests) | Offline tests |
 
-Apache 2.0, like the cookbook.
+## Sources
+
+- Looper cookbook: [recipes and training loops](https://github.com/goalyinc/looper-cookbook). Goaly: [Beyond Async RL](https://goaly.ai/blog/post-training-rl-infra)
+- Fu et al., [AReaL](https://arxiv.org/abs/2505.24298), 2025. Yao et al., [SandWeaver](https://arxiv.org/abs/2612.11230), 2026
+- Zavidnyi et al., [Budget Internalization](https://arxiv.org/abs/2611.26172), 2026. Yu et al., [DAPO](https://arxiv.org/abs/2503.14476), 2025
+- Thinking Machines, [Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/), 2025
+- Chip Huyen, *AI Engineering*, 2025. Dean and Barroso, *The Tail at Scale*, 2013
+
+Apache 2.0, like the cookbook it builds on.
