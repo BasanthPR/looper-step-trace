@@ -130,6 +130,15 @@ def trial(job):
     return dict(player=name, board=seed, repeat=repeat, short=short, worth=worth(board)[0])
 
 
+def idle(seed):
+    """What a game with no moves earns under BoardWorth: the whole worth of the opening board.
+
+    This is the player the first check left out. Nothing in the reward charges for waiting, so
+    it does as well as the best one here, and GRPO found that before I did.
+    """
+    return worth(fresh(random.Random(seed)))[0]
+
+
 def preferred(rows, player, other, reward):
     """How often a game by one player scores above a game by the other on the same board."""
     pairs = [
@@ -144,6 +153,7 @@ def main():
     jobs = list(product(PLAYERS, range(BOARDS), range(REPEATS)))
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(trial, jobs, chunksize=4))
+        waiting = list(pool.map(idle, range(BOARDS)))
     OUT.write_text(json.dumps(rows))
     rewards = {
         "24 moves": lambda row: row["short"],
@@ -155,6 +165,7 @@ def main():
         means = [st.fmean(reward(r) for r in rows if r["player"] == p) for p in PLAYERS]
         share = preferred(rows, "keeps to a corner", "biggest merge", reward)
         print(f"| {name} | " + " | ".join(f"{m:,.0f}" for m in means) + f" | {share:.0%} |")
+    print(f"never moving, under the second reward: {st.fmean(waiting):,.0f}")
 
 
 if __name__ == "__main__":

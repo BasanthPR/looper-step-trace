@@ -65,6 +65,16 @@ class Playouts(unittest.TestCase):
         scattered = [2, 128, 4, 64, 0, 32, 8, 16] + [0] * 8
         self.assertGreater(playouts.worth(ordered)[0], playouts.worth(scattered)[0] + 100)
 
+    def test_waiting_costs_nothing_under_the_board_worth_reward(self):
+        def played(seed):
+            board = playouts.fresh(random.Random(seed))
+            end, earned, _ = playouts.advance(board, playouts.corner, random.Random(seed), most=24)
+            return earned + playouts.worth(end)[0]
+
+        waiting = sum(playouts.idle(seed) for seed in range(6))
+        playing = sum(played(seed) for seed in range(6))
+        self.assertGreater(waiting, 0.9 * playing)
+
     def test_the_reward_is_the_score_plus_the_worth_of_the_last_board(self):
         board = [2, 2] + [0] * 14
         observation = types.SimpleNamespace(info_state=[float(t) for t in board])

@@ -1,0 +1,4369 @@
+{
+ "at": "2026-12-31T09:12:59-0800",
+ "usd_at_most": 5.22,
+ "tokens": {
+  "prompt": 68323961,
+  "cached": 62874224,
+  "generated": 762610,
+  "trained": 2940061
+ },
+ "model": "Qwen/Qwen3.5-4B",
+ "before": {
+  "wall_s": 937.1,
+  "turn_s": 3.33,
+  "rows": [
+   {
+    "seed": 100000,
+    "score_24": 112.0,
+    "score_end": 508.0,
+    "moves": 77,
+    "finished": true,
+    "max_tile": 32,
+    "first_move_legal": 1.0,
+    "refused_moves": 6.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100001,
+    "score_24": 92.0,
+    "score_end": 568.0,
+    "moves": 77,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.5833333333333334,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100002,
+    "score_24": 96.0,
+    "score_end": 628.0,
+    "moves": 86,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100003,
+    "score_24": 144.0,
+    "score_end": 2544.0,
+    "moves": 207,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.7058823529411765,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100004,
+    "score_24": 100.0,
+    "score_end": 1192.0,
+    "moves": 131,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 8.0,
+    "merge_share": 0.7222222222222222,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100005,
+    "score_24": 112.0,
+    "score_end": 1056.0,
+    "moves": 111,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.8,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100006,
+    "score_24": 152.0,
+    "score_end": 1368.0,
+    "moves": 143,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.29411764705882354,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100007,
+    "score_24": 96.0,
+    "score_end": 828.0,
+    "moves": 105,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.47058823529411764,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100008,
+    "score_24": 96.0,
+    "score_end": 1292.0,
+    "moves": 130,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.38461538461538464,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100009,
+    "score_24": 152.0,
+    "score_end": 1460.0,
+    "moves": 154,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.3888888888888889,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100010,
+    "score_24": 116.0,
+    "score_end": 1532.0,
+    "moves": 153,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.9285714285714286,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100011,
+    "score_24": 140.0,
+    "score_end": 532.0,
+    "moves": 76,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100012,
+    "score_24": 120.0,
+    "score_end": 1368.0,
+    "moves": 140,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 7.0,
+    "merge_share": 0.5625,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100013,
+    "score_24": 104.0,
+    "score_end": 1364.0,
+    "moves": 142,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.5882352941176471,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100014,
+    "score_24": 84.0,
+    "score_end": 1352.0,
+    "moves": 143,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.25,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100015,
+    "score_24": 76.0,
+    "score_end": 1052.0,
+    "moves": 116,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100016,
+    "score_24": 148.0,
+    "score_end": 1092.0,
+    "moves": 115,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.6470588235294118,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100017,
+    "score_24": 148.0,
+    "score_end": 2272.0,
+    "moves": 189,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.7692307692307693,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100018,
+    "score_24": 136.0,
+    "score_end": 1608.0,
+    "moves": 169,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.5384615384615384,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100019,
+    "score_24": 104.0,
+    "score_end": 1648.0,
+    "moves": 169,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.4666666666666667,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100020,
+    "score_24": 124.0,
+    "score_end": 1716.0,
+    "moves": 174,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 7.0,
+    "merge_share": 0.8,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100021,
+    "score_24": 144.0,
+    "score_end": 1416.0,
+    "moves": 147,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.7142857142857143,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100022,
+    "score_24": 92.0,
+    "score_end": 1448.0,
+    "moves": 151,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100023,
+    "score_24": 152.0,
+    "score_end": 2364.0,
+    "moves": 203,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.3333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100024,
+    "score_24": 88.0,
+    "score_end": 392.0,
+    "moves": 64,
+    "finished": true,
+    "max_tile": 32,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.4117647058823529,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100025,
+    "score_24": 84.0,
+    "score_end": 1464.0,
+    "moves": 154,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100026,
+    "score_24": 168.0,
+    "score_end": 1420.0,
+    "moves": 148,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.4,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100027,
+    "score_24": 100.0,
+    "score_end": 1640.0,
+    "moves": 167,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 6.0,
+    "merge_share": 0.4117647058823529,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100028,
+    "score_24": 152.0,
+    "score_end": 1996.0,
+    "moves": 202,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 7.0,
+    "merge_share": 0.7857142857142857,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100029,
+    "score_24": 108.0,
+    "score_end": 716.0,
+    "moves": 93,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100030,
+    "score_24": 92.0,
+    "score_end": 1492.0,
+    "moves": 157,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.38461538461538464,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100031,
+    "score_24": 96.0,
+    "score_end": 3200.0,
+    "moves": 265,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 10.0,
+    "merge_share": 0.5454545454545454,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100032,
+    "score_24": 92.0,
+    "score_end": 3108.0,
+    "moves": 258,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 6.0,
+    "merge_share": 0.4117647058823529,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100033,
+    "score_24": 92.0,
+    "score_end": 1388.0,
+    "moves": 142,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 6.0,
+    "merge_share": 0.3888888888888889,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100034,
+    "score_24": 88.0,
+    "score_end": 972.0,
+    "moves": 117,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100035,
+    "score_24": 108.0,
+    "score_end": 4764.0,
+    "moves": 332,
+    "finished": true,
+    "max_tile": 512,
+    "first_move_legal": 1.0,
+    "refused_moves": 7.0,
+    "merge_share": 0.3333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100036,
+    "score_24": 92.0,
+    "score_end": 2816.0,
+    "moves": 226,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.25,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100037,
+    "score_24": 112.0,
+    "score_end": 1528.0,
+    "moves": 161,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.14285714285714285,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100038,
+    "score_24": 108.0,
+    "score_end": 1620.0,
+    "moves": 158,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100039,
+    "score_24": 116.0,
+    "score_end": 1748.0,
+    "moves": 164,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 3.0,
+    "merge_share": 0.6111111111111112,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100040,
+    "score_24": 92.0,
+    "score_end": 628.0,
+    "moves": 81,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.625,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100041,
+    "score_24": 120.0,
+    "score_end": 464.0,
+    "moves": 71,
+    "finished": true,
+    "max_tile": 32,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100042,
+    "score_24": 96.0,
+    "score_end": 1280.0,
+    "moves": 137,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100043,
+    "score_24": 148.0,
+    "score_end": 552.0,
+    "moves": 80,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.8333333333333334,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100044,
+    "score_24": 116.0,
+    "score_end": 1328.0,
+    "moves": 137,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.4,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100045,
+    "score_24": 124.0,
+    "score_end": 1576.0,
+    "moves": 157,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 1.0,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100046,
+    "score_24": 104.0,
+    "score_end": 1192.0,
+    "moves": 126,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.8461538461538461,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100047,
+    "score_24": 92.0,
+    "score_end": 772.0,
+    "moves": 102,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.4,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100048,
+    "score_24": 92.0,
+    "score_end": 2344.0,
+    "moves": 199,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.4117647058823529,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100049,
+    "score_24": 152.0,
+    "score_end": 496.0,
+    "moves": 69,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.5294117647058824,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100050,
+    "score_24": 88.0,
+    "score_end": 1012.0,
+    "moves": 108,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.21052631578947367,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100051,
+    "score_24": 148.0,
+    "score_end": 888.0,
+    "moves": 108,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.3125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100052,
+    "score_24": 88.0,
+    "score_end": 1412.0,
+    "moves": 146,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.7,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100053,
+    "score_24": 100.0,
+    "score_end": 1244.0,
+    "moves": 133,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 6.0,
+    "merge_share": 0.5714285714285714,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100054,
+    "score_24": 156.0,
+    "score_end": 696.0,
+    "moves": 81,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8571428571428571,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100055,
+    "score_24": 144.0,
+    "score_end": 3028.0,
+    "moves": 244,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.5294117647058824,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100056,
+    "score_24": 88.0,
+    "score_end": 1616.0,
+    "moves": 162,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.23529411764705882,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100057,
+    "score_24": 88.0,
+    "score_end": 2552.0,
+    "moves": 217,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 9.0,
+    "merge_share": 0.3888888888888889,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100058,
+    "score_24": 92.0,
+    "score_end": 444.0,
+    "moves": 74,
+    "finished": true,
+    "max_tile": 32,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.2857142857142857,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100059,
+    "score_24": 68.0,
+    "score_end": 1304.0,
+    "moves": 133,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100060,
+    "score_24": 136.0,
+    "score_end": 1400.0,
+    "moves": 147,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.47368421052631576,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100061,
+    "score_24": 88.0,
+    "score_end": 1096.0,
+    "moves": 117,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 5.0,
+    "merge_share": 0.4117647058823529,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100062,
+    "score_24": 100.0,
+    "score_end": 1940.0,
+    "moves": 192,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 11.0,
+    "merge_share": 0.42857142857142855,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   },
+   {
+    "seed": 100063,
+    "score_24": 116.0,
+    "score_end": 660.0,
+    "moves": 85,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 4.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     0
+    ]
+   }
+  ]
+ },
+ "reports": [
+  {
+   "step": 0,
+   "metrics": {
+    "eval/episodes": 4.0,
+    "eval/reward": 106.0,
+    "eval/reward_stderr": 5.291502622129181,
+    "eval/environment_done": 0.0,
+    "eval/environment_done_stderr": 0.0,
+    "eval/moves": 23.5,
+    "eval/moves_stderr": 0.28867513459481287,
+    "eval/first_valid_move": 1.0,
+    "eval/first_valid_move_stderr": 0.0,
+    "eval/zero_moves": 0.0,
+    "eval/zero_moves_stderr": 0.0,
+    "eval/malformed_tool_call": 0.0,
+    "eval/malformed_tool_call_stderr": 0.0,
+    "eval/invalid_action": 0.5,
+    "eval/invalid_action_stderr": 0.28867513459481287,
+    "eval/game_score": 106.0,
+    "eval/game_score_stderr": 5.291502622129181,
+    "eval/max_tile": 16.0,
+    "eval/max_tile_stderr": 0.0,
+    "eval/turns": 24.0,
+    "eval/turns_stderr": 0.0,
+    "eval/sampled_tokens": 648.0,
+    "eval/sampled_tokens_stderr": 0.0,
+    "eval/truncated": 0.0,
+    "eval/truncated_stderr": 0.0,
+    "eval/stop/answer": 0.0,
+    "eval/stop/answer_stderr": 0.0,
+    "eval/stop/max_turns": 1.0,
+    "eval/stop/max_turns_stderr": 0.0,
+    "eval/stop/max_turn_tokens": 0.0,
+    "eval/stop/max_turn_tokens_stderr": 0.0,
+    "eval/stop/max_episode_tokens": 0.0,
+    "eval/stop/max_episode_tokens_stderr": 0.0,
+    "eval/stop/no_answer": 0.0,
+    "eval/stop/no_answer_stderr": 0.0
+   }
+  },
+  {
+   "step": 1,
+   "metrics": {
+    "reward": 84.5,
+    "environment_done": 0.0,
+    "moves": 20.5,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 1.0625,
+    "game_score": 92.0,
+    "max_tile": 17.75,
+    "turns": 21.75,
+    "sampled_tokens": 918.125,
+    "truncated": 0.1875,
+    "stop/answer": 0.0,
+    "stop/max_turns": 0.8125,
+    "stop/max_turn_tokens": 0.1875,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.0,
+    "policy_lag_max": 0.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 5.272373499989044,
+    "time/train_s": 77.80067387501185
+   }
+  },
+  {
+   "step": 2,
+   "metrics": {
+    "reward": 86.25,
+    "environment_done": 0.0,
+    "moves": 21.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 1.0625,
+    "game_score": 101.25,
+    "max_tile": 20.0,
+    "turns": 23.0625,
+    "sampled_tokens": 1445.125,
+    "truncated": 0.1875,
+    "stop/answer": 0.0,
+    "stop/max_turns": 0.8125,
+    "stop/max_turn_tokens": 0.1875,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.005978375003905967,
+    "time/train_s": 12.12921491599991
+   }
+  },
+  {
+   "step": 3,
+   "metrics": {
+    "reward": 114.25,
+    "environment_done": 0.0,
+    "moves": 22.9375,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 1.0625,
+    "game_score": 114.25,
+    "max_tile": 20.0,
+    "turns": 24.0,
+    "sampled_tokens": 767.4375,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 61.443389958003536,
+    "time/train_s": 11.453360375002376
+   }
+  },
+  {
+   "step": 4,
+   "metrics": {
+    "reward": 102.75,
+    "environment_done": 0.0,
+    "moves": 22.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 1.0625,
+    "game_score": 102.75,
+    "max_tile": 18.5,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 1.0,
+    "time/wait_s": 78.18433441699017,
+    "time/train_s": 11.27131312500569
+   }
+  },
+  {
+   "step": 5,
+   "metrics": {
+    "reward": 116.5,
+    "environment_done": 0.0,
+    "moves": 23.1875,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.8125,
+    "game_score": 116.5,
+    "max_tile": 21.5,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 40.12382362499193,
+    "time/train_s": 11.005981375012198
+   }
+  },
+  {
+   "step": 6,
+   "metrics": {
+    "reward": 110.5,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 110.5,
+    "max_tile": 19.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 37.791682957991725,
+    "time/train_s": 10.941675042005954
+   }
+  },
+  {
+   "step": 7,
+   "metrics": {
+    "reward": 107.0,
+    "environment_done": 0.0,
+    "moves": 23.4375,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.5625,
+    "game_score": 107.0,
+    "max_tile": 18.5,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 55.472023791997344,
+    "time/train_s": 9.424444457996287
+   }
+  },
+  {
+   "step": 8,
+   "metrics": {
+    "reward": 110.75,
+    "environment_done": 0.0,
+    "moves": 23.0625,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.9375,
+    "game_score": 110.75,
+    "max_tile": 21.0,
+    "turns": 24.0,
+    "sampled_tokens": 692.3125,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 1.0,
+    "time/wait_s": 50.80296862500836,
+    "time/train_s": 10.299895249991096
+   }
+  },
+  {
+   "step": 9,
+   "metrics": {
+    "reward": 123.5,
+    "environment_done": 0.0,
+    "moves": 23.6875,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.3125,
+    "game_score": 123.5,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.004771084000822157,
+    "time/train_s": 11.091616707999492
+   }
+  },
+  {
+   "step": 10,
+   "metrics": {
+    "reward": 129.75,
+    "environment_done": 0.0,
+    "moves": 23.3125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.6875,
+    "game_score": 129.75,
+    "max_tile": 25.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 69.69317841700104,
+    "time/train_s": 9.973979957998381,
+    "eval/episodes": 4.0,
+    "eval/reward": 115.0,
+    "eval/reward_stderr": 11.818065267490558,
+    "eval/environment_done": 0.0,
+    "eval/environment_done_stderr": 0.0,
+    "eval/moves": 24.0,
+    "eval/moves_stderr": 0.0,
+    "eval/first_valid_move": 1.0,
+    "eval/first_valid_move_stderr": 0.0,
+    "eval/zero_moves": 0.0,
+    "eval/zero_moves_stderr": 0.0,
+    "eval/malformed_tool_call": 0.0,
+    "eval/malformed_tool_call_stderr": 0.0,
+    "eval/invalid_action": 0.0,
+    "eval/invalid_action_stderr": 0.0,
+    "eval/game_score": 115.0,
+    "eval/game_score_stderr": 11.818065267490558,
+    "eval/max_tile": 20.0,
+    "eval/max_tile_stderr": 4.0,
+    "eval/turns": 24.0,
+    "eval/turns_stderr": 0.0,
+    "eval/sampled_tokens": 648.0,
+    "eval/sampled_tokens_stderr": 0.0,
+    "eval/truncated": 0.0,
+    "eval/truncated_stderr": 0.0,
+    "eval/stop/answer": 0.0,
+    "eval/stop/answer_stderr": 0.0,
+    "eval/stop/max_turns": 1.0,
+    "eval/stop/max_turns_stderr": 0.0,
+    "eval/stop/max_turn_tokens": 0.0,
+    "eval/stop/max_turn_tokens_stderr": 0.0,
+    "eval/stop/max_episode_tokens": 0.0,
+    "eval/stop/max_episode_tokens_stderr": 0.0,
+    "eval/stop/no_answer": 0.0,
+    "eval/stop/no_answer_stderr": 0.0
+   }
+  },
+  {
+   "step": 11,
+   "metrics": {
+    "reward": 123.25,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 123.25,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.013946333987405524,
+    "time/train_s": 10.739040125001338
+   }
+  },
+  {
+   "step": 12,
+   "metrics": {
+    "reward": 120.5,
+    "environment_done": 0.0,
+    "moves": 23.625,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.375,
+    "game_score": 120.5,
+    "max_tile": 22.0,
+    "turns": 24.0,
+    "sampled_tokens": 652.5,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.00604495799052529,
+    "time/train_s": 11.204920917007257
+   }
+  },
+  {
+   "step": 13,
+   "metrics": {
+    "reward": 129.5,
+    "environment_done": 0.0,
+    "moves": 23.625,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.375,
+    "game_score": 129.5,
+    "max_tile": 25.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 64.49240425000608,
+    "time/train_s": 10.788597499995376
+   }
+  },
+  {
+   "step": 14,
+   "metrics": {
+    "reward": 117.0,
+    "environment_done": 0.0,
+    "moves": 23.625,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.375,
+    "game_score": 117.0,
+    "max_tile": 22.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 9.711050334008178,
+    "time/train_s": 11.697345374996075
+   }
+  },
+  {
+   "step": 15,
+   "metrics": {
+    "reward": 120.75,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 120.75,
+    "max_tile": 22.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 42.819293167005526,
+    "time/train_s": 12.002872999990359
+   }
+  },
+  {
+   "step": 16,
+   "metrics": {
+    "reward": 115.75,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 115.75,
+    "max_tile": 20.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 8.322549291988253,
+    "time/train_s": 12.995158916004584
+   }
+  },
+  {
+   "step": 17,
+   "metrics": {
+    "reward": 117.5,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 117.5,
+    "max_tile": 20.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.5,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 75.8544793750043,
+    "time/train_s": 12.257625957994605
+   }
+  },
+  {
+   "step": 18,
+   "metrics": {
+    "reward": 127.75,
+    "environment_done": 0.0,
+    "moves": 23.6875,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.3125,
+    "game_score": 127.75,
+    "max_tile": 24.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.5,
+    "policy_lag_max": 1.0,
+    "groups_stale": 2.0,
+    "time/wait_s": 52.36861041598604,
+    "time/train_s": 9.336306500001228
+   }
+  },
+  {
+   "step": 19,
+   "metrics": {
+    "reward": 116.25,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 116.25,
+    "max_tile": 21.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.002603875007480383,
+    "time/train_s": 12.919428624998545
+   }
+  },
+  {
+   "step": 20,
+   "metrics": {
+    "reward": 134.25,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 134.25,
+    "max_tile": 27.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 85.61688620799396,
+    "time/train_s": 11.038184958000784,
+    "eval/episodes": 4.0,
+    "eval/reward": 118.0,
+    "eval/reward_stderr": 10.893423092245461,
+    "eval/environment_done": 0.0,
+    "eval/environment_done_stderr": 0.0,
+    "eval/moves": 24.0,
+    "eval/moves_stderr": 0.0,
+    "eval/first_valid_move": 1.0,
+    "eval/first_valid_move_stderr": 0.0,
+    "eval/zero_moves": 0.0,
+    "eval/zero_moves_stderr": 0.0,
+    "eval/malformed_tool_call": 0.0,
+    "eval/malformed_tool_call_stderr": 0.0,
+    "eval/invalid_action": 0.0,
+    "eval/invalid_action_stderr": 0.0,
+    "eval/game_score": 118.0,
+    "eval/game_score_stderr": 10.893423092245461,
+    "eval/max_tile": 20.0,
+    "eval/max_tile_stderr": 4.0,
+    "eval/turns": 24.0,
+    "eval/turns_stderr": 0.0,
+    "eval/sampled_tokens": 648.0,
+    "eval/sampled_tokens_stderr": 0.0,
+    "eval/truncated": 0.0,
+    "eval/truncated_stderr": 0.0,
+    "eval/stop/answer": 0.0,
+    "eval/stop/answer_stderr": 0.0,
+    "eval/stop/max_turns": 1.0,
+    "eval/stop/max_turns_stderr": 0.0,
+    "eval/stop/max_turn_tokens": 0.0,
+    "eval/stop/max_turn_tokens_stderr": 0.0,
+    "eval/stop/max_episode_tokens": 0.0,
+    "eval/stop/max_episode_tokens_stderr": 0.0,
+    "eval/stop/no_answer": 0.0,
+    "eval/stop/no_answer_stderr": 0.0
+   }
+  },
+  {
+   "step": 21,
+   "metrics": {
+    "reward": 129.0,
+    "environment_done": 0.0,
+    "moves": 23.6875,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.3125,
+    "game_score": 129.0,
+    "max_tile": 26.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 1.0,
+    "time/wait_s": 0.00439316600386519,
+    "time/train_s": 11.715428458992392
+   }
+  },
+  {
+   "step": 22,
+   "metrics": {
+    "reward": 126.0,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 126.0,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 19.695388499996625,
+    "time/train_s": 15.484141458000522
+   }
+  },
+  {
+   "step": 23,
+   "metrics": {
+    "reward": 120.0,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 120.0,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 16.54766512500646,
+    "time/train_s": 14.306274249989656
+   }
+  },
+  {
+   "step": 24,
+   "metrics": {
+    "reward": 127.5,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 127.5,
+    "max_tile": 24.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 30.505746832990553,
+    "time/train_s": 15.212528334013768
+   }
+  },
+  {
+   "step": 25,
+   "metrics": {
+    "reward": 125.0,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 125.0,
+    "max_tile": 22.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 15.594514041004004,
+    "time/train_s": 14.69679004199861
+   }
+  },
+  {
+   "step": 26,
+   "metrics": {
+    "reward": 128.5,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 128.5,
+    "max_tile": 22.5,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 31.087199792003958,
+    "time/train_s": 13.952526624998427
+   }
+  },
+  {
+   "step": 27,
+   "metrics": {
+    "reward": 128.75,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 128.75,
+    "max_tile": 24.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 11.444566499994835,
+    "time/train_s": 14.34270533300878
+   }
+  },
+  {
+   "step": 28,
+   "metrics": {
+    "reward": 132.0,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 132.0,
+    "max_tile": 26.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 18.85107937498833,
+    "time/train_s": 12.932142541001667
+   }
+  },
+  {
+   "step": 29,
+   "metrics": {
+    "reward": 127.0,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 127.0,
+    "max_tile": 24.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 12.775236750007025,
+    "time/train_s": 12.20615824998822
+   }
+  },
+  {
+   "step": 30,
+   "metrics": {
+    "reward": 140.0,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 140.0,
+    "max_tile": 28.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 1.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 19.09893533300783,
+    "time/train_s": 10.44580399998813,
+    "eval/episodes": 4.0,
+    "eval/reward": 118.0,
+    "eval/reward_stderr": 10.893423092245461,
+    "eval/environment_done": 0.0,
+    "eval/environment_done_stderr": 0.0,
+    "eval/moves": 24.0,
+    "eval/moves_stderr": 0.0,
+    "eval/first_valid_move": 1.0,
+    "eval/first_valid_move_stderr": 0.0,
+    "eval/zero_moves": 0.0,
+    "eval/zero_moves_stderr": 0.0,
+    "eval/malformed_tool_call": 0.0,
+    "eval/malformed_tool_call_stderr": 0.0,
+    "eval/invalid_action": 0.0,
+    "eval/invalid_action_stderr": 0.0,
+    "eval/game_score": 118.0,
+    "eval/game_score_stderr": 10.893423092245461,
+    "eval/max_tile": 20.0,
+    "eval/max_tile_stderr": 4.0,
+    "eval/turns": 24.0,
+    "eval/turns_stderr": 0.0,
+    "eval/sampled_tokens": 648.0,
+    "eval/sampled_tokens_stderr": 0.0,
+    "eval/truncated": 0.0,
+    "eval/truncated_stderr": 0.0,
+    "eval/stop/answer": 0.0,
+    "eval/stop/answer_stderr": 0.0,
+    "eval/stop/max_turns": 1.0,
+    "eval/stop/max_turns_stderr": 0.0,
+    "eval/stop/max_turn_tokens": 0.0,
+    "eval/stop/max_turn_tokens_stderr": 0.0,
+    "eval/stop/max_episode_tokens": 0.0,
+    "eval/stop/max_episode_tokens_stderr": 0.0,
+    "eval/stop/no_answer": 0.0,
+    "eval/stop/no_answer_stderr": 0.0
+   }
+  },
+  {
+   "step": 31,
+   "metrics": {
+    "reward": 127.75,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 127.75,
+    "max_tile": 24.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.0019130000000586733,
+    "time/train_s": 8.73274587499327
+   }
+  },
+  {
+   "step": 32,
+   "metrics": {
+    "reward": 108.5,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 108.5,
+    "max_tile": 17.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.01674420799827203,
+    "time/train_s": 11.482374041996081
+   }
+  },
+  {
+   "step": 33,
+   "metrics": {
+    "reward": 132.25,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 132.25,
+    "max_tile": 25.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 51.20027758300421,
+    "time/train_s": 9.090874082990922
+   }
+  },
+  {
+   "step": 34,
+   "metrics": {
+    "reward": 133.75,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 133.75,
+    "max_tile": 26.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 0.75,
+    "policy_lag_max": 1.0,
+    "groups_stale": 1.0,
+    "time/wait_s": 30.49792116599565,
+    "time/train_s": 9.673021541995695
+   }
+  },
+  {
+   "step": 35,
+   "metrics": {
+    "reward": 138.5,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 138.5,
+    "max_tile": 28.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.0016617090004729107,
+    "time/train_s": 11.393592624997837
+   }
+  },
+  {
+   "step": 36,
+   "metrics": {
+    "reward": 127.0,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 127.0,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 41.88922750001075,
+    "time/train_s": 9.642356541997287
+   }
+  },
+  {
+   "step": 37,
+   "metrics": {
+    "reward": 113.75,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 113.75,
+    "max_tile": 19.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 4.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.0014575419918401167,
+    "time/train_s": 10.925369166012388
+   }
+  },
+  {
+   "step": 38,
+   "metrics": {
+    "reward": 120.5,
+    "environment_done": 0.0,
+    "moves": 23.8125,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.1875,
+    "game_score": 120.5,
+    "max_tile": 22.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 34.4248565829912,
+    "time/train_s": 10.024096125009237
+   }
+  },
+  {
+   "step": 39,
+   "metrics": {
+    "reward": 133.5,
+    "environment_done": 0.0,
+    "moves": 23.9375,
+    "first_valid_move": 0.9375,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0625,
+    "game_score": 133.5,
+    "max_tile": 26.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 3.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 0.0011116670066257939,
+    "time/train_s": 10.554683916998329
+   }
+  },
+  {
+   "step": 40,
+   "metrics": {
+    "reward": 128.75,
+    "environment_done": 0.0,
+    "moves": 24.0,
+    "first_valid_move": 1.0,
+    "zero_moves": 0.0,
+    "malformed_tool_call": 0.0,
+    "invalid_action": 0.0,
+    "game_score": 128.75,
+    "max_tile": 23.0,
+    "turns": 24.0,
+    "sampled_tokens": 648.0,
+    "truncated": 0.0,
+    "stop/answer": 0.0,
+    "stop/max_turns": 1.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 16.0,
+    "groups": 4.0,
+    "groups_trained": 2.0,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "time/wait_s": 14.913636542012682,
+    "time/train_s": 8.365514582998003,
+    "eval/episodes": 4.0,
+    "eval/reward": 133.0,
+    "eval/reward_stderr": 7.724420150837645,
+    "eval/environment_done": 0.0,
+    "eval/environment_done_stderr": 0.0,
+    "eval/moves": 24.0,
+    "eval/moves_stderr": 0.0,
+    "eval/first_valid_move": 1.0,
+    "eval/first_valid_move_stderr": 0.0,
+    "eval/zero_moves": 0.0,
+    "eval/zero_moves_stderr": 0.0,
+    "eval/malformed_tool_call": 0.0,
+    "eval/malformed_tool_call_stderr": 0.0,
+    "eval/invalid_action": 0.0,
+    "eval/invalid_action_stderr": 0.0,
+    "eval/game_score": 133.0,
+    "eval/game_score_stderr": 7.724420150837645,
+    "eval/max_tile": 24.0,
+    "eval/max_tile_stderr": 4.618802153517006,
+    "eval/turns": 24.0,
+    "eval/turns_stderr": 0.0,
+    "eval/sampled_tokens": 648.0,
+    "eval/sampled_tokens_stderr": 0.0,
+    "eval/truncated": 0.0,
+    "eval/truncated_stderr": 0.0,
+    "eval/stop/answer": 0.0,
+    "eval/stop/answer_stderr": 0.0,
+    "eval/stop/max_turns": 1.0,
+    "eval/stop/max_turns_stderr": 0.0,
+    "eval/stop/max_turn_tokens": 0.0,
+    "eval/stop/max_turn_tokens_stderr": 0.0,
+    "eval/stop/max_episode_tokens": 0.0,
+    "eval/stop/max_episode_tokens_stderr": 0.0,
+    "eval/stop/no_answer": 0.0,
+    "eval/stop/no_answer_stderr": 0.0
+   }
+  }
+ ],
+ "checkpoint": "4141a09b-c3b1-4fd1-a94f-e5fe45f08ab2",
+ "after": {
+  "wall_s": 764.3,
+  "turn_s": 2.78,
+  "rows": [
+   {
+    "seed": 100000,
+    "score_24": 144.0,
+    "score_end": 2368.0,
+    "moves": 202,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100001,
+    "score_24": 152.0,
+    "score_end": 1272.0,
+    "moves": 129,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8571428571428571,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100002,
+    "score_24": 92.0,
+    "score_end": 2416.0,
+    "moves": 201,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100003,
+    "score_24": 116.0,
+    "score_end": 776.0,
+    "moves": 96,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.8125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100004,
+    "score_24": 100.0,
+    "score_end": 2200.0,
+    "moves": 191,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7222222222222222,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100005,
+    "score_24": 140.0,
+    "score_end": 1344.0,
+    "moves": 140,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 2.0,
+    "merge_share": 0.9230769230769231,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100006,
+    "score_24": 164.0,
+    "score_end": 1120.0,
+    "moves": 119,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8666666666666667,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100007,
+    "score_24": 140.0,
+    "score_end": 1036.0,
+    "moves": 110,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7857142857142857,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100008,
+    "score_24": 120.0,
+    "score_end": 3284.0,
+    "moves": 274,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100009,
+    "score_24": 116.0,
+    "score_end": 648.0,
+    "moves": 85,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100010,
+    "score_24": 100.0,
+    "score_end": 3064.0,
+    "moves": 255,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.8,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100011,
+    "score_24": 144.0,
+    "score_end": 1124.0,
+    "moves": 118,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100012,
+    "score_24": 144.0,
+    "score_end": 1328.0,
+    "moves": 137,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.7142857142857143,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100013,
+    "score_24": 108.0,
+    "score_end": 1600.0,
+    "moves": 161,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7142857142857143,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100014,
+    "score_24": 140.0,
+    "score_end": 1148.0,
+    "moves": 124,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8235294117647058,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100015,
+    "score_24": 144.0,
+    "score_end": 1432.0,
+    "moves": 147,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6875,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100016,
+    "score_24": 120.0,
+    "score_end": 1488.0,
+    "moves": 155,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100017,
+    "score_24": 108.0,
+    "score_end": 836.0,
+    "moves": 100,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.6875,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100018,
+    "score_24": 108.0,
+    "score_end": 1376.0,
+    "moves": 145,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.75,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100019,
+    "score_24": 108.0,
+    "score_end": 1452.0,
+    "moves": 152,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.75,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100020,
+    "score_24": 124.0,
+    "score_end": 2856.0,
+    "moves": 236,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100021,
+    "score_24": 144.0,
+    "score_end": 1648.0,
+    "moves": 166,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.7142857142857143,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100022,
+    "score_24": 152.0,
+    "score_end": 2680.0,
+    "moves": 217,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7333333333333333,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100023,
+    "score_24": 148.0,
+    "score_end": 3076.0,
+    "moves": 254,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8571428571428571,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100024,
+    "score_24": 136.0,
+    "score_end": 2132.0,
+    "moves": 198,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.5833333333333334,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100025,
+    "score_24": 144.0,
+    "score_end": 2796.0,
+    "moves": 228,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.9166666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100026,
+    "score_24": 116.0,
+    "score_end": 2620.0,
+    "moves": 221,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6875,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100027,
+    "score_24": 148.0,
+    "score_end": 1704.0,
+    "moves": 164,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100028,
+    "score_24": 104.0,
+    "score_end": 2248.0,
+    "moves": 188,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.875,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100029,
+    "score_24": 156.0,
+    "score_end": 968.0,
+    "moves": 116,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.9230769230769231,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100030,
+    "score_24": 152.0,
+    "score_end": 1524.0,
+    "moves": 151,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.9230769230769231,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100031,
+    "score_24": 144.0,
+    "score_end": 1492.0,
+    "moves": 151,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100032,
+    "score_24": 116.0,
+    "score_end": 2428.0,
+    "moves": 205,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8181818181818182,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100033,
+    "score_24": 152.0,
+    "score_end": 748.0,
+    "moves": 98,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.65,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100034,
+    "score_24": 156.0,
+    "score_end": 1392.0,
+    "moves": 141,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.75,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100035,
+    "score_24": 152.0,
+    "score_end": 2480.0,
+    "moves": 207,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100036,
+    "score_24": 144.0,
+    "score_end": 692.0,
+    "moves": 91,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100037,
+    "score_24": 148.0,
+    "score_end": 1356.0,
+    "moves": 141,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7142857142857143,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100038,
+    "score_24": 164.0,
+    "score_end": 1312.0,
+    "moves": 135,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100039,
+    "score_24": 112.0,
+    "score_end": 2472.0,
+    "moves": 211,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8461538461538461,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100040,
+    "score_24": 112.0,
+    "score_end": 3144.0,
+    "moves": 257,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.6153846153846154,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100041,
+    "score_24": 112.0,
+    "score_end": 1604.0,
+    "moves": 162,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.631578947368421,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100042,
+    "score_24": 120.0,
+    "score_end": 756.0,
+    "moves": 96,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100043,
+    "score_24": 108.0,
+    "score_end": 572.0,
+    "moves": 79,
+    "finished": true,
+    "max_tile": 64,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7692307692307693,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100044,
+    "score_24": 156.0,
+    "score_end": 2076.0,
+    "moves": 190,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.75,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100045,
+    "score_24": 124.0,
+    "score_end": 1336.0,
+    "moves": 139,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 1.0,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100046,
+    "score_24": 104.0,
+    "score_end": 1432.0,
+    "moves": 151,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8461538461538461,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100047,
+    "score_24": 112.0,
+    "score_end": 2512.0,
+    "moves": 210,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6428571428571429,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100048,
+    "score_24": 152.0,
+    "score_end": 1328.0,
+    "moves": 138,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8666666666666667,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100049,
+    "score_24": 120.0,
+    "score_end": 1876.0,
+    "moves": 177,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8823529411764706,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100050,
+    "score_24": 140.0,
+    "score_end": 2880.0,
+    "moves": 237,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.75,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100051,
+    "score_24": 92.0,
+    "score_end": 1604.0,
+    "moves": 160,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.7272727272727273,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100052,
+    "score_24": 132.0,
+    "score_end": 2328.0,
+    "moves": 196,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.6923076923076923,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100053,
+    "score_24": 148.0,
+    "score_end": 1520.0,
+    "moves": 154,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7058823529411765,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100054,
+    "score_24": 172.0,
+    "score_end": 1164.0,
+    "moves": 116,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7647058823529411,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100055,
+    "score_24": 120.0,
+    "score_end": 5272.0,
+    "moves": 363,
+    "finished": true,
+    "max_tile": 512,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.8666666666666667,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100056,
+    "score_24": 116.0,
+    "score_end": 3240.0,
+    "moves": 266,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.6666666666666666,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100057,
+    "score_24": 148.0,
+    "score_end": 1268.0,
+    "moves": 127,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7692307692307693,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100058,
+    "score_24": 112.0,
+    "score_end": 1312.0,
+    "moves": 134,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.5,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100059,
+    "score_24": 116.0,
+    "score_end": 2884.0,
+    "moves": 239,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 1.0,
+    "merge_share": 0.8181818181818182,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100060,
+    "score_24": 144.0,
+    "score_end": 3236.0,
+    "moves": 269,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.5789473684210527,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100061,
+    "score_24": 124.0,
+    "score_end": 1976.0,
+    "moves": 182,
+    "finished": true,
+    "max_tile": 128,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100062,
+    "score_24": 148.0,
+    "score_end": 3004.0,
+    "moves": 241,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.7692307692307693,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   },
+   {
+    "seed": 100063,
+    "score_24": 120.0,
+    "score_end": 2796.0,
+    "moves": 228,
+    "finished": true,
+    "max_tile": 256,
+    "first_move_legal": 1.0,
+    "refused_moves": 0.0,
+    "merge_share": 0.8125,
+    "conversations": [
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "max_turns",
+     "answer"
+    ],
+    "weights": [
+     40
+    ]
+   }
+  ]
+ }
+}

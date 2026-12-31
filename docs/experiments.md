@@ -17,6 +17,9 @@ Every paid run, in order. A forecast is committed before the run it is about, so
 | 11 | Does temperature 0 repeat? | | [16 prompts twice](../results/repeat.json) | No: 5 of 16 identical. Report it to Goaly |
 | 12 | Are steps faster when sampling overlaps training? | [forecast and rule](../results/overlap_forecast.md) | [overlap](../results/overlap.md) | Yes: 1.78 times over steps 3 to 7, 1.47 over whole runs. Learning quality untested |
 | 13 | Does the trained model fall behind with 16,384 tokens? | [forecast and rule](../results/recheck_16k_forecast.md) | [the check](../results/long_run/README.md#with-16384-tokens) | Undecided: 114 against 121. The lead does shrink with room |
+| 14 | What does supervised training add to a model that already translates? | [forecast](../results/transfer/forecast.md) | [translation](../results/transfer/translation_what_happened.md) | The recipe's five pairs made it worse |
+| 15 | Do 40 steps of the 2048 recipe help beyond its 24 moves? | [forecast](../results/transfer/forecast.md) | [2048](../results/transfer/game2048_what_happened.md) | Yes, against my worry: whole games 1,444 to 1,892 |
+| 16 | Does also valuing the last board make a better reward? | [forecast](../results/transfer/worth_forecast.md) | [2048](../results/transfer/game2048_what_happened.md#my-reward-taught-the-model-not-to-move) | No. The model learned not to move. Discount it, or end at a refused move |
 
 Experiments 12 and 13 came out of a review of the first eleven, and so did the free connection test in `lab/pool_local.py`. Reviews on
 31 December corrected how several results were explained. They changed no raw data.

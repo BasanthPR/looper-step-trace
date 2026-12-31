@@ -110,10 +110,23 @@ that used the tool scored better than the rest of their groups.
 I don't know the cause. The two-turn limit is my main suspect, because an attempt that spends its last turn on a tool call can't answer
 afterwards. A run with a third turn would test that. `used_tool` is now printed at every step.
 
+## 5. Do the same checks work on other recipes?
+
+I ran them on two more from Goaly's Recipe Hub.
+
+- **Translation** ([`translation-sft`](results/transfer/translation_what_happened.md)). The five example pairs took the training loss to 0.0007 and made the
+  translations worse, on 500 everyday and 500 news sentences.
+- **2048** ([`openenv-2048`](results/transfer/game2048_what_happened.md)). 40 steps of the recipe raised the 24-move score and whole games too. I had
+  doubted the second, and I was wrong.
+- **2048 with my own reward.** I added the value of the last board, so the 24-move cap wouldn't cut the game off. The reward climbed and the 24-move score fell
+  from 112 to 17: the model had learned that not moving costs nothing. A player that never moves scores as well as a good one under that reward. I had left
+  out the discount that the [method I cited](https://arxiv.org/abs/1712.00378) relies on.
+
 ## What broke along the way
 
 | What happened | What I did |
 |---|---|
+| A Looper session expired during a 15-minute final test, and weights I had not yet saved were lost | Save the weights before the test, with a check that holds the order |
 | In the first trial 81% of the generated tokens went to groups where every attempt scored the same, which teach GRPO nothing | Screened 300 problems and kept the 93 the base model solves sometimes. The main run wasted 17%, though it differed in other ways as well |
 | Past 100 requests in flight, requests waited up to 16.5 s (p95) just to be accepted | Traced it to the HTTP client's default of [100 connections](https://www.python-httpx.org/advanced/resource-limits/). With 512 it was 2.3 to 3.7 s. This was a separate [load test](results/pool_what_happened.md); the main run never had more than 64 in flight |
 | With 24 or more graders on 8 CPUs, [correct programs timed out and scored 0](results/grader_load_forecast.md) | Grade 8 at a time, with a known-good program running beside them. If it slows past 1.5 times, that step is graded again |
@@ -133,7 +146,8 @@ afterwards. A run with a third turn would test that. `used_tool` is now printed 
 1. Run lags 0 and 1 for long enough to compare what the models learn, scored at two token limits. Speed only counts if the learning holds.
 2. Find what slows training beside sampling. That needs server timings for the update, the publication and the samples in flight.
 3. Repeat the main run with a third turn and see whether the agent keeps testing its code.
-4. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
+4. Make a refused move end the 2048 game and add a discount, checked against a player that never moves before any paid run.
+5. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
    In my traces grading mattered more as the answers got shorter.
 
 ## How I worked

@@ -100,3 +100,7 @@ committed first.
 
 **Cost.** 40 of the 2048 recipe's 200 steps, so a flat result would say little about the full run. The recipes carry no licence, so this repo imports a clone of
 the game and includes none of its code.
+
+**Added after the runs.** I then tried a second 2048 reward that also counts what the last board is worth. It failed: with no discount, waiting cost
+nothing and the model stopped moving ([what happened](../results/transfer/game2048_what_happened.md#my-reward-taught-the-model-not-to-move)). A free check
+against a player that does nothing would have caught it before I paid.
