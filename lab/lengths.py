@@ -17,7 +17,7 @@ LIMITS, HIGH, PROBLEMS, EACH = (1024, 2048, 3072, 4096, 6144), 6144, 24, 2
 def table(rows, limits=LIMITS):
     """Per limit: answers cut off, answers right, and right answers the limit would throw away."""
     right = sum(r["reward"] == 1 for r in rows)
-    return [dict(limit=n, cut_off=sum(r["tokens"] > n for r in rows), right=sum(r["reward"] == 1 and r["tokens"] <= n for r in rows),
+    return [dict(limit=n, cut_off=sum(r["tokens"] > n or r["tokens"] >= HIGH for r in rows), right=sum(r["reward"] == 1 and r["tokens"] <= n for r in rows),
                  right_lost=right - sum(r["reward"] == 1 and r["tokens"] <= n for r in rows)) for n in limits]
 
 

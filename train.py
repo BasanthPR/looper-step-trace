@@ -22,11 +22,12 @@ from step_trace.future import Hoisting, needs_hoisting
 from step_trace.canary import metered, regrade, timed, unmetered
 from step_trace.lazy import LazyEnvironment
 from step_trace.prompt import stating_limit
-from step_trace.record import Recorder, Traced
+from step_trace.record import Recorder, Traced, lagging
 from step_trace.summarize import summary
 from step_trace.vm import watch
+from step_trace.waits import GRADING
 
-SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share", "future_imports", "request_p95_s", "peak_in_flight", "cut_off_scored_wrong", "sampling_usd")
+SHOWN = ("rollout_s", "train_s", "last_stage", "last_first_request_s", "correct", "used_tool", "mixed_groups", "truncated", "canary_slowdown", "regraded", "tokens", "cached_prompt_share", "future_imports", "request_p95_s", "peak_in_flight", "cut_off_scored_wrong", "sampling_usd")
 
 
 def on_demand(task):
@@ -51,6 +52,17 @@ def spent(episodes):
         held = 0
         for turn in e.turns: held += len(turn.context) + len(turn.sequence.token_ids); total += held
     return total
+
+
+def longest_stage(stages):
+    """What an attempt spent most of its time on. The tool, the tests and the wait for a grader are one queue, so they count together."""
+    merged = {k: v for k, v in stages.items() if k not in GRADING} | dict(grading=sum(stages.get(k, 0.0) for k in GRADING))
+    return max(merged, key=merged.get)
+
+
+def diagnostics(result):
+    """What the trainer said about a step: its loss metrics, the gradient norm and whether it was clipped."""
+    return {k: dict(v) if k == "metrics" else v for k in ("metrics", "grad_norm", "clipped", "lr", "loss_sum") if (v := getattr(result, k, None)) is not None}
 
 
 def sign_test(wins, losses):
@@ -82,14 +94,14 @@ def resumption(run_dir, args):
 
 async def guarded(attempts, runtime, sampler, recorder, load, limit):
     """A rollout with the canary beside it. If the machine slowed past limit, every answer that scored 0 is graded again."""
-    async with load() as slowdowns: episodes = list(await rollout(attempts, runtime, sampler))
+    async with load() as slowdowns, lagging(recorder): episodes = list(await rollout(attempts, runtime, sampler))
     slowdown, began = max(slowdowns), time.monotonic()
     repaired = await regrade(episodes, recorder.graded, recorder.attempt_of) if slowdown > limit else 0
     if repaired:   # the trace keeps both: what the busy machine said, and what the quiet one did
         now = {recorder.attempt_of.get(id(e)): e.reward for e in episodes}
         for a in recorder.attempts:
             if now.get(a["attempt"], a["reward"]) != a["reward"]: a["first_reward"], a["reward"] = a["reward"], now[a["attempt"]]
-    return episodes, dict(canary_slowdown=slowdown, regraded=repaired, regrade_s=time.monotonic() - began)
+    return episodes, dict(canary_slowdown=slowdown, regraded=repaired, regrade_s=time.monotonic() - began, loop_lag_max_s=max(recorder.lags, default=0.0))
 
 
 async def measure(tasks, runtime, sampler, at_once, graders, load, limit):
@@ -140,12 +152,12 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
         attempts = [Traced(on_demand(t) if on else t, recorder, names[id(t)]) for t in batch for _ in range(args.group_size)]
         async with watching(recorder): episodes, health = await guarded(attempts, runtime, sampler, recorder, load, args.canary_slowdown)
         groups = [episodes[i:i + args.group_size] for i in range(0, len(episodes), args.group_size)]
-        began = time.monotonic(); _, state = await train_rl.train_step(trainer, groups, loop, step=step - offset); train_s = time.monotonic() - began
-        await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, **health)
+        began = time.monotonic(); result, state = await train_rl.train_step(trainer, groups, loop, step=step - offset); train_s = time.monotonic() - began
+        await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, trainer=diagnostics(result), **health)
         s = summary(recorder.trace(), limits=(1024,)); cost = spent(episodes); used += cost
         if state is not None: note(checkpoint=state.id, checkpoint_step=step + 1, checkpoint_tokens_used=used)
         hoisted = sum(needs_hoisting(messages) is not None for _, messages, _ in recorder.graded.values())   # would have failed unfixed
-        rows.append(dict(step=step + 1, future_imports=hoisted, on_demand=on, train_s=train_s, **health, last_stage=max(s["last_attempt_stages"], key=s["last_attempt_stages"].get), tokens_used=cost, **{k: v for k, v in s.items() if not isinstance(v, dict)}, instant=json.dumps(s["saved_if_instant_s"])))
+        rows.append(dict(step=step + 1, future_imports=hoisted, on_demand=on, train_s=train_s, **health, last_stage=longest_stage(s["last_attempt_stages"]), tokens_used=cost, **{k: v for k, v in s.items() if not isinstance(v, dict)}, instant=json.dumps(s["saved_if_instant_s"])))
         with open(out / "steps.csv", "w", newline="") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
         print(f"step {step + 1}:", ", ".join(f"{k} {rows[-1][k]:.2f}" if isinstance(rows[-1][k], float) else f"{k} {rows[-1][k]}" for k in SHOWN), flush=True)
     after, health = await measure(eval_tasks, greedy, sampler, at_once, *check) if rows or done else (before, health); used += spent(after) if rows or done else 0

@@ -55,15 +55,11 @@ def summary(trace, limits=(1024, 2048)):
         saved_if_instant_s={k: round(v, 3) for k, v in instant.items()},
         correct=len(right), solved=sum(max(g) == 1.0 for g in groups.values()), mixed_groups=mixed,
         correct_per_min=len(right) / minutes, mixed_groups_per_min=mixed / minutes,
-        truncated=sum(map(cut, attempts.values())),
+        truncated=sum(map(cut, attempts.values())), used_tool=len({s["attempt"] for s in trace["spans"] if s["stage"] == "tool"}),
         tokens=sum(sum(a["turn_tokens"]) for a in attempts.values()),
         cached_prompt_share=used["cached"] / used["prompt"] if used.get("prompt") else None,
         correct_exposed={n: sum(max(a["turn_tokens"]) > n for a in right) for n in limits},
         vm_cpu_peak=max((v["cpu"] for v in trace.get("vm", ())), default=None), vm_free_mb_low=min((v["free_mb"] for v in trace.get("vm", ())), default=None))
-
-def chrome(trace):
-    """The trace as Chrome trace events, one row per attempt, to open in Perfetto."""
-    return dict(traceEvents=[dict(name=s["stage"], ph="X", pid=0, tid=s["attempt"], ts=s["start"] * 1e6, dur=(s["end"] - s["start"]) * 1e6) for s in trace["spans"]])
 
 if __name__ == "__main__":
     made = [summary(json.load(open(p))) for p in sys.argv[1:]]

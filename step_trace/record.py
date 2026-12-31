@@ -19,6 +19,7 @@ class Recorder:
     def __init__(self, graders=None):
         self.spans, self.attempts, self.vm, self.operations, self.tokens = [], [], [], [], {}
         self.gate = asyncio.Semaphore(graders) if graders else None   # how many sandboxes may run tests at once
+        self.lags = []
         self.graded, self.attempt_of = {}, {}   # kept in memory only, to grade again
         self._ids, self._zero = itertools.count(), time.monotonic()
     def now(self): return time.monotonic() - self._zero
@@ -43,6 +44,16 @@ class Recorder:
     def trace(self, **about): return dict(about=about, attempts=self.attempts, spans=self.spans, vm=self.vm, tokens=self.tokens)
     def save(self, path, **about):
         with open(path, "w") as f: json.dump(self.trace(**about), f)
+
+@contextlib.asynccontextmanager
+async def lagging(recorder, every=0.05):
+    """How late the event loop wakes a sleeper: a stage shorter than this lag was not really timed. Added to recorder.lags."""
+    async def probe():
+        while True:
+            due = time.monotonic() + every; await asyncio.sleep(every); recorder.lags.append(time.monotonic() - due)
+    task = asyncio.create_task(probe())
+    try: yield
+    finally: task.cancel()
 
 class Traced:
     """A task whose attempts are timed. Takes the place of its AgentSession.Config in a batch."""

@@ -1,8 +1,11 @@
-"""Reads the Docker VM's CPU and memory once a second while a rollout runs, to show whether this machine was the limit."""
-import asyncio, contextlib, os, signal
+"""Reads the Docker VM's CPU and memory once a second while a rollout runs, to show whether this machine was the limit.
+It reads through colima; with another Docker the trace simply has no machine readings."""
+import asyncio, contextlib, os, shutil, signal
 
 @contextlib.asynccontextmanager
 async def watch(recorder, command=("colima", "ssh", "--", "vmstat", "-n", "1")):
+    if shutil.which(command[0]) is None:      # Docker without colima: the run goes on, only without these readings
+        yield; return
     process = await asyncio.create_subprocess_exec(*command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, start_new_session=True)
     async def read():
         names, first = None, True

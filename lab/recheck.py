@@ -4,9 +4,10 @@ Grades the base model and a saved checkpoint on the same held-out problems, gree
 (2,048) and at one that should rarely cut anything off (6,144). The episode limit moves with the turn limit, so the same
 279 problems fit both times.
 
-    uv run python -m lab.recheck results/long_run/report.json        about $1.50; needs Docker, the key and problems/
+    uv run python -m lab.recheck results/long_run/report.json        about $1; needs Docker, the key and problems/
+    uv run python -m lab.recheck results/long_run/report.json --limits 16384 --out results/recheck_16k.json
 """
-import asyncio, json, os, sys, time
+import argparse, asyncio, json, os, time
 from pathlib import Path
 
 from step_trace.summarize import cost
@@ -41,16 +42,21 @@ async def main():
     from transformers import AutoTokenizer
 
     if not os.getenv("LOOPER_API_KEY"): raise SystemExit("Set LOOPER_API_KEY in your shell first.")
-    report = json.loads(Path(sys.argv[1]).read_text()); checkpoint = report["checkpoint"]
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("report"); cli.add_argument("--limits", type=int, nargs="+", default=LIMITS); cli.add_argument("--out", type=Path, default=Path("results/recheck.json"))
+    cli.add_argument("--stop-usd", type=float, default=4.0)
+    given = cli.parse_args(); limits, out = given.limits, given.out
+    if out.exists(): raise SystemExit(f"{out} exists; pass another --out.")
+    report = json.loads(Path(given.report).read_text()); checkpoint = report["checkpoint"]
     base_args = train.arguments([])
     formatter = message_formatter(base_args.model, AutoTokenizer.from_pretrained(base_args.model), enable_thinking=False)
     sandbox = DockerSandbox.Config(image=base_args.image, memory_mb=1024, cpus=1.0)
     held = train.saved(Path("problems") / "livecodebench.json", None)
     fitted = train.fitting(held, formatter, room=ROOM)[:279]
-    settings = {n: train.arguments(["--max-turn-tokens", str(n), "--max-episode-tokens", str(n + ROOM)]) for n in LIMITS}
-    tasks = {n: [train.hoisting(train.deepcoder.task(p, sandbox=sandbox, max_episode_tokens=n + ROOM)) for p in fitted] for n in LIMITS}
+    settings = {n: train.arguments(["--max-turn-tokens", str(n), "--max-episode-tokens", str(n + ROOM)]) for n in limits}
+    tasks = {n: [train.hoisting(train.deepcoder.task(p, sandbox=sandbox, max_episode_tokens=n + ROOM)) for p in fitted] for n in limits}
     runtimes = {n: train_rl.eval_runtime(train.loop_config(a), formatter) for n, a in settings.items()}
-    longest, out = max(LIMITS) + ROOM, Path("results") / "recheck.json"
+    longest = max(limits) + ROOM
     rows, spent = [], {}
     async with await ServiceClient.Config(project=os.environ.get("LOOPER_PROJECT", "step-trace"), display_name="recheck").build(runtime=roomy()) as service:
         trainer = await service.create_training_client(TrainingConfig(init_checkpoint_id=checkpoint, kind=Lora(rank=32), max_seq_len=8192,
@@ -67,19 +73,20 @@ async def main():
             _, health = await train.guarded(attempts, runtimes[limit], sampler, recorder, load, 1.5)
             await recorder.usage(); trace = recorder.trace()
             for kind, count in (trace.get("tokens") or {}).items(): spent[kind] = spent.get(kind, 0) + count
-            return [dict(model=model, limit=limit, problem=a["task"], reward=a["reward"], tokens=sum(a["turn_tokens"]),
+            return [dict(model=model, limit=limit, problem=a["task"], reward=a["reward"], tokens=sum(a["turn_tokens"]), turns=len(a["turn_tokens"]), stop=a["stop"],
                          cut_off=a["stop"] in ("max_turn_tokens", "max_episode_tokens"), slowdown=health["canary_slowdown"]) for a in trace["attempts"]]
 
         try:
             for start in range(0, len(fitted), CHUNK):
-                for limit in LIMITS:
+                for limit in limits:
                     pair = await asyncio.gather(graded("base", base, limit, start), graded("trained", trained, limit, start))
                     rows += pair[0] + pair[1]
                     out.write_text(json.dumps(dict(at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), checkpoint=checkpoint, rows=rows, usd=cost(spent)), indent=1))
                 print(f"{min(start + CHUNK, len(fitted))} of {len(fitted)} problems, ${cost(spent) or 0:.2f}", flush=True)
+                if (cost(spent) or 0) > given.stop_usd: print("stopping: budget"); break
         finally:
             await base.stop(); await trained.stop()
-    for limit in LIMITS: print(json.dumps(compare(rows, limit)))
+    for limit in limits: print(json.dumps(compare(rows, limit)))
 
 
 if __name__ == "__main__":
