@@ -302,6 +302,20 @@ async def untrained(service, runtime, boards, meter):
         await base.stop()
 
 
+async def keep_then_play(trainer, sampler, runtime, boards, meter, out, found):
+    """Saves the trained weights before playing the boards with them.
+
+    Whole games take about 15 minutes, and a session that expires in that time takes unsaved
+    weights with it.
+    """
+    saved = await (await trainer.save_weights(f"{out.stem}-{STEPS}-steps")).result(timeout_s=300)
+    found = dict(found, checkpoint=str(saved.id))
+    save(out, meter, **found)
+    after = await play_all(boards, runtime, sampler, meter, whole=True)
+    told("trained", after)
+    save(out, meter, **found, after=after)
+
+
 async def train(service, games, meter, out, worth=False):
     """The recipe's training, for 40 steps, with whole games on 64 boards before and after."""
     from looper_cookbook import train_rl_async
@@ -311,8 +325,10 @@ async def train(service, games, meter, out, worth=False):
     formatter = chat_formatter(MODEL)
     runtime, boards = greedy(formatter), games.tasks(BOARDS)
     at_once = BATCH * GROUP
-    if worth:  # the same untrained model on the same boards: no need to pay for it twice
-        before = json.loads((OUT / "game2048_train.json").read_text())["before"]
+    # The same untrained model on the same boards: no need to pay for it twice.
+    played = OUT / ("game2048_train.json" if worth else "game2048_train_expired.json")
+    if played.exists():
+        before = json.loads(played.read_text())["before"]
     else:
         before = await untrained(service, runtime, boards, meter)
         told("untrained", before)
@@ -365,18 +381,8 @@ async def train(service, games, meter, out, worth=False):
         eval_tasks=[MeteredTask(task, meter) for task in games.tasks(RECIPE_BOARDS)],
         on_step=on_step,
     )
-    after = await play_all(boards, runtime, sampler, meter, whole=True)
-    told("trained", after)
-    saved = await (await trainer.save_weights(f"{out.stem}-{STEPS}-steps")).result(timeout_s=300)
-    save(
-        out,
-        meter,
-        model=MODEL,
-        before=before,
-        reports=reports,
-        after=after,
-        checkpoint=str(saved.id),
-    )
+    found = dict(model=MODEL, before=before, reports=reports)
+    await keep_then_play(trainer, sampler, runtime, boards, meter, out, found)
     await sampler.stop()
 
 

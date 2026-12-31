@@ -3,8 +3,10 @@
 import asyncio
 import json
 import random
+import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import fakes
@@ -188,6 +190,31 @@ class Games(unittest.TestCase):
             row = asyncio.run(game2048.play(task, None, None, whole))
         self.assertTrue(board.closed)
         return row
+
+
+class Weights(unittest.TestCase):
+    def test_the_weights_are_saved_before_the_long_games_start(self):
+        async def save_weights(name):
+            async def result(timeout_s):
+                return types.SimpleNamespace(id="kept")
+
+            return types.SimpleNamespace(result=result)
+
+        async def session_expires(*_, **__):
+            raise RuntimeError("session expired")
+
+        trainer = types.SimpleNamespace(save_weights=save_weights)
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "run.json"
+            run = game2048.keep_then_play(
+                trainer, None, None, [], game2048.Meter(), out, dict(model="m")
+            )
+            with (
+                mock.patch.object(game2048, "play_all", session_expires),
+                self.assertRaises(RuntimeError),
+            ):
+                asyncio.run(run)
+            self.assertEqual(json.loads(out.read_text())["checkpoint"], "kept")
 
 
 class Sentences(unittest.TestCase):
