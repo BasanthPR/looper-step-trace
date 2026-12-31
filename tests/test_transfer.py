@@ -214,6 +214,11 @@ class Sentences(unittest.TestCase):
         self.assertEqual((answer["text"], answer["cut_off"]), ("Hola.", False))
         self.assertGreater(tokens["prompt"], 0)
 
+    def test_added_exclamation_marks_are_counted_on_plain_sentences_only(self):
+        tests = [dict(english="Stop!"), dict(english="It is bad."), dict(english="I sleep.")]
+        answers = [dict(text="¡Para!"), dict(text="¡Muy mal!"), dict(text="Duermo.")]
+        self.assertEqual(translate.exclaims(tests, answers), (1, 2))
+
     def test_every_arm_makes_one_pass_except_the_recipes(self):
         for name, arm in translate.ARMS.items():
             passes = (

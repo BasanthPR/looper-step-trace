@@ -304,6 +304,15 @@ def score():
                 rows.append(dict(set=name, arm=arm, metric=metric, **found, reads=verdict(found)))
     Path("results/transfer/translation_scores.json").write_text(json.dumps(rows, indent=1))
     print(table(rows))
+    for name in SETS:
+        found = {arm: exclaims(given[name], made["answers"][name]) for arm, made in arms.items()}
+        print(f"{name}, exclamation marks added (of plain sentences): {found}")
+
+
+def exclaims(tests, answers):
+    """How many translations exclaim when the English doesn't, and how many could have."""
+    plain_ones = [a["text"] for t, a in zip(tests, answers, strict=True) if "!" not in t["english"]]
+    return sum("!" in text or "¡" in text for text in plain_ones), len(plain_ones)
 
 
 def table(rows):

@@ -1,0 +1,282 @@
+[
+ {
+  "set": "everyday",
+  "arm": "untrained",
+  "metric": "chrF",
+  "before": 75.71144297516828,
+  "after": 75.71144297516828,
+  "change": 0.0,
+  "interval_95": [
+   0.0,
+   0.0
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "everyday",
+  "arm": "untrained",
+  "metric": "COMET",
+  "before": 92.04372000000001,
+  "after": 92.04372000000001,
+  "change": 0.0,
+  "interval_95": [
+   0.0,
+   0.0
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "everyday",
+  "arm": "coding model",
+  "metric": "chrF",
+  "before": 75.71144297516828,
+  "after": 75.64939960426805,
+  "change": -0.062043370900222175,
+  "interval_95": [
+   -0.24212651693068643,
+   0.11235907128297315
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "everyday",
+  "arm": "coding model",
+  "metric": "COMET",
+  "before": 92.04372000000001,
+  "after": 92.0246,
+  "change": -0.019119999999999977,
+  "interval_95": [
+   -0.07735999999999998,
+   0.02538000000000014
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "everyday",
+  "arm": "five pairs",
+  "metric": "chrF",
+  "before": 75.71144297516828,
+  "after": 70.98961189934676,
+  "change": -4.721831075821528,
+  "interval_95": [
+   -6.1458697461115355,
+   -3.2916184810250013
+  ],
+  "pairs": 500,
+  "reads": "down"
+ },
+ {
+  "set": "everyday",
+  "arm": "five pairs",
+  "metric": "COMET",
+  "before": 92.04372000000001,
+  "after": 90.57155999999999,
+  "change": -1.47216,
+  "interval_95": [
+   -1.9615199999999997,
+   -1.0036
+  ],
+  "pairs": 500,
+  "reads": "down"
+ },
+ {
+  "set": "everyday",
+  "arm": "4,096 pairs",
+  "metric": "chrF",
+  "before": 75.71144297516828,
+  "after": 77.96580906759495,
+  "change": 2.2543660924266744,
+  "interval_95": [
+   1.0762733913236044,
+   3.4645260379930227
+  ],
+  "pairs": 500,
+  "reads": "up"
+ },
+ {
+  "set": "everyday",
+  "arm": "4,096 pairs",
+  "metric": "COMET",
+  "before": 92.04372000000001,
+  "after": 92.37824,
+  "change": 0.3345200000000001,
+  "interval_95": [
+   -0.13180000000000006,
+   0.8015999999999999
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "everyday",
+  "arm": "4,096 pairs, again",
+  "metric": "chrF",
+  "before": 75.71144297516828,
+  "after": 77.49564871074912,
+  "change": 1.784205735580842,
+  "interval_95": [
+   0.6570733345890173,
+   2.9107146401069524
+  ],
+  "pairs": 500,
+  "reads": "up"
+ },
+ {
+  "set": "everyday",
+  "arm": "4,096 pairs, again",
+  "metric": "COMET",
+  "before": 92.04372000000001,
+  "after": 92.57383999999999,
+  "change": 0.5301200000000004,
+  "interval_95": [
+   0.13102000000000033,
+   0.9611200000000003
+  ],
+  "pairs": 500,
+  "reads": "up"
+ },
+ {
+  "set": "news",
+  "arm": "untrained",
+  "metric": "chrF",
+  "before": 62.91453397358939,
+  "after": 62.91453397358939,
+  "change": 0.0,
+  "interval_95": [
+   0.0,
+   0.0
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "untrained",
+  "metric": "COMET",
+  "before": 86.56824,
+  "after": 86.56824,
+  "change": 0.0,
+  "interval_95": [
+   0.0,
+   0.0
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "coding model",
+  "metric": "chrF",
+  "before": 62.91453397358939,
+  "after": 62.80871517500298,
+  "change": -0.1058187985864157,
+  "interval_95": [
+   -0.32752462824889833,
+   0.12013344742578008
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "coding model",
+  "metric": "COMET",
+  "before": 86.56824,
+  "after": 86.59710000000001,
+  "change": 0.02886000000000013,
+  "interval_95": [
+   -0.06143999999999983,
+   0.13884000000000002
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "five pairs",
+  "metric": "chrF",
+  "before": 62.91453397358939,
+  "after": 60.300436349251605,
+  "change": -2.614097624337789,
+  "interval_95": [
+   -3.267746115035986,
+   -1.9670766181988986
+  ],
+  "pairs": 500,
+  "reads": "down"
+ },
+ {
+  "set": "news",
+  "arm": "five pairs",
+  "metric": "COMET",
+  "before": 86.56824,
+  "after": 85.39852,
+  "change": -1.1697200000000005,
+  "interval_95": [
+   -1.5203800000000003,
+   -0.8308800000000001
+  ],
+  "pairs": 500,
+  "reads": "down"
+ },
+ {
+  "set": "news",
+  "arm": "4,096 pairs",
+  "metric": "chrF",
+  "before": 62.91453397358939,
+  "after": 62.651209773950185,
+  "change": -0.263324199639211,
+  "interval_95": [
+   -1.0340938463198688,
+   0.507239557408794
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "4,096 pairs",
+  "metric": "COMET",
+  "before": 86.56824,
+  "after": 85.03138,
+  "change": -1.5368599999999997,
+  "interval_95": [
+   -1.9735999999999998,
+   -1.1113799999999994
+  ],
+  "pairs": 500,
+  "reads": "down"
+ },
+ {
+  "set": "news",
+  "arm": "4,096 pairs, again",
+  "metric": "chrF",
+  "before": 62.91453397358939,
+  "after": 62.478186790084926,
+  "change": -0.436347183504468,
+  "interval_95": [
+   -1.1273539737217735,
+   0.25145814250143883
+  ],
+  "pairs": 500,
+  "reads": "not clear"
+ },
+ {
+  "set": "news",
+  "arm": "4,096 pairs, again",
+  "metric": "COMET",
+  "before": 86.56824,
+  "after": 85.0873,
+  "change": -1.4809400000000004,
+  "interval_95": [
+   -1.8975000000000004,
+   -1.0838
+  ],
+  "pairs": 500,
+  "reads": "down"
+ }
+]
