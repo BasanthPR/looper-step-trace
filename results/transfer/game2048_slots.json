@@ -1,0 +1,2216 @@
+{
+ "at": "2026-12-31T07:22:46-0800",
+ "usd_at_most": 0.33,
+ "tokens": {
+  "prompt": 7575695,
+  "cached": 7003232,
+  "generated": 82944
+ },
+ "model": "Qwen/Qwen3.5-4B",
+ "arms": [
+  {
+   "slots": 16,
+   "wall_s": 74.2,
+   "turn_s": 2.6,
+   "rows": [
+    {
+     "seed": 100000,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100001,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5833333333333334,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100002,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100003,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7058823529411765,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100004,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7222222222222222,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100005,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100006,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.29411764705882354,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100007,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100008,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100009,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.3888888888888889,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100010,
+     "score_24": 116.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.9285714285714286,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100011,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100012,
+     "score_24": 120.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5625,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100013,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5882352941176471,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100014,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.25,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100015,
+     "score_24": 76.0,
+     "score_end": null,
+     "moves": 20,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 4.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100016,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6470588235294118,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100017,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7692307692307693,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100018,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.5384615384615384,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100019,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4666666666666667,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100020,
+     "score_24": 124.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100021,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.7142857142857143,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100022,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.631578947368421,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100023,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.3333333333333333,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100024,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100025,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100026,
+     "score_24": 168.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100027,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100028,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7857142857142857,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100029,
+     "score_24": 108.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100030,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.375,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100031,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5454545454545454,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "slots": 32,
+   "wall_s": 70.5,
+   "turn_s": 2.39,
+   "rows": [
+    {
+     "seed": 100000,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100001,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5833333333333334,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100002,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.6153846153846154,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100003,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7058823529411765,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100004,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7222222222222222,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100005,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100006,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.29411764705882354,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100007,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100008,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100009,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.3888888888888889,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100010,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100011,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100012,
+     "score_24": 120.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5625,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100013,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5882352941176471,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100014,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.25,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100015,
+     "score_24": 76.0,
+     "score_end": null,
+     "moves": 20,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 4.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100016,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6470588235294118,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100017,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7692307692307693,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100018,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.5384615384615384,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100019,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4666666666666667,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100020,
+     "score_24": 124.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100021,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.7142857142857143,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100022,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.6111111111111112,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100023,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.3333333333333333,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100024,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100025,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100026,
+     "score_24": 168.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100027,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100028,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7857142857142857,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100029,
+     "score_24": 108.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100030,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100031,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5454545454545454,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "slots": 32,
+   "wall_s": 55.6,
+   "turn_s": 2.19,
+   "rows": [
+    {
+     "seed": 100000,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100001,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5833333333333334,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100002,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.6153846153846154,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100003,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7058823529411765,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100004,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7222222222222222,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100005,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100006,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.29411764705882354,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100007,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100008,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100009,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.3888888888888889,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100010,
+     "score_24": 116.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.875,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100011,
+     "score_24": 140.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100012,
+     "score_24": 120.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5625,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100013,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5882352941176471,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100014,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.25,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100015,
+     "score_24": 76.0,
+     "score_end": null,
+     "moves": 20,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 4.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100016,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6470588235294118,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100017,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7692307692307693,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100018,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.5384615384615384,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100019,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4666666666666667,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100020,
+     "score_24": 124.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100021,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.7142857142857143,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100022,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.6111111111111112,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100023,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.3333333333333333,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100024,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100025,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100026,
+     "score_24": 168.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100027,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100028,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7857142857142857,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100029,
+     "score_24": 108.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100030,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100031,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5454545454545454,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "slots": 16,
+   "wall_s": 64.3,
+   "turn_s": 1.97,
+   "rows": [
+    {
+     "seed": 100000,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100001,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5833333333333334,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100002,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.6153846153846154,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100003,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7058823529411765,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100004,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7222222222222222,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100005,
+     "score_24": 112.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100006,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.29411764705882354,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100007,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.47058823529411764,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100008,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100009,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.3888888888888889,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100010,
+     "score_24": 116.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.9285714285714286,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100011,
+     "score_24": 140.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100012,
+     "score_24": 120.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5625,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100013,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.5882352941176471,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100014,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.25,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100015,
+     "score_24": 76.0,
+     "score_end": null,
+     "moves": 20,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 4.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100016,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6470588235294118,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100017,
+     "score_24": 148.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7692307692307693,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100018,
+     "score_24": 136.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.5384615384615384,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100019,
+     "score_24": 104.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.4666666666666667,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100020,
+     "score_24": 124.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.8,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100021,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.7142857142857143,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100022,
+     "score_24": 144.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.631578947368421,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100023,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.3333333333333333,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100024,
+     "score_24": 88.0,
+     "score_end": null,
+     "moves": 22,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 2.0,
+     "merge_share": 0.4375,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100025,
+     "score_24": 84.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.6666666666666666,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100026,
+     "score_24": 168.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100027,
+     "score_24": 100.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.4117647058823529,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100028,
+     "score_24": 152.0,
+     "score_end": null,
+     "moves": 24,
+     "finished": false,
+     "max_tile": 32,
+     "first_move_legal": 1.0,
+     "refused_moves": 0.0,
+     "merge_share": 0.7857142857142857,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100029,
+     "score_24": 108.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100030,
+     "score_24": 92.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.38461538461538464,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    },
+    {
+     "seed": 100031,
+     "score_24": 96.0,
+     "score_end": null,
+     "moves": 23,
+     "finished": false,
+     "max_tile": 16,
+     "first_move_legal": 1.0,
+     "refused_moves": 1.0,
+     "merge_share": 0.5454545454545454,
+     "conversations": [
+      "max_turns"
+     ],
+     "weights": [
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
