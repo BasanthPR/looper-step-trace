@@ -1,0 +1,22 @@
+{
+ "Qwen/Qwen3.5-9B": {
+  "at": "2026-12-31T15:23:08-0800",
+  "wall_s": 94.2,
+  "tokens": {
+   "prompt": 1552559,
+   "cached": 61248,
+   "generated": 131628
+  },
+  "usd_at_9b_prices": 0.28
+ },
+ "Qwen/Qwen3.6-35B-A3B": {
+  "at": "2026-12-31T15:28:36-0800",
+  "wall_s": 108.2,
+  "tokens": {
+   "prompt": 1558913,
+   "cached": 60480,
+   "generated": 150184
+  },
+  "usd_at_9b_prices": 0.29
+ }
+}

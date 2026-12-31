@@ -48,7 +48,8 @@ STEPS = 40  # of the recipe's 200
 SLOTS = (16, 32, 32, 16)  # the recipe's 16 against one for every game in flight
 STOP_USD = 7.0
 MOST_MOVES = 2_000
-# Qwen3.5-9B's prices per token. The 4B's should be lower, so these overstate its cost.
+# Qwen3.5-9B's prices per token, used to estimate every run. The bill later showed the 4B charges
+# more than this for prompt, cached and generated tokens, and about half for training.
 PRICE = dict(prompt=0.15e-6, cached=0.03e-6, generated=0.41e-6, trained=0.75e-6)
 
 

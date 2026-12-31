@@ -112,7 +112,7 @@ afterwards. A run with a third turn would test that. `used_tool` is now printed 
 
 ## 5. Do the same checks work on other recipes?
 
-I ran them on two more from Goaly's Recipe Hub.
+I ran them on the other three in Goaly's Recipe Hub.
 
 - **Translation** ([`translation-sft`](results/transfer/translation_what_happened.md)). The five example pairs took the training loss to 0.0007 and made the
   translations worse, on 500 everyday and 500 news sentences.
@@ -121,6 +121,9 @@ I ran them on two more from Goaly's Recipe Hub.
 - **2048 with my own reward.** I added the value of the last board, so the 24-move cap wouldn't cut the game off. The reward climbed and the 24-move score fell
   from 112 to 17: the model had learned that not moving costs nothing. A player that never moves scores as well as a good one under that reward. I had left
   out the discount that the [method I cited](https://arxiv.org/abs/1712.00378) relies on.
+- **Health** ([`healthbench`](results/transfer/health_what_happened.md)). It needs graders from outside Goaly, so I asked whether a model on Looper could
+  grade instead. On 1,000 physician-graded rubric checks, a 35B agreed with physicians about as well as they agree with each other (macro F1 0.652 and
+  0.655). On strict factual accuracy it passed 9% of answers where physicians passed 85%.
 
 ## What broke along the way
 
@@ -209,6 +212,7 @@ A run writes one trace per step, `steps.csv`, `report.json` and `trace.html` to 
 - Fu et al., [AReaL](https://arxiv.org/abs/2505.24298), 2025. Yao et al., [SandWeaver](https://arxiv.org/abs/2612.11230), 2026
 - Zavidnyi et al., [Budget Internalization](https://arxiv.org/abs/2611.26172), 2026. Yu et al., [DAPO](https://arxiv.org/abs/2503.14476), 2025
 - Thinking Machines, [Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/), 2025
+- Arora et al., [HealthBench](https://arxiv.org/abs/2505.08775), 2025
 - Chip Huyen, *AI Engineering*, 2025. Dean and Barroso, *The Tail at Scale*, 2013
 
 Apache 2.0, like the cookbook it builds on.
