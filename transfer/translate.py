@@ -39,6 +39,7 @@ PAIRS = 4096
 RECIPE_ANSWER_TOKENS = 16  # the most the recipe lets its example answer run to
 ANSWER_TOKENS = 512
 SEQ_LEN = 1024
+CODE_SEQ_LEN = 8192  # a checkpoint resumes only at the length it was trained with
 PRICE = dict(prompt=0.15e-6, generated=0.41e-6, trained=0.75e-6)
 
 DATA = Path("problems/translation.json")
@@ -233,7 +234,7 @@ async def run():
                     TrainingConfig(
                         init_checkpoint_id=CODE_CHECKPOINT,
                         kind=Lora(rank=32),
-                        max_seq_len=SEQ_LEN,
+                        max_seq_len=CODE_SEQ_LEN,
                         tokens_per_step=64 * 256,
                         optimizer=AdamW(learning_rate=1e-5),
                     ),
@@ -244,7 +245,11 @@ async def run():
             pairs = given["five"] if arm["pairs"] == "five" else given["many"][arm["pairs"]]
             seed = 0 if arm["pairs"] == "five" else arm["pairs"]
             dataset = ChatDataset(
-                conversations(pairs), formatter, batch_size=arm["batch"], max_seq_len=256, seed=seed
+                conversations(pairs),
+                formatter,
+                batch_size=arm["batch"],
+                max_seq_len=SEQ_LEN,
+                seed=seed,
             )
             training = TrainingConfig(
                 model=MODEL,

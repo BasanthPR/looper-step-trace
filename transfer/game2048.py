@@ -36,6 +36,8 @@ BATCH, GROUP, LAG = 4, 4, 1
 TURN_TOKENS, EPISODE_TOKENS = 512, 32_768
 LEARNING_RATE = 2e-5
 
+CODE_SEQ_LEN = 8192  # its checkpoint resumes only at this length; 24 moves take about 4,000
+
 STEPS = 40  # of the recipe's 200
 SLOTS = (16, 32, 32, 16)  # the recipe's 16 against one for every game in flight
 STOP_USD = 9.0
@@ -255,12 +257,12 @@ def greedy(formatter):
     return EpisodeSession.Runtime(formatter=formatter, params=params)
 
 
-async def base_sampler(service, model, slots):
+async def base_sampler(service, model, slots, longest=EPISODE_TOKENS):
     from looper_sdk import SamplerConfig
 
     config = SamplerConfig(
         checkpoint_name=f"base:{model}",
-        max_seq_len=EPISODE_TOKENS,
+        max_seq_len=longest,
         max_concurrent_sequences=slots,
     )
     return await service.create_sampling_client(config, timeout_s=1800)
@@ -370,17 +372,17 @@ async def habit(service, games, meter, out):
         TrainingConfig(
             init_checkpoint_id=CODE_CHECKPOINT,
             kind=Lora(rank=32),
-            max_seq_len=EPISODE_TOKENS,
+            max_seq_len=CODE_SEQ_LEN,
             tokens_per_step=2 * EPISODE_TOKENS,
             optimizer=AdamW(learning_rate=LEARNING_RATE),
         ),
         timeout_s=1800,
     )
     code = await trainer.create_sampling_client(
-        max_seq_len=EPISODE_TOKENS, max_concurrent_sequences=MODEL_BOARDS, timeout_s=1800
+        max_seq_len=CODE_SEQ_LEN, max_concurrent_sequences=MODEL_BOARDS, timeout_s=1800
     )
     await (await trainer.publish_weights()).result()
-    base = await base_sampler(service, CODE_MODEL, MODEL_BOARDS)
+    base = await base_sampler(service, CODE_MODEL, MODEL_BOARDS, CODE_SEQ_LEN)
     found = {}
     try:
         for name, sampler in (("untrained", base), ("coding", code)):
