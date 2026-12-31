@@ -1,19 +1,27 @@
-"""How many graders can share this machine before right answers start to fail? Free: Docker only, no Looper.
+"""How many graders can share this machine before right answers start to fail?
 
-Grades copies of one right program, which needs CPU_S seconds of CPU, and one wrong one, through the cookbook's own
-verifier at rising concurrency, with the canary beside them. Usage: python -m lab.grader_load
+Grades copies of one right program that needs CPU_S seconds of CPU, and one wrong one, through the
+cookbook's own verifier at rising concurrency, with the canary beside them.
+
+    uv run python -m lab.grader_load    free: needs Docker, not Looper
 """
-import asyncio, csv, time
+
+import asyncio
+import time
 from pathlib import Path
 
 from looper_cookbook.environments.coding import CodeTest
-from looper_cookbook.sandboxes.docker import DockerSandbox
 from looper_cookbook.verifiers.code_tests import CodeTestsVerifier
-from step_trace.canary import meter, timed
 
-CPU_S, LIMIT_S, LEVELS = 2.0, 6.0, (8, 16, 24, 32, 48)
-BURN = f"import time\nend = time.process_time() + {CPU_S}\nwhile time.process_time() < end: pass\n"
-RIGHT, WRONG = BURN + "print(int(input()) ** 2)", BURN + "print(int(input()) * 2)"
+from lab.common import docker_sandbox
+from step_trace.canary import PROGRAM, meter, timed
+
+CPU_S = 2.0
+LIMIT_S = 6.0
+LEVELS = (8, 16, 24, 32, 48)
+BURN = PROGRAM.format(cpu_s=CPU_S)
+RIGHT = BURN + "print(int(input()) ** 2)"
+WRONG = BURN + "print(int(input()) * 2)"
 
 
 def reply(code):
@@ -21,20 +29,37 @@ def reply(code):
 
 
 async def main():
-    sandbox = DockerSandbox.Config(image="python:3.12-slim", memory_mb=1024, cpus=1.0)
-    grader = await CodeTestsVerifier.Config(sandbox=sandbox, tests=[CodeTest(input="3\n", output="9")], timeout_s=LIMIT_S).build()
+    from train import write_csv
+
+    sandbox = docker_sandbox()
+    grader = await CodeTestsVerifier.Config(
+        sandbox=sandbox, tests=[CodeTest(input="3\n", output="9")], timeout_s=LIMIT_S
+    ).build()
     idle = sorted([await timed(sandbox) for _ in range(3)])[1]
-    rows, out = [], Path("results") / "grader_load.csv"
-    for round_, levels in enumerate((LEVELS, LEVELS[::-1]), 1):   # up then down, so a drift favours no level
+    rows = []
+    # Up and then down, so a drift favours no level.
+    for round_number, levels in enumerate((LEVELS, LEVELS[::-1]), 1):
         for n in levels:
+            programs = [WRONG] + [RIGHT] * (n - 1)
             began = time.monotonic()
             async with meter(sandbox, pause_s=0.5) as readings:
-                scores = await asyncio.gather(*(grader.verify(reply(WRONG if i == 0 else RIGHT), None) for i in range(n)))
-            rows.append(dict(round=round_, graders=n, right_answers=n - 1, failed_right=sum(s.reward == 0 for s in scores[1:]),
-                             passed_wrong=int(scores[0].reward == 1), wall_s=round(time.monotonic() - began, 1),
-                             canary_slowdown=round(max(readings) / idle, 2)))
+                scores = await asyncio.gather(
+                    *(grader.verify(reply(program), None) for program in programs)
+                )
+            wrong, *right = [score.reward for score in scores]
+            rows.append(
+                dict(
+                    round=round_number,
+                    graders=n,
+                    right_answers=n - 1,
+                    failed_right=sum(reward == 0 for reward in right),
+                    passed_wrong=int(wrong == 1),
+                    wall_s=round(time.monotonic() - began, 1),
+                    canary_slowdown=round(max(readings) / idle, 2),
+                )
+            )
             print(rows[-1], flush=True)
-    with open(out, "w", newline="") as f: w = csv.DictWriter(f, rows[0]); w.writeheader(); w.writerows(rows)
+    write_csv(Path("results/grader_load.csv"), rows)
     print(f"canary on an idle machine: {idle:.2f} s")
 
 

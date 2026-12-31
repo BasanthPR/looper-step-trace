@@ -1,0 +1,59 @@
+"""Setup the paid experiments share. The imports are inside the functions so that the free commands
+do not need the SDK."""
+
+import json
+import os
+import time
+
+
+def require_key():
+    if not os.getenv("LOOPER_API_KEY"):
+        raise SystemExit("Set LOOPER_API_KEY in your shell first.")
+
+
+def refuse_to_overwrite(*paths):
+    for path in paths:
+        if path.exists():
+            raise SystemExit(f"{path} exists. Move it away before paying for another run.")
+
+
+async def connect(name, runtime=None):
+    """Opens a Looper session. Use as `async with await connect(...) as service`."""
+    from looper_sdk import ServiceClient
+
+    project = os.environ.get("LOOPER_PROJECT", "step-trace")
+    return await ServiceClient.Config(project=project, display_name=name).build(runtime=runtime)
+
+
+def chat_formatter(model):
+    from looper_cookbook.message_formatters.models import message_formatter
+    from transformers import AutoTokenizer
+
+    return message_formatter(model, AutoTokenizer.from_pretrained(model), enable_thinking=False)
+
+
+def docker_sandbox(image="python:3.12-slim"):
+    from looper_cookbook.sandboxes.docker import DockerSandbox
+
+    return DockerSandbox.Config(image=image, memory_mb=1024, cpus=1.0)
+
+
+async def canary_load(sandbox):
+    """A load meter for this machine, scaled by the canary's time while nothing else runs."""
+    from step_trace.canary import metered, timed
+
+    idle = sorted([await timed(sandbox) for _ in range(3)])[1]
+    return metered(sandbox, idle)
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def append_row(path, row):
+    with path.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+
+
+def read_rows(path):
+    return [json.loads(line) for line in path.read_text().splitlines()]

@@ -1,7 +1,7 @@
 [project]
 name = "looper-step-trace"
 version = "0.1.0"
-description = "What each Code RL training step on Looper waits for, what it costs, and whether its rewards can be trusted."
+description = "What each step of a small RL training run on Looper waits for, and whether its benchmark gain holds up."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

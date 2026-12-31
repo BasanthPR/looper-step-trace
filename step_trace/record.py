@@ -1,128 +1,282 @@
-"""Times every stage of every attempt in a Looper cookbook rollout, without changing the recipe's logic.
+"""Times every stage of every attempt in a Looper cookbook rollout, without changing the recipe.
 
-Wrap a batch's tasks in Traced and pass them to the cookbook's own rollout(). Spans use a monotonic clock, stay in
-memory, and are written once at the end, so recording does not hold up the event loop that sends Looper's heartbeat.
+Wrap a batch's tasks in Traced and pass them to the cookbook's own rollout(). Spans stay in memory
+and are written once at the end, so recording does not hold up the event loop that sends Looper's
+heartbeat.
 
-Stages: grade_wait (for a free grader, when their number is limited), environment (the tool's sandbox starts), submit (the request is accepted), sample (from the request until its
-result is back, so it covers queueing, network and GPU time, which a client cannot tell apart), tool, verify (starting
-the grader's sandbox, its tests and its removal), cleanup (the tool's sandbox is removed).
-
-A sampler that can look inside itself may add queue, prefill and decode spans: its operation carries them as `server_spans`,
-on this machine's monotonic clock. Looper reports token counts instead, prefix-cache hits included; call usage() for them.
+Stages, in the order an attempt meets them:
+    environment   the tool's sandbox starts
+    submit        the request is sent, until the sampler accepts it
+    sample        the request is sent, until its answer is back. This covers queueing, network and
+                  GPU time, which a client cannot tell apart
+    grade_wait    waiting for a free grader, when their number is limited
+    tool          the model's check_solution call runs
+    verify        the final tests run, including the grader's sandbox
+    cleanup       the tool's sandbox is removed
 """
-import asyncio, contextlib, dataclasses, itertools, json, time
-from contextlib import contextmanager
+
+import asyncio
+import contextlib
+import dataclasses
+import itertools
+import json
+import time
+
 from looper_cookbook.environments.base import Environment, refusal
-from step_trace.lazy import LazyEnvironment
 from looper_cookbook.verifiers.base import Verifier
 
+from step_trace.lazy import LazyEnvironment
+
+
 class Recorder:
+    """Holds one rollout's spans, attempts and token counts.
+
+    `graders` limits how many sandboxes run tests at once.
+    """
+
     def __init__(self, graders=None):
-        self.spans, self.attempts, self.vm, self.operations, self.tokens = [], [], [], [], {}
-        self.gate = asyncio.Semaphore(graders) if graders else None   # how many sandboxes may run tests at once
+        self.spans = []
+        self.attempts = []
+        self.vm = []
+        self.operations = []
+        self.tokens = {}
         self.lags = []
-        self.graded, self.attempt_of = {}, {}   # kept in memory only, to grade again
-        self._ids, self._zero = itertools.count(), time.monotonic()
-    def now(self): return time.monotonic() - self._zero
-    def add(self, attempt, stage, start, end): self.spans.append(dict(attempt=attempt, stage=stage, start=start, end=end))
-    @contextmanager
+        self.graded = {}  # kept in memory only, for grading again
+        self.attempt_of = {}
+        self.gate = asyncio.Semaphore(graders) if graders else None
+        self._ids = itertools.count()
+        self._zero = time.monotonic()
+
+    def now(self):
+        return time.monotonic() - self._zero
+
+    def add(self, attempt, stage, start, end):
+        self.spans.append(dict(attempt=attempt, stage=stage, start=start, end=end))
+
+    @contextlib.contextmanager
     def span(self, attempt, stage):
         start = self.now()
-        try: yield
-        finally: self.add(attempt, stage, start, self.now())
+        try:
+            yield
+        finally:
+            self.add(attempt, stage, start, self.now())
+
     @contextlib.asynccontextmanager
     async def turn(self, attempt):
-        """A free grader for this attempt's tests."""
-        if self.gate is None: yield; return
-        with self.span(attempt, "grade_wait"): await self.gate.acquire()
-        try: yield
-        finally: self.gate.release()
+        """Holds a grader for this attempt."""
+        if self.gate is None:
+            yield
+            return
+        with self.span(attempt, "grade_wait"):
+            await self.gate.acquire()
+        try:
+            yield
+        finally:
+            self.gate.release()
+
     async def usage(self):
-        """Asks the sampler what each request cost. One small call a request, so make it after the rollout, not during it."""
-        read = await asyncio.gather(*(op.usage() for op in self.operations if hasattr(op, "usage")), return_exceptions=True)
-        read = [u for u in read if u is not None and not isinstance(u, BaseException)]   # a lost count must not stop a run
-        self.tokens = dict(prompt=sum(u.num_prompt_tokens for u in read), generated=sum(u.num_generated_tokens for u in read), cached=sum(u.num_cached_tokens for u in read), requests=len(read), unread=len(self.operations) - len(read))
-    def trace(self, **about): return dict(about=about, attempts=self.attempts, spans=self.spans, vm=self.vm, tokens=self.tokens)
+        """Reads what each request was billed for. One call a request, so do it after the rollout.
+
+        A count that can't be read is reported as unread. It does not stop the run.
+        """
+        asked = [op.usage() for op in self.operations if hasattr(op, "usage")]
+        answers = await asyncio.gather(*asked, return_exceptions=True)
+        read = [u for u in answers if u is not None and not isinstance(u, BaseException)]
+        self.tokens = dict(
+            prompt=sum(u.num_prompt_tokens for u in read),
+            generated=sum(u.num_generated_tokens for u in read),
+            cached=sum(u.num_cached_tokens for u in read),
+            requests=len(read),
+            unread=len(self.operations) - len(read),
+        )
+
+    def trace(self, **about):
+        return dict(
+            about=about,
+            attempts=self.attempts,
+            spans=self.spans,
+            vm=self.vm,
+            tokens=self.tokens,
+        )
+
     def save(self, path, **about):
-        with open(path, "w") as f: json.dump(self.trace(**about), f)
+        with open(path, "w") as f:
+            json.dump(self.trace(**about), f)
+
 
 @contextlib.asynccontextmanager
 async def lagging(recorder, every=0.05):
-    """How late the event loop wakes a sleeper: a stage shorter than this lag was not really timed. Added to recorder.lags."""
+    """Records how late the event loop wakes a sleeper.
+
+    A stage shorter than this lag was not really timed.
+    """
+
     async def probe():
         while True:
-            due = time.monotonic() + every; await asyncio.sleep(every); recorder.lags.append(time.monotonic() - due)
+            due = time.monotonic() + every
+            await asyncio.sleep(every)
+            recorder.lags.append(time.monotonic() - due)
+
     task = asyncio.create_task(probe())
-    try: yield
-    finally: task.cancel()
+    try:
+        yield
+    finally:
+        task.cancel()
+
 
 class Traced:
     """A task whose attempts are timed. Takes the place of its AgentSession.Config in a batch."""
-    def __init__(self, task, recorder, name): self.task, self.recorder, self.name = task, recorder, name
+
+    def __init__(self, task, recorder, name):
+        self.task = task
+        self.recorder = recorder
+        self.name = name
+
     async def build(self, runtime):
-        r, me = self.recorder, next(self.recorder._ids); began = r.now()
-        environment = _EnvironmentConfig(self.task.environment, r, me) if self.task.environment is not None else None
-        task = dataclasses.replace(self.task, environment=environment, verifier=_VerifierConfig(self.task.verifier, r, me))
-        return _Session(await task.build(runtime), r, me, self.name, began)
+        recorder = self.recorder
+        attempt = next(recorder._ids)
+        began = recorder.now()
+        environment = self.task.environment
+        if environment is not None:
+            environment = _EnvironmentConfig(environment, recorder, attempt)
+        task = dataclasses.replace(
+            self.task,
+            environment=environment,
+            verifier=_VerifierConfig(self.task.verifier, recorder, attempt),
+        )
+        return _Session(await task.build(runtime), recorder, attempt, self.name, began)
+
 
 class _Session:
-    def __init__(self, inner, recorder, me, name, began): self.inner, self.r, self.me, self.name, self.began = inner, recorder, me, name, began
-    async def __aenter__(self): return self
-    async def __aexit__(self, *_): await self.close()
+    def __init__(self, inner, recorder, attempt, name, began):
+        self.inner = inner
+        self.recorder = recorder
+        self.attempt = attempt
+        self.name = name
+        self.began = began
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *_):
+        await self.close()
+
     async def run(self, client):
-        episode = await self.inner.run(_Sampler(client, self.r, self.me))
-        self.r.attempt_of[id(episode)] = self.me
-        self.r.attempts.append(dict(attempt=self.me, task=self.name, start=self.began, reward=episode.reward, stop=str(episode.stop_reason.value),
-                                    turn_tokens=[len(t.sequence.token_ids) for t in episode.turns]))
+        episode = await self.inner.run(_Sampler(client, self.recorder, self.attempt))
+        self.recorder.attempt_of[id(episode)] = self.attempt
+        self.recorder.attempts.append(
+            dict(
+                attempt=self.attempt,
+                task=self.name,
+                start=self.began,
+                reward=episode.reward,
+                stop=str(episode.stop_reason.value),
+                turn_tokens=[len(turn.sequence.token_ids) for turn in episode.turns],
+            )
+        )
         return episode
+
     async def close(self):
-        with self.r.span(self.me, "cleanup"): await self.inner.close()
+        with self.recorder.span(self.attempt, "cleanup"):
+            await self.inner.close()
+
 
 class _Sampler:
-    """sample() returns once a request is accepted, and its result comes later, so both are timed from the same start."""
-    def __init__(self, inner, recorder, me): self.inner, self.r, self.me = inner, recorder, me
+    """Times submit and sample from the same start, because sample() returns on acceptance."""
+
+    def __init__(self, inner, recorder, attempt):
+        self.inner = inner
+        self.recorder = recorder
+        self.attempt = attempt
+
     async def sample(self, *args, **kwargs):
-        start = self.r.now(); operation = await self.inner.sample(*args, **kwargs); self.r.add(self.me, "submit", start, self.r.now())
-        return _Operation(operation, self.r, self.me, start)
+        start = self.recorder.now()
+        operation = await self.inner.sample(*args, **kwargs)
+        self.recorder.add(self.attempt, "submit", start, self.recorder.now())
+        return _Operation(operation, self.recorder, self.attempt, start)
+
 
 class _Operation:
-    def __init__(self, inner, recorder, me, start): self.inner, self.r, self.me, self.start = inner, recorder, me, start
+    def __init__(self, inner, recorder, attempt, start):
+        self.inner = inner
+        self.recorder = recorder
+        self.attempt = attempt
+        self.start = start
+
     async def result(self, *args, **kwargs):
-        try: return await self.inner.result(*args, **kwargs)
+        try:
+            return await self.inner.result(*args, **kwargs)
         finally:
-            self.r.add(self.me, "sample", self.start, self.r.now()); self.r.operations.append(self.inner)
-            for stage, start, end in getattr(self.inner, "server_spans", ()): self.r.add(self.me, stage, start - self.r._zero, end - self.r._zero)
+            self.recorder.add(self.attempt, "sample", self.start, self.recorder.now())
+            self.recorder.operations.append(self.inner)
+
 
 @dataclasses.dataclass(frozen=True)
 class _EnvironmentConfig:
-    inner: object; recorder: Recorder; me: int
+    inner: object
+    recorder: Recorder
+    attempt: int
+
     async def build(self):
-        with self.recorder.span(self.me, "environment"): return _Environment(await self.inner.build(), self.recorder, self.me)
+        with self.recorder.span(self.attempt, "environment"):
+            return _Environment(await self.inner.build(), self.recorder, self.attempt)
+
 
 class _Environment(Environment):
-    def __init__(self, inner, recorder, me): self.inner, self.r, self.me = inner, recorder, me
+    def __init__(self, inner, recorder, attempt):
+        self.inner = inner
+        self.recorder = recorder
+        self.attempt = attempt
+
     @property
-    def tools(self): return self.inner.tools
+    def tools(self):
+        return self.inner.tools
+
     @property
-    def sandbox(self): return self.inner.sandbox
-    async def execute(self, action): return await self.inner.execute(action)
+    def sandbox(self):
+        return self.inner.sandbox
+
+    async def execute(self, action):
+        return await self.inner.execute(action)
+
     async def step(self, action):
-        if isinstance(self.inner, LazyEnvironment) and self.inner.inner is None and refusal(action, self.tools) is None:
-            with self.r.span(self.me, "environment"): await self.inner.start()      # a start, so it neither holds a grader nor counts as tool time
-        async with self.r.turn(self.me):
-            with self.r.span(self.me, "tool"): return await self.inner.step(action)
-    async def close(self): await self.inner.close()
+        # A lazy sandbox starts before the attempt queues for a grader, so the start neither
+        # holds a grader nor counts as tool time.
+        waiting_to_start = isinstance(self.inner, LazyEnvironment) and self.inner.inner is None
+        if waiting_to_start and refusal(action, self.tools) is None:
+            with self.recorder.span(self.attempt, "environment"):
+                await self.inner.start()
+        async with self.recorder.turn(self.attempt):
+            with self.recorder.span(self.attempt, "tool"):
+                return await self.inner.step(action)
+
+    async def close(self):
+        await self.inner.close()
+
 
 @dataclasses.dataclass(frozen=True)
 class _VerifierConfig:
-    inner: object; recorder: Recorder; me: int
-    async def build(self): return _Verifier(await self.inner.build(), self.recorder, self.me, self.inner)
+    inner: object
+    recorder: Recorder
+    attempt: int
+
+    async def build(self):
+        return _Verifier(await self.inner.build(), self.recorder, self.attempt, self.inner)
+
 
 class _Verifier(Verifier):
-    def __init__(self, inner, recorder, me, config): self.inner, self.r, self.me, self.config = inner, recorder, me, config
+    def __init__(self, inner, recorder, attempt, config):
+        self.inner = inner
+        self.recorder = recorder
+        self.attempt = attempt
+        self.config = config
+
     async def verify(self, messages, environment):
-        environment = environment.inner if isinstance(environment, _Environment) else environment
-        async with self.r.turn(self.me):
-            with self.r.span(self.me, "verify"): score = await self.inner.verify(messages, environment)
-        self.r.graded[self.me] = (self.config, list(messages), bool(score.metrics.get("answered", 1.0)))
+        if isinstance(environment, _Environment):
+            environment = environment.inner
+        async with self.recorder.turn(self.attempt):
+            with self.recorder.span(self.attempt, "verify"):
+                score = await self.inner.verify(messages, environment)
+        answered = bool(score.metrics.get("answered", 1.0))
+        self.recorder.graded[self.attempt] = (self.config, list(messages), answered)
         return score

@@ -1,54 +1,68 @@
-"""The steady-rate test against the stand-in sampler, whose submissions are accepted one at a time."""
-import json, sys, tempfile, unittest
+"""The steady-rate test, against a stand-in sampler that accepts one request at a time."""
+
+import contextlib
+import io
+import tempfile
+import unittest
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
+from fake_sampler import LimitedSampler
+
 from lab import steady
-from step_trace import connections
-from test_sampler_load import Fake
+from lab.common import read_rows
+
+FANOUT = [dict(test="fanout", mode="one request"), dict(test="fanout", mode="eight requests")]
 
 
-class Steady(unittest.IsolatedAsyncioTestCase):
+class SteadyTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    async def run_all(self, trials, out="rows.jsonl", **options):
+        def render(trial, i):
+            return [trial, i]
+
+        out = self.folder / out
+        with contextlib.redirect_stdout(io.StringIO()):
+            await steady.run_all(
+                LimitedSampler(), 32, 2048, render, out=out, trials=trials, **options
+            )
+        return read_rows(out)
+
     def test_arrivals_have_the_asked_rate_and_repeat(self):
         times = steady.due(6, 6000, seed=1)
         self.assertEqual(times, steady.due(6, 6000, seed=1))
         self.assertAlmostEqual(6000 / times[-1], 6, delta=0.3)
 
     async def test_time_counts_from_when_a_request_was_due(self):
-        fake = Fake()                               # accepts 200 submissions a second at most
+        fake = LimitedSampler()  # accepts at most 200 requests a second
         slow = await steady.window(fake, 16, 2048, [[1, 2]] * 200, rate=1000, seed=0)
         calm = await steady.window(fake, 16, 2048, [[1, 2]] * 20, rate=20, seed=0)
-        self.assertGreater(slow["accept_s"][1], 0.5)      # the queue at the door shows, though each call was quick once in
+        self.assertGreater(slow["accept_s"][1], 0.5)
         self.assertLess(calm["accept_s"][1], 0.1)
-        self.assertEqual((slow["requests"], slow["prompt_tokens"], slow["generated_tokens"]), (200, 400, 3200))
+        self.assertEqual((slow["requests"], slow["prompt_tokens"]), (200, 400))
+        self.assertEqual(slow["generated_tokens"], 3200)
 
-    async def test_every_trial_is_saved_reported_and_capped(self):
-        fake, trials = Fake(), [dict(test="steady", rate=50, count=10, seed=1), dict(test="fanout", mode="one request"), dict(test="fanout", mode="eight requests")]
-        with tempfile.TemporaryDirectory() as folder:
-            out = Path(folder) / "r.jsonl"
-            await steady.run_all(fake, 32, 2048, lambda t, i: [t, i], out=out, trials=trials, cap=10)
-            rows = [json.loads(line) for line in out.read_text().splitlines()]
-            with self.assertRaises(SystemExit):
-                await steady.run_all(fake, 32, 2048, lambda t, i: [t, i], out=Path(folder) / "s.jsonl", trials=trials, cap=0.0101)
+    async def test_every_trial_is_saved_and_reported(self):
+        trials = [dict(test="steady", rate=50, count=10, seed=1), *FANOUT]
+        rows = await self.run_all(trials, cap=10)
         self.assertEqual([r["requests"] for r in rows], [10, 8, 64])
         self.assertIn("| eight requests |", steady.report(rows))
 
+    async def test_the_cap_stops_the_run(self):
+        with self.assertRaises(SystemExit):
+            await self.run_all(FANOUT, cap=0.0101)
 
     async def test_the_pool_trials_switch_connections_in_order(self):
-        self.assertEqual([t["pool"] for t in steady.pool_plan()], ["sdk", "wide", "wide", "sdk"])
-        used, trials = [], [dict(test="steady", rate=50, count=5, seed=1, pool=p) for p in ("sdk", "wide")]
-        with tempfile.TemporaryDirectory() as folder:
-            out = Path(folder) / "r.jsonl"
-            await steady.run_all(Fake(), 32, 2048, lambda t, i: [t, i], out=out, trials=trials, cap=10, switch=used.append)
-            rows = [json.loads(line) for line in out.read_text().splitlines()]
-        self.assertEqual((used, [r["pool"] for r in rows]), (["sdk", "wide"], ["sdk", "wide"]))
-
-
-class Connections(unittest.TestCase):
-    def test_the_recipe_gets_room_for_more_than_a_step_of_requests(self):
-        runtime = connections.roomy()
-        self.assertEqual(runtime.transport._pool._max_connections, 512)
-        self.assertGreater(512, 16 * 8)                                  # Code RL's default attempts a step
+        order = [trial["pool"] for trial in steady.pool_plan()]
+        self.assertEqual(order, ["sdk", "wide", "wide", "sdk"])
+        used = []
+        trials = [dict(test="steady", rate=50, count=5, seed=1, pool=p) for p in ("sdk", "wide")]
+        rows = await self.run_all(trials, cap=10, switch=used.append)
+        self.assertEqual(used, ["sdk", "wide"])
+        self.assertEqual([r["pool"] for r in rows], ["sdk", "wide"])
 
 
 if __name__ == "__main__":

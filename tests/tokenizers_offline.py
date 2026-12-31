@@ -3,11 +3,22 @@
 Copied from goalyinc/looper-cookbook (Apache-2.0), looper_cookbook/message_formatters/unit_tests/tokenizers.py,
 which the published package leaves out.
 """
+
 from collections.abc import Sequence
 from tokenizers import AddedToken, Regex, Tokenizer, decoders, models, pre_tokenizers
 from transformers import PreTrainedTokenizerFast
+
 QWEN_SPECIALS = ("<|endoftext|>", "<|im_start|>", "<|im_end|>")
-QWEN_ADDED = ("<tool_call>", "</tool_call>", "<tool_response>", "</tool_response>", "<think>", "</think>")
+QWEN_ADDED = (
+    "<tool_call>",
+    "</tool_call>",
+    "<tool_response>",
+    "</tool_response>",
+    "<think>",
+    "</think>",
+)
+
+
 def byte_level(
     specials: Sequence[str], added: Sequence[str] = (), **tokens: str
 ) -> PreTrainedTokenizerFast:
@@ -31,5 +42,3 @@ def byte_level(
 def qwen() -> PreTrainedTokenizerFast:
     """The framing tokens Qwen3's, Qwen3.5's and Qwen3.8's vocabularies share."""
     return byte_level(QWEN_SPECIALS, QWEN_ADDED, eos_token="<|im_end|>", pad_token="<|endoftext|>")
-
-
