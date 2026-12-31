@@ -1,0 +1,9730 @@
+[
+{
+"player": "random moves",
+"seed": 100000,
+"score_24": 88.0,
+"score_end": 488.0,
+"moves": 79,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100001,
+"score_24": 112.0,
+"score_end": 1288.0,
+"moves": 132,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100002,
+"score_24": 168.0,
+"score_end": 536.0,
+"moves": 74,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100003,
+"score_24": 84.0,
+"score_end": 372.0,
+"moves": 63,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100004,
+"score_24": 96.0,
+"score_end": 2048.0,
+"moves": 172,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100005,
+"score_24": 140.0,
+"score_end": 464.0,
+"moves": 69,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100006,
+"score_24": 104.0,
+"score_end": 716.0,
+"moves": 93,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "random moves",
+"seed": 100007,
+"score_24": 156.0,
+"score_end": 1000.0,
+"moves": 107,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100008,
+"score_24": 100.0,
+"score_end": 2372.0,
+"moves": 194,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100009,
+"score_24": 96.0,
+"score_end": 1420.0,
+"moves": 149,
+"merge_share": 0.7
+},
+{
+"player": "random moves",
+"seed": 100010,
+"score_24": 116.0,
+"score_end": 1100.0,
+"moves": 118,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100011,
+"score_24": 96.0,
+"score_end": 1572.0,
+"moves": 165,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "random moves",
+"seed": 100012,
+"score_24": 144.0,
+"score_end": 1464.0,
+"moves": 155,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "random moves",
+"seed": 100013,
+"score_24": 112.0,
+"score_end": 2388.0,
+"moves": 196,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100014,
+"score_24": 124.0,
+"score_end": 2804.0,
+"moves": 225,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100015,
+"score_24": 108.0,
+"score_end": 580.0,
+"moves": 81,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100016,
+"score_24": 144.0,
+"score_end": 988.0,
+"moves": 105,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100017,
+"score_24": 112.0,
+"score_end": 576.0,
+"moves": 79,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100018,
+"score_24": 88.0,
+"score_end": 1300.0,
+"moves": 135,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100019,
+"score_24": 120.0,
+"score_end": 2780.0,
+"moves": 224,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100020,
+"score_24": 100.0,
+"score_end": 568.0,
+"moves": 78,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100021,
+"score_24": 96.0,
+"score_end": 1148.0,
+"moves": 129,
+"merge_share": 0.38461538461538464
+},
+{
+"player": "random moves",
+"seed": 100022,
+"score_24": 96.0,
+"score_end": 576.0,
+"moves": 82,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100023,
+"score_24": 132.0,
+"score_end": 384.0,
+"moves": 63,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100024,
+"score_24": 116.0,
+"score_end": 2848.0,
+"moves": 233,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100025,
+"score_24": 88.0,
+"score_end": 1540.0,
+"moves": 151,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100026,
+"score_24": 88.0,
+"score_end": 796.0,
+"moves": 104,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100027,
+"score_24": 152.0,
+"score_end": 1164.0,
+"moves": 118,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100028,
+"score_24": 108.0,
+"score_end": 700.0,
+"moves": 92,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100029,
+"score_24": 84.0,
+"score_end": 668.0,
+"moves": 90,
+"merge_share": 0.21428571428571427
+},
+{
+"player": "random moves",
+"seed": 100030,
+"score_24": 144.0,
+"score_end": 908.0,
+"moves": 107,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100031,
+"score_24": 144.0,
+"score_end": 1384.0,
+"moves": 144,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100032,
+"score_24": 96.0,
+"score_end": 1740.0,
+"moves": 164,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100033,
+"score_24": 92.0,
+"score_end": 904.0,
+"moves": 95,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100034,
+"score_24": 144.0,
+"score_end": 1344.0,
+"moves": 139,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100035,
+"score_24": 104.0,
+"score_end": 900.0,
+"moves": 110,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100036,
+"score_24": 88.0,
+"score_end": 888.0,
+"moves": 108,
+"merge_share": 0.25
+},
+{
+"player": "random moves",
+"seed": 100037,
+"score_24": 112.0,
+"score_end": 720.0,
+"moves": 94,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100038,
+"score_24": 156.0,
+"score_end": 660.0,
+"moves": 89,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100039,
+"score_24": 148.0,
+"score_end": 1932.0,
+"moves": 181,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100040,
+"score_24": 84.0,
+"score_end": 280.0,
+"moves": 53,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100041,
+"score_24": 112.0,
+"score_end": 348.0,
+"moves": 58,
+"merge_share": 0.3125
+},
+{
+"player": "random moves",
+"seed": 100042,
+"score_24": 124.0,
+"score_end": 784.0,
+"moves": 101,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100043,
+"score_24": 100.0,
+"score_end": 1148.0,
+"moves": 122,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100044,
+"score_24": 124.0,
+"score_end": 1320.0,
+"moves": 133,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100045,
+"score_24": 88.0,
+"score_end": 1056.0,
+"moves": 115,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100046,
+"score_24": 164.0,
+"score_end": 632.0,
+"moves": 87,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100047,
+"score_24": 88.0,
+"score_end": 1060.0,
+"moves": 113,
+"merge_share": 0.17647058823529413
+},
+{
+"player": "random moves",
+"seed": 100048,
+"score_24": 112.0,
+"score_end": 1380.0,
+"moves": 146,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100049,
+"score_24": 88.0,
+"score_end": 648.0,
+"moves": 85,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100050,
+"score_24": 100.0,
+"score_end": 1460.0,
+"moves": 153,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100051,
+"score_24": 88.0,
+"score_end": 1356.0,
+"moves": 141,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100052,
+"score_24": 116.0,
+"score_end": 1100.0,
+"moves": 118,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100053,
+"score_24": 156.0,
+"score_end": 1336.0,
+"moves": 138,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100054,
+"score_24": 116.0,
+"score_end": 952.0,
+"moves": 97,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100055,
+"score_24": 152.0,
+"score_end": 440.0,
+"moves": 70,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100056,
+"score_24": 76.0,
+"score_end": 756.0,
+"moves": 101,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100057,
+"score_24": 164.0,
+"score_end": 1500.0,
+"moves": 149,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100058,
+"score_24": 88.0,
+"score_end": 676.0,
+"moves": 94,
+"merge_share": 0.5454545454545454
+},
+{
+"player": "random moves",
+"seed": 100059,
+"score_24": 124.0,
+"score_end": 1360.0,
+"moves": 139,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100060,
+"score_24": 104.0,
+"score_end": 1380.0,
+"moves": 141,
+"merge_share": 0.8181818181818182
+},
+{
+"player": "random moves",
+"seed": 100061,
+"score_24": 144.0,
+"score_end": 340.0,
+"moves": 62,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100062,
+"score_24": 108.0,
+"score_end": 580.0,
+"moves": 80,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "random moves",
+"seed": 100063,
+"score_24": 152.0,
+"score_end": 864.0,
+"moves": 106,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100064,
+"score_24": 108.0,
+"score_end": 908.0,
+"moves": 98,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100065,
+"score_24": 120.0,
+"score_end": 1456.0,
+"moves": 150,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100066,
+"score_24": 104.0,
+"score_end": 696.0,
+"moves": 93,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100067,
+"score_24": 100.0,
+"score_end": 620.0,
+"moves": 85,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "random moves",
+"seed": 100068,
+"score_24": 96.0,
+"score_end": 652.0,
+"moves": 84,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100069,
+"score_24": 116.0,
+"score_end": 1404.0,
+"moves": 146,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100070,
+"score_24": 112.0,
+"score_end": 1036.0,
+"moves": 110,
+"merge_share": 0.8461538461538461
+},
+{
+"player": "random moves",
+"seed": 100071,
+"score_24": 116.0,
+"score_end": 1208.0,
+"moves": 124,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100072,
+"score_24": 108.0,
+"score_end": 3296.0,
+"moves": 272,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "random moves",
+"seed": 100073,
+"score_24": 120.0,
+"score_end": 1332.0,
+"moves": 138,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100074,
+"score_24": 96.0,
+"score_end": 1364.0,
+"moves": 136,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100075,
+"score_24": 140.0,
+"score_end": 632.0,
+"moves": 88,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100076,
+"score_24": 148.0,
+"score_end": 1248.0,
+"moves": 132,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100077,
+"score_24": 116.0,
+"score_end": 1172.0,
+"moves": 127,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100078,
+"score_24": 112.0,
+"score_end": 976.0,
+"moves": 100,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100079,
+"score_24": 92.0,
+"score_end": 1308.0,
+"moves": 137,
+"merge_share": 0.2
+},
+{
+"player": "random moves",
+"seed": 100080,
+"score_24": 80.0,
+"score_end": 1084.0,
+"moves": 113,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "random moves",
+"seed": 100081,
+"score_24": 104.0,
+"score_end": 616.0,
+"moves": 84,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100082,
+"score_24": 100.0,
+"score_end": 532.0,
+"moves": 76,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100083,
+"score_24": 116.0,
+"score_end": 2472.0,
+"moves": 211,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100084,
+"score_24": 140.0,
+"score_end": 860.0,
+"moves": 105,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100085,
+"score_24": 144.0,
+"score_end": 676.0,
+"moves": 88,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100086,
+"score_24": 112.0,
+"score_end": 1440.0,
+"moves": 149,
+"merge_share": 0.7
+},
+{
+"player": "random moves",
+"seed": 100087,
+"score_24": 88.0,
+"score_end": 1244.0,
+"moves": 129,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100088,
+"score_24": 120.0,
+"score_end": 1976.0,
+"moves": 161,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100089,
+"score_24": 104.0,
+"score_end": 1292.0,
+"moves": 138,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "random moves",
+"seed": 100090,
+"score_24": 100.0,
+"score_end": 1304.0,
+"moves": 135,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100091,
+"score_24": 112.0,
+"score_end": 1152.0,
+"moves": 122,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100092,
+"score_24": 148.0,
+"score_end": 1336.0,
+"moves": 139,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100093,
+"score_24": 92.0,
+"score_end": 756.0,
+"moves": 93,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100094,
+"score_24": 144.0,
+"score_end": 632.0,
+"moves": 88,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100095,
+"score_24": 140.0,
+"score_end": 1628.0,
+"moves": 164,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100096,
+"score_24": 84.0,
+"score_end": 1404.0,
+"moves": 144,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100097,
+"score_24": 88.0,
+"score_end": 1064.0,
+"moves": 112,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100098,
+"score_24": 96.0,
+"score_end": 540.0,
+"moves": 84,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100099,
+"score_24": 144.0,
+"score_end": 3088.0,
+"moves": 247,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100100,
+"score_24": 148.0,
+"score_end": 1332.0,
+"moves": 138,
+"merge_share": 0.7222222222222222
+},
+{
+"player": "random moves",
+"seed": 100101,
+"score_24": 152.0,
+"score_end": 2016.0,
+"moves": 167,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100102,
+"score_24": 120.0,
+"score_end": 1008.0,
+"moves": 107,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "random moves",
+"seed": 100103,
+"score_24": 156.0,
+"score_end": 1064.0,
+"moves": 116,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100104,
+"score_24": 108.0,
+"score_end": 688.0,
+"moves": 91,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100105,
+"score_24": 120.0,
+"score_end": 604.0,
+"moves": 82,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100106,
+"score_24": 156.0,
+"score_end": 592.0,
+"moves": 82,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100107,
+"score_24": 148.0,
+"score_end": 1540.0,
+"moves": 158,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100108,
+"score_24": 112.0,
+"score_end": 964.0,
+"moves": 101,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100109,
+"score_24": 148.0,
+"score_end": 1472.0,
+"moves": 153,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100110,
+"score_24": 136.0,
+"score_end": 876.0,
+"moves": 106,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100111,
+"score_24": 112.0,
+"score_end": 1176.0,
+"moves": 118,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100112,
+"score_24": 144.0,
+"score_end": 508.0,
+"moves": 74,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100113,
+"score_24": 96.0,
+"score_end": 1516.0,
+"moves": 153,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "random moves",
+"seed": 100114,
+"score_24": 108.0,
+"score_end": 1320.0,
+"moves": 132,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100115,
+"score_24": 92.0,
+"score_end": 616.0,
+"moves": 84,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "random moves",
+"seed": 100116,
+"score_24": 92.0,
+"score_end": 1092.0,
+"moves": 118,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100117,
+"score_24": 100.0,
+"score_end": 752.0,
+"moves": 101,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "random moves",
+"seed": 100118,
+"score_24": 88.0,
+"score_end": 592.0,
+"moves": 76,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100119,
+"score_24": 92.0,
+"score_end": 1408.0,
+"moves": 145,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100120,
+"score_24": 64.0,
+"score_end": 280.0,
+"moves": 53,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100121,
+"score_24": 148.0,
+"score_end": 604.0,
+"moves": 82,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100122,
+"score_24": 112.0,
+"score_end": 1248.0,
+"moves": 133,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "random moves",
+"seed": 100123,
+"score_24": 96.0,
+"score_end": 1236.0,
+"moves": 124,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100124,
+"score_24": 92.0,
+"score_end": 1456.0,
+"moves": 154,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100125,
+"score_24": 168.0,
+"score_end": 940.0,
+"moves": 109,
+"merge_share": 0.631578947368421
+},
+{
+"player": "random moves",
+"seed": 100126,
+"score_24": 112.0,
+"score_end": 1096.0,
+"moves": 119,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100127,
+"score_24": 116.0,
+"score_end": 644.0,
+"moves": 87,
+"merge_share": 0.7857142857142857
+},
+{
+"player": "random moves",
+"seed": 100128,
+"score_24": 156.0,
+"score_end": 712.0,
+"moves": 95,
+"merge_share": 0.7058823529411765
+},
+{
+"player": "random moves",
+"seed": 100129,
+"score_24": 108.0,
+"score_end": 624.0,
+"moves": 83,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100130,
+"score_24": 144.0,
+"score_end": 1400.0,
+"moves": 144,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100131,
+"score_24": 84.0,
+"score_end": 1316.0,
+"moves": 136,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "random moves",
+"seed": 100132,
+"score_24": 100.0,
+"score_end": 788.0,
+"moves": 103,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100133,
+"score_24": 104.0,
+"score_end": 332.0,
+"moves": 59,
+"merge_share": 0.55
+},
+{
+"player": "random moves",
+"seed": 100134,
+"score_24": 148.0,
+"score_end": 1256.0,
+"moves": 135,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100135,
+"score_24": 96.0,
+"score_end": 1076.0,
+"moves": 116,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100136,
+"score_24": 96.0,
+"score_end": 680.0,
+"moves": 92,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100137,
+"score_24": 112.0,
+"score_end": 840.0,
+"moves": 104,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100138,
+"score_24": 144.0,
+"score_end": 1932.0,
+"moves": 157,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100139,
+"score_24": 112.0,
+"score_end": 860.0,
+"moves": 104,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "random moves",
+"seed": 100140,
+"score_24": 100.0,
+"score_end": 604.0,
+"moves": 85,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100141,
+"score_24": 112.0,
+"score_end": 1064.0,
+"moves": 116,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100142,
+"score_24": 88.0,
+"score_end": 1156.0,
+"moves": 131,
+"merge_share": 0.2777777777777778
+},
+{
+"player": "random moves",
+"seed": 100143,
+"score_24": 104.0,
+"score_end": 824.0,
+"moves": 100,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100144,
+"score_24": 116.0,
+"score_end": 1112.0,
+"moves": 117,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100145,
+"score_24": 152.0,
+"score_end": 580.0,
+"moves": 80,
+"merge_share": 0.7857142857142857
+},
+{
+"player": "random moves",
+"seed": 100146,
+"score_24": 120.0,
+"score_end": 868.0,
+"moves": 103,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100147,
+"score_24": 100.0,
+"score_end": 416.0,
+"moves": 67,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "random moves",
+"seed": 100148,
+"score_24": 92.0,
+"score_end": 1592.0,
+"moves": 163,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100149,
+"score_24": 108.0,
+"score_end": 1428.0,
+"moves": 146,
+"merge_share": 0.35
+},
+{
+"player": "random moves",
+"seed": 100150,
+"score_24": 96.0,
+"score_end": 572.0,
+"moves": 78,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100151,
+"score_24": 104.0,
+"score_end": 1784.0,
+"moves": 168,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100152,
+"score_24": 156.0,
+"score_end": 1040.0,
+"moves": 110,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100153,
+"score_24": 112.0,
+"score_end": 1064.0,
+"moves": 116,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100154,
+"score_24": 96.0,
+"score_end": 860.0,
+"moves": 105,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100155,
+"score_24": 100.0,
+"score_end": 1188.0,
+"moves": 131,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100156,
+"score_24": 100.0,
+"score_end": 1364.0,
+"moves": 142,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100157,
+"score_24": 116.0,
+"score_end": 736.0,
+"moves": 97,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100158,
+"score_24": 84.0,
+"score_end": 952.0,
+"moves": 118,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100159,
+"score_24": 148.0,
+"score_end": 2096.0,
+"moves": 178,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "random moves",
+"seed": 100160,
+"score_24": 124.0,
+"score_end": 324.0,
+"moves": 54,
+"merge_share": 0.45
+},
+{
+"player": "random moves",
+"seed": 100161,
+"score_24": 148.0,
+"score_end": 1008.0,
+"moves": 120,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100162,
+"score_24": 92.0,
+"score_end": 2112.0,
+"moves": 176,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100163,
+"score_24": 96.0,
+"score_end": 652.0,
+"moves": 90,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100164,
+"score_24": 148.0,
+"score_end": 620.0,
+"moves": 84,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100165,
+"score_24": 92.0,
+"score_end": 344.0,
+"moves": 61,
+"merge_share": 0.7
+},
+{
+"player": "random moves",
+"seed": 100166,
+"score_24": 112.0,
+"score_end": 2372.0,
+"moves": 202,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100167,
+"score_24": 148.0,
+"score_end": 836.0,
+"moves": 107,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100168,
+"score_24": 100.0,
+"score_end": 296.0,
+"moves": 54,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100169,
+"score_24": 144.0,
+"score_end": 1336.0,
+"moves": 136,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100170,
+"score_24": 144.0,
+"score_end": 1416.0,
+"moves": 144,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100171,
+"score_24": 120.0,
+"score_end": 1344.0,
+"moves": 138,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "random moves",
+"seed": 100172,
+"score_24": 88.0,
+"score_end": 1192.0,
+"moves": 121,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100173,
+"score_24": 96.0,
+"score_end": 1276.0,
+"moves": 130,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100174,
+"score_24": 96.0,
+"score_end": 1128.0,
+"moves": 124,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100175,
+"score_24": 152.0,
+"score_end": 544.0,
+"moves": 78,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100176,
+"score_24": 120.0,
+"score_end": 1064.0,
+"moves": 116,
+"merge_share": 0.631578947368421
+},
+{
+"player": "random moves",
+"seed": 100177,
+"score_24": 112.0,
+"score_end": 1392.0,
+"moves": 143,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100178,
+"score_24": 136.0,
+"score_end": 484.0,
+"moves": 69,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100179,
+"score_24": 108.0,
+"score_end": 2696.0,
+"moves": 228,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "random moves",
+"seed": 100180,
+"score_24": 112.0,
+"score_end": 1024.0,
+"moves": 121,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100181,
+"score_24": 96.0,
+"score_end": 1304.0,
+"moves": 133,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100182,
+"score_24": 96.0,
+"score_end": 592.0,
+"moves": 80,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "random moves",
+"seed": 100183,
+"score_24": 144.0,
+"score_end": 1348.0,
+"moves": 139,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100184,
+"score_24": 124.0,
+"score_end": 848.0,
+"moves": 103,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100185,
+"score_24": 152.0,
+"score_end": 1484.0,
+"moves": 159,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100186,
+"score_24": 148.0,
+"score_end": 1540.0,
+"moves": 158,
+"merge_share": 0.7272727272727273
+},
+{
+"player": "random moves",
+"seed": 100187,
+"score_24": 116.0,
+"score_end": 2368.0,
+"moves": 202,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100188,
+"score_24": 116.0,
+"score_end": 2472.0,
+"moves": 211,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "random moves",
+"seed": 100189,
+"score_24": 140.0,
+"score_end": 1320.0,
+"moves": 136,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100190,
+"score_24": 148.0,
+"score_end": 1176.0,
+"moves": 128,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100191,
+"score_24": 96.0,
+"score_end": 428.0,
+"moves": 69,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100192,
+"score_24": 148.0,
+"score_end": 1200.0,
+"moves": 133,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100193,
+"score_24": 112.0,
+"score_end": 1212.0,
+"moves": 131,
+"merge_share": 0.6363636363636364
+},
+{
+"player": "random moves",
+"seed": 100194,
+"score_24": 104.0,
+"score_end": 860.0,
+"moves": 92,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100195,
+"score_24": 112.0,
+"score_end": 1048.0,
+"moves": 110,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "random moves",
+"seed": 100196,
+"score_24": 92.0,
+"score_end": 2520.0,
+"moves": 208,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100197,
+"score_24": 152.0,
+"score_end": 632.0,
+"moves": 88,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "random moves",
+"seed": 100198,
+"score_24": 84.0,
+"score_end": 948.0,
+"moves": 97,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "random moves",
+"seed": 100199,
+"score_24": 156.0,
+"score_end": 1048.0,
+"moves": 113,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "random moves",
+"seed": 100200,
+"score_24": 100.0,
+"score_end": 1600.0,
+"moves": 162,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "random moves",
+"seed": 100201,
+"score_24": 144.0,
+"score_end": 380.0,
+"moves": 63,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "random moves",
+"seed": 100202,
+"score_24": 92.0,
+"score_end": 1360.0,
+"moves": 141,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100203,
+"score_24": 156.0,
+"score_end": 1220.0,
+"moves": 127,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100204,
+"score_24": 108.0,
+"score_end": 764.0,
+"moves": 98,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "random moves",
+"seed": 100205,
+"score_24": 104.0,
+"score_end": 968.0,
+"moves": 115,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100206,
+"score_24": 116.0,
+"score_end": 1728.0,
+"moves": 176,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100207,
+"score_24": 96.0,
+"score_end": 684.0,
+"moves": 89,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100208,
+"score_24": 136.0,
+"score_end": 1340.0,
+"moves": 140,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "random moves",
+"seed": 100209,
+"score_24": 92.0,
+"score_end": 1704.0,
+"moves": 173,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100210,
+"score_24": 152.0,
+"score_end": 436.0,
+"moves": 71,
+"merge_share": 0.47619047619047616
+},
+{
+"player": "random moves",
+"seed": 100211,
+"score_24": 108.0,
+"score_end": 1336.0,
+"moves": 138,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "random moves",
+"seed": 100212,
+"score_24": 112.0,
+"score_end": 632.0,
+"moves": 88,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100213,
+"score_24": 92.0,
+"score_end": 1224.0,
+"moves": 129,
+"merge_share": 0.4166666666666667
+},
+{
+"player": "random moves",
+"seed": 100214,
+"score_24": 144.0,
+"score_end": 616.0,
+"moves": 85,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "random moves",
+"seed": 100215,
+"score_24": 92.0,
+"score_end": 512.0,
+"moves": 72,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100216,
+"score_24": 144.0,
+"score_end": 784.0,
+"moves": 95,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "random moves",
+"seed": 100217,
+"score_24": 92.0,
+"score_end": 1276.0,
+"moves": 130,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100218,
+"score_24": 152.0,
+"score_end": 904.0,
+"moves": 110,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100219,
+"score_24": 104.0,
+"score_end": 1200.0,
+"moves": 123,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100220,
+"score_24": 140.0,
+"score_end": 1400.0,
+"moves": 140,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100221,
+"score_24": 116.0,
+"score_end": 1184.0,
+"moves": 123,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100222,
+"score_24": 96.0,
+"score_end": 1100.0,
+"moves": 120,
+"merge_share": 0.5789473684210527
+},
+{
+"player": "random moves",
+"seed": 100223,
+"score_24": 72.0,
+"score_end": 844.0,
+"moves": 101,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100224,
+"score_24": 152.0,
+"score_end": 496.0,
+"moves": 71,
+"merge_share": 0.7647058823529411
+},
+{
+"player": "random moves",
+"seed": 100225,
+"score_24": 96.0,
+"score_end": 632.0,
+"moves": 88,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100226,
+"score_24": 100.0,
+"score_end": 668.0,
+"moves": 90,
+"merge_share": 0.25
+},
+{
+"player": "random moves",
+"seed": 100227,
+"score_24": 72.0,
+"score_end": 616.0,
+"moves": 84,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100228,
+"score_24": 120.0,
+"score_end": 1296.0,
+"moves": 131,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "random moves",
+"seed": 100229,
+"score_24": 148.0,
+"score_end": 708.0,
+"moves": 94,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100230,
+"score_24": 92.0,
+"score_end": 672.0,
+"moves": 93,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100231,
+"score_24": 144.0,
+"score_end": 1800.0,
+"moves": 172,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100232,
+"score_24": 148.0,
+"score_end": 1344.0,
+"moves": 142,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100233,
+"score_24": 116.0,
+"score_end": 2760.0,
+"moves": 221,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "random moves",
+"seed": 100234,
+"score_24": 108.0,
+"score_end": 1484.0,
+"moves": 146,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100235,
+"score_24": 88.0,
+"score_end": 964.0,
+"moves": 118,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "random moves",
+"seed": 100236,
+"score_24": 88.0,
+"score_end": 2112.0,
+"moves": 174,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100237,
+"score_24": 68.0,
+"score_end": 1320.0,
+"moves": 137,
+"merge_share": 0.38461538461538464
+},
+{
+"player": "random moves",
+"seed": 100238,
+"score_24": 144.0,
+"score_end": 632.0,
+"moves": 87,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100239,
+"score_24": 112.0,
+"score_end": 880.0,
+"moves": 107,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100240,
+"score_24": 152.0,
+"score_end": 1456.0,
+"moves": 151,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100241,
+"score_24": 132.0,
+"score_end": 1356.0,
+"moves": 141,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100242,
+"score_24": 144.0,
+"score_end": 752.0,
+"moves": 91,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100243,
+"score_24": 96.0,
+"score_end": 1168.0,
+"moves": 120,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100244,
+"score_24": 112.0,
+"score_end": 348.0,
+"moves": 59,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100245,
+"score_24": 96.0,
+"score_end": 864.0,
+"moves": 106,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100246,
+"score_24": 144.0,
+"score_end": 1532.0,
+"moves": 153,
+"merge_share": 0.5238095238095238
+},
+{
+"player": "random moves",
+"seed": 100247,
+"score_24": 88.0,
+"score_end": 2176.0,
+"moves": 187,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100248,
+"score_24": 144.0,
+"score_end": 1412.0,
+"moves": 147,
+"merge_share": 0.6190476190476191
+},
+{
+"player": "random moves",
+"seed": 100249,
+"score_24": 88.0,
+"score_end": 724.0,
+"moves": 95,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100250,
+"score_24": 92.0,
+"score_end": 632.0,
+"moves": 87,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100251,
+"score_24": 116.0,
+"score_end": 1356.0,
+"moves": 143,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100252,
+"score_24": 140.0,
+"score_end": 2340.0,
+"moves": 195,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100253,
+"score_24": 152.0,
+"score_end": 1424.0,
+"moves": 146,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100254,
+"score_24": 64.0,
+"score_end": 2408.0,
+"moves": 204,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100255,
+"score_24": 120.0,
+"score_end": 652.0,
+"moves": 89,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100256,
+"score_24": 148.0,
+"score_end": 624.0,
+"moves": 86,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100257,
+"score_24": 96.0,
+"score_end": 1008.0,
+"moves": 107,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100258,
+"score_24": 92.0,
+"score_end": 708.0,
+"moves": 86,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100259,
+"score_24": 148.0,
+"score_end": 2292.0,
+"moves": 187,
+"merge_share": 0.6363636363636364
+},
+{
+"player": "random moves",
+"seed": 100260,
+"score_24": 112.0,
+"score_end": 1128.0,
+"moves": 120,
+"merge_share": 0.5454545454545454
+},
+{
+"player": "random moves",
+"seed": 100261,
+"score_24": 120.0,
+"score_end": 1868.0,
+"moves": 190,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100262,
+"score_24": 116.0,
+"score_end": 1648.0,
+"moves": 168,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "random moves",
+"seed": 100263,
+"score_24": 116.0,
+"score_end": 1316.0,
+"moves": 140,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "random moves",
+"seed": 100264,
+"score_24": 116.0,
+"score_end": 576.0,
+"moves": 79,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100265,
+"score_24": 104.0,
+"score_end": 1132.0,
+"moves": 122,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100266,
+"score_24": 156.0,
+"score_end": 1068.0,
+"moves": 111,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100267,
+"score_24": 84.0,
+"score_end": 1008.0,
+"moves": 107,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100268,
+"score_24": 100.0,
+"score_end": 1036.0,
+"moves": 112,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100269,
+"score_24": 104.0,
+"score_end": 1056.0,
+"moves": 117,
+"merge_share": 0.8333333333333334
+},
+{
+"player": "random moves",
+"seed": 100270,
+"score_24": 100.0,
+"score_end": 656.0,
+"moves": 87,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100271,
+"score_24": 72.0,
+"score_end": 708.0,
+"moves": 94,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "random moves",
+"seed": 100272,
+"score_24": 116.0,
+"score_end": 564.0,
+"moves": 73,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "random moves",
+"seed": 100273,
+"score_24": 116.0,
+"score_end": 516.0,
+"moves": 73,
+"merge_share": 0.7222222222222222
+},
+{
+"player": "random moves",
+"seed": 100274,
+"score_24": 112.0,
+"score_end": 1384.0,
+"moves": 147,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100275,
+"score_24": 104.0,
+"score_end": 1080.0,
+"moves": 117,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100276,
+"score_24": 88.0,
+"score_end": 1056.0,
+"moves": 115,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100277,
+"score_24": 92.0,
+"score_end": 1068.0,
+"moves": 117,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "random moves",
+"seed": 100278,
+"score_24": 148.0,
+"score_end": 440.0,
+"moves": 72,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100279,
+"score_24": 116.0,
+"score_end": 776.0,
+"moves": 97,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100280,
+"score_24": 88.0,
+"score_end": 1216.0,
+"moves": 120,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100281,
+"score_24": 88.0,
+"score_end": 1432.0,
+"moves": 147,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100282,
+"score_24": 88.0,
+"score_end": 752.0,
+"moves": 101,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100283,
+"score_24": 148.0,
+"score_end": 2268.0,
+"moves": 186,
+"merge_share": 0.7
+},
+{
+"player": "random moves",
+"seed": 100284,
+"score_24": 92.0,
+"score_end": 1116.0,
+"moves": 118,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100285,
+"score_24": 84.0,
+"score_end": 604.0,
+"moves": 81,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "random moves",
+"seed": 100286,
+"score_24": 92.0,
+"score_end": 584.0,
+"moves": 81,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100287,
+"score_24": 96.0,
+"score_end": 1568.0,
+"moves": 157,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100288,
+"score_24": 92.0,
+"score_end": 2032.0,
+"moves": 170,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100289,
+"score_24": 88.0,
+"score_end": 720.0,
+"moves": 95,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100290,
+"score_24": 112.0,
+"score_end": 1272.0,
+"moves": 129,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100291,
+"score_24": 92.0,
+"score_end": 1560.0,
+"moves": 153,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100292,
+"score_24": 104.0,
+"score_end": 1448.0,
+"moves": 151,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100293,
+"score_24": 116.0,
+"score_end": 560.0,
+"moves": 78,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100294,
+"score_24": 120.0,
+"score_end": 684.0,
+"moves": 90,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100295,
+"score_24": 100.0,
+"score_end": 552.0,
+"moves": 78,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100296,
+"score_24": 96.0,
+"score_end": 1008.0,
+"moves": 107,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100297,
+"score_24": 116.0,
+"score_end": 624.0,
+"moves": 86,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100298,
+"score_24": 108.0,
+"score_end": 588.0,
+"moves": 79,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100299,
+"score_24": 92.0,
+"score_end": 736.0,
+"moves": 98,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "random moves",
+"seed": 100300,
+"score_24": 140.0,
+"score_end": 1052.0,
+"moves": 121,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100301,
+"score_24": 144.0,
+"score_end": 424.0,
+"moves": 71,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100302,
+"score_24": 100.0,
+"score_end": 620.0,
+"moves": 86,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "random moves",
+"seed": 100303,
+"score_24": 92.0,
+"score_end": 664.0,
+"moves": 89,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "random moves",
+"seed": 100304,
+"score_24": 108.0,
+"score_end": 1644.0,
+"moves": 169,
+"merge_share": 0.6363636363636364
+},
+{
+"player": "random moves",
+"seed": 100305,
+"score_24": 148.0,
+"score_end": 1448.0,
+"moves": 142,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "random moves",
+"seed": 100306,
+"score_24": 100.0,
+"score_end": 596.0,
+"moves": 83,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100307,
+"score_24": 84.0,
+"score_end": 692.0,
+"moves": 92,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "random moves",
+"seed": 100308,
+"score_24": 112.0,
+"score_end": 528.0,
+"moves": 75,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100309,
+"score_24": 84.0,
+"score_end": 940.0,
+"moves": 116,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100310,
+"score_24": 88.0,
+"score_end": 2124.0,
+"moves": 177,
+"merge_share": 0.5454545454545454
+},
+{
+"player": "random moves",
+"seed": 100311,
+"score_24": 148.0,
+"score_end": 612.0,
+"moves": 83,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100312,
+"score_24": 112.0,
+"score_end": 2920.0,
+"moves": 244,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100313,
+"score_24": 108.0,
+"score_end": 1312.0,
+"moves": 135,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100314,
+"score_24": 108.0,
+"score_end": 1404.0,
+"moves": 144,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "random moves",
+"seed": 100315,
+"score_24": 108.0,
+"score_end": 1384.0,
+"moves": 143,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100316,
+"score_24": 112.0,
+"score_end": 716.0,
+"moves": 96,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100317,
+"score_24": 88.0,
+"score_end": 436.0,
+"moves": 71,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "random moves",
+"seed": 100318,
+"score_24": 144.0,
+"score_end": 1052.0,
+"moves": 121,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "random moves",
+"seed": 100319,
+"score_24": 148.0,
+"score_end": 2112.0,
+"moves": 176,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100320,
+"score_24": 176.0,
+"score_end": 2148.0,
+"moves": 180,
+"merge_share": 0.7222222222222222
+},
+{
+"player": "random moves",
+"seed": 100321,
+"score_24": 140.0,
+"score_end": 380.0,
+"moves": 62,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100322,
+"score_24": 92.0,
+"score_end": 1368.0,
+"moves": 138,
+"merge_share": 0.4
+},
+{
+"player": "random moves",
+"seed": 100323,
+"score_24": 112.0,
+"score_end": 2732.0,
+"moves": 218,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "random moves",
+"seed": 100324,
+"score_24": 116.0,
+"score_end": 544.0,
+"moves": 84,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100325,
+"score_24": 112.0,
+"score_end": 1604.0,
+"moves": 162,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100326,
+"score_24": 116.0,
+"score_end": 2664.0,
+"moves": 213,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "random moves",
+"seed": 100327,
+"score_24": 116.0,
+"score_end": 724.0,
+"moves": 98,
+"merge_share": 0.7647058823529411
+},
+{
+"player": "random moves",
+"seed": 100328,
+"score_24": 104.0,
+"score_end": 1820.0,
+"moves": 176,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100329,
+"score_24": 108.0,
+"score_end": 220.0,
+"moves": 44,
+"merge_share": 0.9166666666666666
+},
+{
+"player": "random moves",
+"seed": 100330,
+"score_24": 144.0,
+"score_end": 640.0,
+"moves": 87,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "random moves",
+"seed": 100331,
+"score_24": 100.0,
+"score_end": 1032.0,
+"moves": 113,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "random moves",
+"seed": 100332,
+"score_24": 144.0,
+"score_end": 776.0,
+"moves": 99,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100333,
+"score_24": 88.0,
+"score_end": 1212.0,
+"moves": 125,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100334,
+"score_24": 88.0,
+"score_end": 2104.0,
+"moves": 175,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100335,
+"score_24": 108.0,
+"score_end": 868.0,
+"moves": 93,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100336,
+"score_24": 112.0,
+"score_end": 1140.0,
+"moves": 122,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100337,
+"score_24": 144.0,
+"score_end": 1000.0,
+"moves": 108,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "random moves",
+"seed": 100338,
+"score_24": 92.0,
+"score_end": 1200.0,
+"moves": 121,
+"merge_share": 0.2
+},
+{
+"player": "random moves",
+"seed": 100339,
+"score_24": 92.0,
+"score_end": 1660.0,
+"moves": 156,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "random moves",
+"seed": 100340,
+"score_24": 84.0,
+"score_end": 2364.0,
+"moves": 201,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "random moves",
+"seed": 100341,
+"score_24": 96.0,
+"score_end": 1360.0,
+"moves": 141,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100342,
+"score_24": 120.0,
+"score_end": 2536.0,
+"moves": 214,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100343,
+"score_24": 124.0,
+"score_end": 700.0,
+"moves": 94,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "random moves",
+"seed": 100344,
+"score_24": 88.0,
+"score_end": 1388.0,
+"moves": 145,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100345,
+"score_24": 112.0,
+"score_end": 1232.0,
+"moves": 130,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "random moves",
+"seed": 100346,
+"score_24": 96.0,
+"score_end": 1484.0,
+"moves": 155,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "random moves",
+"seed": 100347,
+"score_24": 156.0,
+"score_end": 456.0,
+"moves": 65,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "random moves",
+"seed": 100348,
+"score_24": 84.0,
+"score_end": 1028.0,
+"moves": 109,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100349,
+"score_24": 104.0,
+"score_end": 1000.0,
+"moves": 105,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100350,
+"score_24": 92.0,
+"score_end": 1492.0,
+"moves": 158,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "random moves",
+"seed": 100351,
+"score_24": 120.0,
+"score_end": 1504.0,
+"moves": 154,
+"merge_share": 0.4375
+},
+{
+"player": "random moves",
+"seed": 100352,
+"score_24": 152.0,
+"score_end": 664.0,
+"moves": 88,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "random moves",
+"seed": 100353,
+"score_24": 92.0,
+"score_end": 396.0,
+"moves": 65,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "random moves",
+"seed": 100354,
+"score_24": 156.0,
+"score_end": 1416.0,
+"moves": 150,
+"merge_share": 0.6363636363636364
+},
+{
+"player": "random moves",
+"seed": 100355,
+"score_24": 116.0,
+"score_end": 1808.0,
+"moves": 167,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "random moves",
+"seed": 100356,
+"score_24": 152.0,
+"score_end": 596.0,
+"moves": 83,
+"merge_share": 0.65
+},
+{
+"player": "random moves",
+"seed": 100357,
+"score_24": 116.0,
+"score_end": 1080.0,
+"moves": 120,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100358,
+"score_24": 128.0,
+"score_end": 936.0,
+"moves": 115,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100359,
+"score_24": 152.0,
+"score_end": 580.0,
+"moves": 80,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "random moves",
+"seed": 100360,
+"score_24": 116.0,
+"score_end": 992.0,
+"moves": 117,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100361,
+"score_24": 156.0,
+"score_end": 412.0,
+"moves": 66,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100362,
+"score_24": 112.0,
+"score_end": 2304.0,
+"moves": 195,
+"merge_share": 0.6875
+},
+{
+"player": "random moves",
+"seed": 100363,
+"score_24": 88.0,
+"score_end": 2188.0,
+"moves": 186,
+"merge_share": 0.4166666666666667
+},
+{
+"player": "random moves",
+"seed": 100364,
+"score_24": 148.0,
+"score_end": 2084.0,
+"moves": 178,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100365,
+"score_24": 116.0,
+"score_end": 904.0,
+"moves": 109,
+"merge_share": 0.8461538461538461
+},
+{
+"player": "random moves",
+"seed": 100366,
+"score_24": 116.0,
+"score_end": 768.0,
+"moves": 99,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "random moves",
+"seed": 100367,
+"score_24": 100.0,
+"score_end": 2596.0,
+"moves": 205,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100368,
+"score_24": 96.0,
+"score_end": 1336.0,
+"moves": 139,
+"merge_share": 0.5454545454545454
+},
+{
+"player": "random moves",
+"seed": 100369,
+"score_24": 116.0,
+"score_end": 1468.0,
+"moves": 151,
+"merge_share": 0.75
+},
+{
+"player": "random moves",
+"seed": 100370,
+"score_24": 108.0,
+"score_end": 684.0,
+"moves": 89,
+"merge_share": 0.5625
+},
+{
+"player": "random moves",
+"seed": 100371,
+"score_24": 112.0,
+"score_end": 2328.0,
+"moves": 195,
+"merge_share": 0.375
+},
+{
+"player": "random moves",
+"seed": 100372,
+"score_24": 120.0,
+"score_end": 596.0,
+"moves": 83,
+"merge_share": 0.8181818181818182
+},
+{
+"player": "random moves",
+"seed": 100373,
+"score_24": 140.0,
+"score_end": 696.0,
+"moves": 89,
+"merge_share": 0.8181818181818182
+},
+{
+"player": "random moves",
+"seed": 100374,
+"score_24": 112.0,
+"score_end": 1564.0,
+"moves": 156,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "random moves",
+"seed": 100375,
+"score_24": 168.0,
+"score_end": 576.0,
+"moves": 79,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "random moves",
+"seed": 100376,
+"score_24": 108.0,
+"score_end": 460.0,
+"moves": 70,
+"merge_share": 0.625
+},
+{
+"player": "random moves",
+"seed": 100377,
+"score_24": 112.0,
+"score_end": 656.0,
+"moves": 90,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "random moves",
+"seed": 100378,
+"score_24": 112.0,
+"score_end": 396.0,
+"moves": 66,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "random moves",
+"seed": 100379,
+"score_24": 92.0,
+"score_end": 1748.0,
+"moves": 164,
+"merge_share": 0.5
+},
+{
+"player": "random moves",
+"seed": 100380,
+"score_24": 104.0,
+"score_end": 1060.0,
+"moves": 109,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "random moves",
+"seed": 100381,
+"score_24": 148.0,
+"score_end": 1120.0,
+"moves": 118,
+"merge_share": 0.6
+},
+{
+"player": "random moves",
+"seed": 100382,
+"score_24": 164.0,
+"score_end": 1476.0,
+"moves": 146,
+"merge_share": 0.8181818181818182
+},
+{
+"player": "random moves",
+"seed": 100383,
+"score_24": 84.0,
+"score_end": 1008.0,
+"moves": 108,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "keeps to a corner",
+"seed": 100000,
+"score_24": 120.0,
+"score_end": 1624.0,
+"moves": 163,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100001,
+"score_24": 148.0,
+"score_end": 1276.0,
+"moves": 142,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100002,
+"score_24": 116.0,
+"score_end": 1704.0,
+"moves": 172,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100003,
+"score_24": 124.0,
+"score_end": 3484.0,
+"moves": 287,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100004,
+"score_24": 116.0,
+"score_end": 2612.0,
+"moves": 219,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100005,
+"score_24": 88.0,
+"score_end": 5736.0,
+"moves": 405,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100006,
+"score_24": 100.0,
+"score_end": 2696.0,
+"moves": 234,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100007,
+"score_24": 96.0,
+"score_end": 3476.0,
+"moves": 278,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100008,
+"score_24": 100.0,
+"score_end": 3352.0,
+"moves": 284,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "keeps to a corner",
+"seed": 100009,
+"score_24": 156.0,
+"score_end": 3580.0,
+"moves": 302,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "keeps to a corner",
+"seed": 100010,
+"score_24": 148.0,
+"score_end": 2452.0,
+"moves": 209,
+"merge_share": 0.8
+},
+{
+"player": "keeps to a corner",
+"seed": 100011,
+"score_24": 100.0,
+"score_end": 1320.0,
+"moves": 135,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100012,
+"score_24": 112.0,
+"score_end": 1796.0,
+"moves": 184,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100013,
+"score_24": 144.0,
+"score_end": 2684.0,
+"moves": 235,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "keeps to a corner",
+"seed": 100014,
+"score_24": 100.0,
+"score_end": 1264.0,
+"moves": 136,
+"merge_share": 0.14285714285714285
+},
+{
+"player": "keeps to a corner",
+"seed": 100015,
+"score_24": 116.0,
+"score_end": 2520.0,
+"moves": 221,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100016,
+"score_24": 112.0,
+"score_end": 1580.0,
+"moves": 162,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "keeps to a corner",
+"seed": 100017,
+"score_24": 116.0,
+"score_end": 1468.0,
+"moves": 151,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100018,
+"score_24": 96.0,
+"score_end": 3256.0,
+"moves": 267,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100019,
+"score_24": 144.0,
+"score_end": 1432.0,
+"moves": 147,
+"merge_share": 0.3
+},
+{
+"player": "keeps to a corner",
+"seed": 100020,
+"score_24": 120.0,
+"score_end": 876.0,
+"moves": 115,
+"merge_share": 0.17647058823529413
+},
+{
+"player": "keeps to a corner",
+"seed": 100021,
+"score_24": 152.0,
+"score_end": 1516.0,
+"moves": 159,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100022,
+"score_24": 100.0,
+"score_end": 2304.0,
+"moves": 226,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100023,
+"score_24": 120.0,
+"score_end": 1396.0,
+"moves": 149,
+"merge_share": 0.17647058823529413
+},
+{
+"player": "keeps to a corner",
+"seed": 100024,
+"score_24": 148.0,
+"score_end": 2760.0,
+"moves": 239,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100025,
+"score_24": 104.0,
+"score_end": 1624.0,
+"moves": 163,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100026,
+"score_24": 148.0,
+"score_end": 3228.0,
+"moves": 267,
+"merge_share": 0.7
+},
+{
+"player": "keeps to a corner",
+"seed": 100027,
+"score_24": 152.0,
+"score_end": 2868.0,
+"moves": 244,
+"merge_share": 0.625
+},
+{
+"player": "keeps to a corner",
+"seed": 100028,
+"score_24": 84.0,
+"score_end": 628.0,
+"moves": 87,
+"merge_share": 0.125
+},
+{
+"player": "keeps to a corner",
+"seed": 100029,
+"score_24": 112.0,
+"score_end": 1568.0,
+"moves": 159,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100030,
+"score_24": 96.0,
+"score_end": 2156.0,
+"moves": 204,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100031,
+"score_24": 124.0,
+"score_end": 2956.0,
+"moves": 260,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100032,
+"score_24": 156.0,
+"score_end": 3600.0,
+"moves": 289,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100033,
+"score_24": 100.0,
+"score_end": 2644.0,
+"moves": 235,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100034,
+"score_24": 100.0,
+"score_end": 1744.0,
+"moves": 176,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100035,
+"score_24": 116.0,
+"score_end": 2840.0,
+"moves": 246,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100036,
+"score_24": 136.0,
+"score_end": 3284.0,
+"moves": 273,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100037,
+"score_24": 116.0,
+"score_end": 5544.0,
+"moves": 396,
+"merge_share": 0.14285714285714285
+},
+{
+"player": "keeps to a corner",
+"seed": 100038,
+"score_24": 112.0,
+"score_end": 4024.0,
+"moves": 324,
+"merge_share": 0.10526315789473684
+},
+{
+"player": "keeps to a corner",
+"seed": 100039,
+"score_24": 104.0,
+"score_end": 1592.0,
+"moves": 166,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100040,
+"score_24": 116.0,
+"score_end": 3068.0,
+"moves": 252,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100041,
+"score_24": 104.0,
+"score_end": 1936.0,
+"moves": 191,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100042,
+"score_24": 104.0,
+"score_end": 2756.0,
+"moves": 237,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100043,
+"score_24": 88.0,
+"score_end": 3244.0,
+"moves": 275,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100044,
+"score_24": 152.0,
+"score_end": 1952.0,
+"moves": 191,
+"merge_share": 0.6
+},
+{
+"player": "keeps to a corner",
+"seed": 100045,
+"score_24": 96.0,
+"score_end": 3660.0,
+"moves": 312,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100046,
+"score_24": 148.0,
+"score_end": 3896.0,
+"moves": 314,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100047,
+"score_24": 96.0,
+"score_end": 3192.0,
+"moves": 256,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100048,
+"score_24": 136.0,
+"score_end": 840.0,
+"moves": 108,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100049,
+"score_24": 92.0,
+"score_end": 4000.0,
+"moves": 329,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100050,
+"score_24": 116.0,
+"score_end": 3412.0,
+"moves": 279,
+"merge_share": 0.23809523809523808
+},
+{
+"player": "keeps to a corner",
+"seed": 100051,
+"score_24": 120.0,
+"score_end": 6196.0,
+"moves": 441,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100052,
+"score_24": 92.0,
+"score_end": 1308.0,
+"moves": 155,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100053,
+"score_24": 124.0,
+"score_end": 3416.0,
+"moves": 285,
+"merge_share": 0.3125
+},
+{
+"player": "keeps to a corner",
+"seed": 100054,
+"score_24": 148.0,
+"score_end": 1520.0,
+"moves": 163,
+"merge_share": 0.7857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100055,
+"score_24": 136.0,
+"score_end": 4244.0,
+"moves": 344,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "keeps to a corner",
+"seed": 100056,
+"score_24": 152.0,
+"score_end": 3252.0,
+"moves": 272,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100057,
+"score_24": 88.0,
+"score_end": 1420.0,
+"moves": 154,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100058,
+"score_24": 100.0,
+"score_end": 1664.0,
+"moves": 167,
+"merge_share": 0.058823529411764705
+},
+{
+"player": "keeps to a corner",
+"seed": 100059,
+"score_24": 172.0,
+"score_end": 2240.0,
+"moves": 195,
+"merge_share": 0.8125
+},
+{
+"player": "keeps to a corner",
+"seed": 100060,
+"score_24": 120.0,
+"score_end": 3588.0,
+"moves": 304,
+"merge_share": 0.5789473684210527
+},
+{
+"player": "keeps to a corner",
+"seed": 100061,
+"score_24": 104.0,
+"score_end": 3196.0,
+"moves": 267,
+"merge_share": 0.14285714285714285
+},
+{
+"player": "keeps to a corner",
+"seed": 100062,
+"score_24": 108.0,
+"score_end": 744.0,
+"moves": 96,
+"merge_share": 0.14285714285714285
+},
+{
+"player": "keeps to a corner",
+"seed": 100063,
+"score_24": 136.0,
+"score_end": 2056.0,
+"moves": 191,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100064,
+"score_24": 88.0,
+"score_end": 3264.0,
+"moves": 275,
+"merge_share": 0.0625
+},
+{
+"player": "keeps to a corner",
+"seed": 100065,
+"score_24": 116.0,
+"score_end": 3472.0,
+"moves": 287,
+"merge_share": 0.8
+},
+{
+"player": "keeps to a corner",
+"seed": 100066,
+"score_24": 84.0,
+"score_end": 3208.0,
+"moves": 265,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100067,
+"score_24": 100.0,
+"score_end": 800.0,
+"moves": 107,
+"merge_share": 0.13333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100068,
+"score_24": 96.0,
+"score_end": 2644.0,
+"moves": 251,
+"merge_share": 0.36363636363636365
+},
+{
+"player": "keeps to a corner",
+"seed": 100069,
+"score_24": 100.0,
+"score_end": 3760.0,
+"moves": 310,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100070,
+"score_24": 104.0,
+"score_end": 5804.0,
+"moves": 411,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100071,
+"score_24": 152.0,
+"score_end": 1076.0,
+"moves": 129,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100072,
+"score_24": 112.0,
+"score_end": 1188.0,
+"moves": 129,
+"merge_share": 0.19047619047619047
+},
+{
+"player": "keeps to a corner",
+"seed": 100073,
+"score_24": 116.0,
+"score_end": 2196.0,
+"moves": 218,
+"merge_share": 0.55
+},
+{
+"player": "keeps to a corner",
+"seed": 100074,
+"score_24": 104.0,
+"score_end": 3212.0,
+"moves": 267,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "keeps to a corner",
+"seed": 100075,
+"score_24": 144.0,
+"score_end": 3568.0,
+"moves": 302,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100076,
+"score_24": 100.0,
+"score_end": 2092.0,
+"moves": 180,
+"merge_share": 0.05263157894736842
+},
+{
+"player": "keeps to a corner",
+"seed": 100077,
+"score_24": 148.0,
+"score_end": 988.0,
+"moves": 117,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100078,
+"score_24": 112.0,
+"score_end": 672.0,
+"moves": 90,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100079,
+"score_24": 92.0,
+"score_end": 3416.0,
+"moves": 285,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100080,
+"score_24": 96.0,
+"score_end": 3292.0,
+"moves": 274,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100081,
+"score_24": 116.0,
+"score_end": 1884.0,
+"moves": 190,
+"merge_share": 0.1875
+},
+{
+"player": "keeps to a corner",
+"seed": 100082,
+"score_24": 108.0,
+"score_end": 2492.0,
+"moves": 238,
+"merge_share": 0.10526315789473684
+},
+{
+"player": "keeps to a corner",
+"seed": 100083,
+"score_24": 144.0,
+"score_end": 2128.0,
+"moves": 212,
+"merge_share": 0.3
+},
+{
+"player": "keeps to a corner",
+"seed": 100084,
+"score_24": 148.0,
+"score_end": 2708.0,
+"moves": 251,
+"merge_share": 0.8
+},
+{
+"player": "keeps to a corner",
+"seed": 100085,
+"score_24": 108.0,
+"score_end": 1392.0,
+"moves": 142,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "keeps to a corner",
+"seed": 100086,
+"score_24": 120.0,
+"score_end": 2952.0,
+"moves": 259,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100087,
+"score_24": 96.0,
+"score_end": 1352.0,
+"moves": 139,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100088,
+"score_24": 112.0,
+"score_end": 1328.0,
+"moves": 137,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100089,
+"score_24": 144.0,
+"score_end": 1920.0,
+"moves": 184,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "keeps to a corner",
+"seed": 100090,
+"score_24": 92.0,
+"score_end": 1248.0,
+"moves": 134,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100091,
+"score_24": 88.0,
+"score_end": 2104.0,
+"moves": 209,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100092,
+"score_24": 100.0,
+"score_end": 812.0,
+"moves": 110,
+"merge_share": 0.19047619047619047
+},
+{
+"player": "keeps to a corner",
+"seed": 100093,
+"score_24": 120.0,
+"score_end": 3248.0,
+"moves": 265,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100094,
+"score_24": 148.0,
+"score_end": 1436.0,
+"moves": 149,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100095,
+"score_24": 112.0,
+"score_end": 1868.0,
+"moves": 190,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100096,
+"score_24": 124.0,
+"score_end": 3776.0,
+"moves": 310,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100097,
+"score_24": 120.0,
+"score_end": 6524.0,
+"moves": 468,
+"merge_share": 0.7272727272727273
+},
+{
+"player": "keeps to a corner",
+"seed": 100098,
+"score_24": 172.0,
+"score_end": 1900.0,
+"moves": 193,
+"merge_share": 0.75
+},
+{
+"player": "keeps to a corner",
+"seed": 100099,
+"score_24": 140.0,
+"score_end": 2808.0,
+"moves": 245,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "keeps to a corner",
+"seed": 100100,
+"score_24": 152.0,
+"score_end": 1808.0,
+"moves": 187,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100101,
+"score_24": 92.0,
+"score_end": 2548.0,
+"moves": 224,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "keeps to a corner",
+"seed": 100102,
+"score_24": 92.0,
+"score_end": 2372.0,
+"moves": 221,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "keeps to a corner",
+"seed": 100103,
+"score_24": 144.0,
+"score_end": 3372.0,
+"moves": 279,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100104,
+"score_24": 136.0,
+"score_end": 3324.0,
+"moves": 267,
+"merge_share": 0.6842105263157895
+},
+{
+"player": "keeps to a corner",
+"seed": 100105,
+"score_24": 96.0,
+"score_end": 2640.0,
+"moves": 221,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100106,
+"score_24": 120.0,
+"score_end": 3596.0,
+"moves": 305,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100107,
+"score_24": 156.0,
+"score_end": 2524.0,
+"moves": 219,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100108,
+"score_24": 120.0,
+"score_end": 1772.0,
+"moves": 178,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100109,
+"score_24": 116.0,
+"score_end": 1732.0,
+"moves": 173,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100110,
+"score_24": 104.0,
+"score_end": 3184.0,
+"moves": 264,
+"merge_share": 0.15
+},
+{
+"player": "keeps to a corner",
+"seed": 100111,
+"score_24": 100.0,
+"score_end": 3780.0,
+"moves": 317,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "keeps to a corner",
+"seed": 100112,
+"score_24": 108.0,
+"score_end": 2800.0,
+"moves": 243,
+"merge_share": 0.23809523809523808
+},
+{
+"player": "keeps to a corner",
+"seed": 100113,
+"score_24": 144.0,
+"score_end": 1524.0,
+"moves": 158,
+"merge_share": 0.625
+},
+{
+"player": "keeps to a corner",
+"seed": 100114,
+"score_24": 100.0,
+"score_end": 3672.0,
+"moves": 305,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100115,
+"score_24": 92.0,
+"score_end": 3944.0,
+"moves": 325,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100116,
+"score_24": 168.0,
+"score_end": 1648.0,
+"moves": 174,
+"merge_share": 0.55
+},
+{
+"player": "keeps to a corner",
+"seed": 100117,
+"score_24": 112.0,
+"score_end": 2292.0,
+"moves": 231,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100118,
+"score_24": 80.0,
+"score_end": 3324.0,
+"moves": 280,
+"merge_share": 0.058823529411764705
+},
+{
+"player": "keeps to a corner",
+"seed": 100119,
+"score_24": 100.0,
+"score_end": 1816.0,
+"moves": 182,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100120,
+"score_24": 128.0,
+"score_end": 600.0,
+"moves": 81,
+"merge_share": 0.375
+},
+{
+"player": "keeps to a corner",
+"seed": 100121,
+"score_24": 100.0,
+"score_end": 5560.0,
+"moves": 383,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100122,
+"score_24": 116.0,
+"score_end": 3364.0,
+"moves": 277,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100123,
+"score_24": 92.0,
+"score_end": 1992.0,
+"moves": 205,
+"merge_share": 0.16666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100124,
+"score_24": 148.0,
+"score_end": 3548.0,
+"moves": 297,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100125,
+"score_24": 156.0,
+"score_end": 1148.0,
+"moves": 135,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "keeps to a corner",
+"seed": 100126,
+"score_24": 112.0,
+"score_end": 2808.0,
+"moves": 245,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100127,
+"score_24": 96.0,
+"score_end": 3216.0,
+"moves": 271,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100128,
+"score_24": 112.0,
+"score_end": 1056.0,
+"moves": 128,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100129,
+"score_24": 112.0,
+"score_end": 2392.0,
+"moves": 221,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100130,
+"score_24": 116.0,
+"score_end": 3628.0,
+"moves": 310,
+"merge_share": 0.16666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100131,
+"score_24": 96.0,
+"score_end": 1536.0,
+"moves": 153,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100132,
+"score_24": 112.0,
+"score_end": 1800.0,
+"moves": 184,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100133,
+"score_24": 152.0,
+"score_end": 3392.0,
+"moves": 283,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "keeps to a corner",
+"seed": 100134,
+"score_24": 100.0,
+"score_end": 3340.0,
+"moves": 281,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100135,
+"score_24": 88.0,
+"score_end": 1368.0,
+"moves": 142,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "keeps to a corner",
+"seed": 100136,
+"score_24": 100.0,
+"score_end": 2684.0,
+"moves": 231,
+"merge_share": 0.1111111111111111
+},
+{
+"player": "keeps to a corner",
+"seed": 100137,
+"score_24": 120.0,
+"score_end": 3592.0,
+"moves": 308,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100138,
+"score_24": 100.0,
+"score_end": 2732.0,
+"moves": 231,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100139,
+"score_24": 172.0,
+"score_end": 3500.0,
+"moves": 290,
+"merge_share": 0.45
+},
+{
+"player": "keeps to a corner",
+"seed": 100140,
+"score_24": 100.0,
+"score_end": 2708.0,
+"moves": 230,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100141,
+"score_24": 96.0,
+"score_end": 1740.0,
+"moves": 175,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100142,
+"score_24": 84.0,
+"score_end": 1296.0,
+"moves": 134,
+"merge_share": 0.3125
+},
+{
+"player": "keeps to a corner",
+"seed": 100143,
+"score_24": 156.0,
+"score_end": 6084.0,
+"moves": 405,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100144,
+"score_24": 144.0,
+"score_end": 1240.0,
+"moves": 128,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "keeps to a corner",
+"seed": 100145,
+"score_24": 116.0,
+"score_end": 4148.0,
+"moves": 339,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100146,
+"score_24": 172.0,
+"score_end": 2616.0,
+"moves": 228,
+"merge_share": 0.8125
+},
+{
+"player": "keeps to a corner",
+"seed": 100147,
+"score_24": 100.0,
+"score_end": 1544.0,
+"moves": 156,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100148,
+"score_24": 92.0,
+"score_end": 2636.0,
+"moves": 206,
+"merge_share": 0.1875
+},
+{
+"player": "keeps to a corner",
+"seed": 100149,
+"score_24": 92.0,
+"score_end": 624.0,
+"moves": 82,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100150,
+"score_24": 96.0,
+"score_end": 1408.0,
+"moves": 149,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100151,
+"score_24": 96.0,
+"score_end": 2864.0,
+"moves": 247,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100152,
+"score_24": 128.0,
+"score_end": 1488.0,
+"moves": 155,
+"merge_share": 0.22727272727272727
+},
+{
+"player": "keeps to a corner",
+"seed": 100153,
+"score_24": 112.0,
+"score_end": 1872.0,
+"moves": 187,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "keeps to a corner",
+"seed": 100154,
+"score_24": 100.0,
+"score_end": 2952.0,
+"moves": 244,
+"merge_share": 0.375
+},
+{
+"player": "keeps to a corner",
+"seed": 100155,
+"score_24": 124.0,
+"score_end": 1748.0,
+"moves": 177,
+"merge_share": 0.16666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100156,
+"score_24": 96.0,
+"score_end": 3464.0,
+"moves": 292,
+"merge_share": 0.13636363636363635
+},
+{
+"player": "keeps to a corner",
+"seed": 100157,
+"score_24": 116.0,
+"score_end": 5636.0,
+"moves": 404,
+"merge_share": 0.6
+},
+{
+"player": "keeps to a corner",
+"seed": 100158,
+"score_24": 132.0,
+"score_end": 2180.0,
+"moves": 205,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100159,
+"score_24": 100.0,
+"score_end": 2456.0,
+"moves": 206,
+"merge_share": 0.38461538461538464
+},
+{
+"player": "keeps to a corner",
+"seed": 100160,
+"score_24": 136.0,
+"score_end": 2452.0,
+"moves": 209,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "keeps to a corner",
+"seed": 100161,
+"score_24": 148.0,
+"score_end": 2032.0,
+"moves": 194,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100162,
+"score_24": 112.0,
+"score_end": 1872.0,
+"moves": 197,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "keeps to a corner",
+"seed": 100163,
+"score_24": 104.0,
+"score_end": 1528.0,
+"moves": 166,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100164,
+"score_24": 100.0,
+"score_end": 1424.0,
+"moves": 152,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "keeps to a corner",
+"seed": 100165,
+"score_24": 148.0,
+"score_end": 2132.0,
+"moves": 208,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "keeps to a corner",
+"seed": 100166,
+"score_24": 100.0,
+"score_end": 4792.0,
+"moves": 337,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100167,
+"score_24": 96.0,
+"score_end": 1600.0,
+"moves": 157,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100168,
+"score_24": 100.0,
+"score_end": 1924.0,
+"moves": 199,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100169,
+"score_24": 132.0,
+"score_end": 3540.0,
+"moves": 291,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100170,
+"score_24": 152.0,
+"score_end": 1400.0,
+"moves": 140,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100171,
+"score_24": 112.0,
+"score_end": 2444.0,
+"moves": 238,
+"merge_share": 0.8125
+},
+{
+"player": "keeps to a corner",
+"seed": 100172,
+"score_24": 144.0,
+"score_end": 3208.0,
+"moves": 265,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "keeps to a corner",
+"seed": 100173,
+"score_24": 92.0,
+"score_end": 1700.0,
+"moves": 177,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100174,
+"score_24": 144.0,
+"score_end": 2668.0,
+"moves": 237,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100175,
+"score_24": 104.0,
+"score_end": 3456.0,
+"moves": 288,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100176,
+"score_24": 108.0,
+"score_end": 1644.0,
+"moves": 173,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100177,
+"score_24": 108.0,
+"score_end": 3596.0,
+"moves": 301,
+"merge_share": 0.2777777777777778
+},
+{
+"player": "keeps to a corner",
+"seed": 100178,
+"score_24": 144.0,
+"score_end": 2808.0,
+"moves": 244,
+"merge_share": 0.625
+},
+{
+"player": "keeps to a corner",
+"seed": 100179,
+"score_24": 100.0,
+"score_end": 1248.0,
+"moves": 130,
+"merge_share": 0.7647058823529411
+},
+{
+"player": "keeps to a corner",
+"seed": 100180,
+"score_24": 156.0,
+"score_end": 740.0,
+"moves": 97,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100181,
+"score_24": 124.0,
+"score_end": 1556.0,
+"moves": 161,
+"merge_share": 0.4666666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100182,
+"score_24": 92.0,
+"score_end": 1636.0,
+"moves": 175,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "keeps to a corner",
+"seed": 100183,
+"score_24": 96.0,
+"score_end": 788.0,
+"moves": 104,
+"merge_share": 0.23809523809523808
+},
+{
+"player": "keeps to a corner",
+"seed": 100184,
+"score_24": 156.0,
+"score_end": 1344.0,
+"moves": 142,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100185,
+"score_24": 100.0,
+"score_end": 1780.0,
+"moves": 185,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "keeps to a corner",
+"seed": 100186,
+"score_24": 144.0,
+"score_end": 1912.0,
+"moves": 196,
+"merge_share": 0.9230769230769231
+},
+{
+"player": "keeps to a corner",
+"seed": 100187,
+"score_24": 108.0,
+"score_end": 1060.0,
+"moves": 129,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100188,
+"score_24": 116.0,
+"score_end": 1896.0,
+"moves": 197,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100189,
+"score_24": 112.0,
+"score_end": 4020.0,
+"moves": 329,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100190,
+"score_24": 100.0,
+"score_end": 3060.0,
+"moves": 252,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100191,
+"score_24": 92.0,
+"score_end": 2236.0,
+"moves": 214,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100192,
+"score_24": 120.0,
+"score_end": 1992.0,
+"moves": 205,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100193,
+"score_24": 108.0,
+"score_end": 2088.0,
+"moves": 175,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100194,
+"score_24": 104.0,
+"score_end": 932.0,
+"moves": 123,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100195,
+"score_24": 168.0,
+"score_end": 3564.0,
+"moves": 298,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "keeps to a corner",
+"seed": 100196,
+"score_24": 100.0,
+"score_end": 3412.0,
+"moves": 286,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100197,
+"score_24": 120.0,
+"score_end": 3512.0,
+"moves": 297,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100198,
+"score_24": 148.0,
+"score_end": 2164.0,
+"moves": 203,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "keeps to a corner",
+"seed": 100199,
+"score_24": 148.0,
+"score_end": 3608.0,
+"moves": 311,
+"merge_share": 0.42105263157894735
+},
+{
+"player": "keeps to a corner",
+"seed": 100200,
+"score_24": 100.0,
+"score_end": 2424.0,
+"moves": 229,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100201,
+"score_24": 116.0,
+"score_end": 1816.0,
+"moves": 189,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100202,
+"score_24": 124.0,
+"score_end": 1636.0,
+"moves": 166,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100203,
+"score_24": 84.0,
+"score_end": 2760.0,
+"moves": 238,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100204,
+"score_24": 96.0,
+"score_end": 3176.0,
+"moves": 262,
+"merge_share": 0.625
+},
+{
+"player": "keeps to a corner",
+"seed": 100205,
+"score_24": 88.0,
+"score_end": 1416.0,
+"moves": 153,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100206,
+"score_24": 104.0,
+"score_end": 1388.0,
+"moves": 142,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100207,
+"score_24": 100.0,
+"score_end": 756.0,
+"moves": 100,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100208,
+"score_24": 84.0,
+"score_end": 2680.0,
+"moves": 230,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "keeps to a corner",
+"seed": 100209,
+"score_24": 104.0,
+"score_end": 2116.0,
+"moves": 215,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100210,
+"score_24": 140.0,
+"score_end": 3332.0,
+"moves": 274,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100211,
+"score_24": 120.0,
+"score_end": 1208.0,
+"moves": 131,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100212,
+"score_24": 120.0,
+"score_end": 2680.0,
+"moves": 230,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100213,
+"score_24": 120.0,
+"score_end": 2532.0,
+"moves": 220,
+"merge_share": 0.16666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100214,
+"score_24": 164.0,
+"score_end": 3392.0,
+"moves": 280,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100215,
+"score_24": 116.0,
+"score_end": 6536.0,
+"moves": 469,
+"merge_share": 0.6111111111111112
+},
+{
+"player": "keeps to a corner",
+"seed": 100216,
+"score_24": 124.0,
+"score_end": 1324.0,
+"moves": 142,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100217,
+"score_24": 92.0,
+"score_end": 1316.0,
+"moves": 144,
+"merge_share": 0.11764705882352941
+},
+{
+"player": "keeps to a corner",
+"seed": 100218,
+"score_24": 112.0,
+"score_end": 1464.0,
+"moves": 154,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100219,
+"score_24": 112.0,
+"score_end": 2888.0,
+"moves": 253,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100220,
+"score_24": 140.0,
+"score_end": 1352.0,
+"moves": 138,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100221,
+"score_24": 144.0,
+"score_end": 4044.0,
+"moves": 340,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100222,
+"score_24": 92.0,
+"score_end": 3156.0,
+"moves": 262,
+"merge_share": 0.7142857142857143
+},
+{
+"player": "keeps to a corner",
+"seed": 100223,
+"score_24": 112.0,
+"score_end": 3136.0,
+"moves": 263,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100224,
+"score_24": 116.0,
+"score_end": 1288.0,
+"moves": 138,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100225,
+"score_24": 96.0,
+"score_end": 1188.0,
+"moves": 130,
+"merge_share": 0.18181818181818182
+},
+{
+"player": "keeps to a corner",
+"seed": 100226,
+"score_24": 124.0,
+"score_end": 1692.0,
+"moves": 174,
+"merge_share": 0.4166666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100227,
+"score_24": 92.0,
+"score_end": 3356.0,
+"moves": 285,
+"merge_share": 0.7272727272727273
+},
+{
+"player": "keeps to a corner",
+"seed": 100228,
+"score_24": 96.0,
+"score_end": 2564.0,
+"moves": 221,
+"merge_share": 0.15789473684210525
+},
+{
+"player": "keeps to a corner",
+"seed": 100229,
+"score_24": 92.0,
+"score_end": 2668.0,
+"moves": 227,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100230,
+"score_24": 92.0,
+"score_end": 3360.0,
+"moves": 287,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100231,
+"score_24": 108.0,
+"score_end": 3308.0,
+"moves": 274,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100232,
+"score_24": 152.0,
+"score_end": 1188.0,
+"moves": 144,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100233,
+"score_24": 96.0,
+"score_end": 2048.0,
+"moves": 199,
+"merge_share": 0.16666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100234,
+"score_24": 92.0,
+"score_end": 4220.0,
+"moves": 345,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100235,
+"score_24": 116.0,
+"score_end": 5804.0,
+"moves": 404,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100236,
+"score_24": 88.0,
+"score_end": 1316.0,
+"moves": 148,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100237,
+"score_24": 96.0,
+"score_end": 516.0,
+"moves": 75,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100238,
+"score_24": 92.0,
+"score_end": 1640.0,
+"moves": 163,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100239,
+"score_24": 116.0,
+"score_end": 2164.0,
+"moves": 215,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100240,
+"score_24": 152.0,
+"score_end": 4312.0,
+"moves": 356,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "keeps to a corner",
+"seed": 100241,
+"score_24": 156.0,
+"score_end": 3512.0,
+"moves": 297,
+"merge_share": 0.5238095238095238
+},
+{
+"player": "keeps to a corner",
+"seed": 100242,
+"score_24": 144.0,
+"score_end": 1152.0,
+"moves": 121,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100243,
+"score_24": 108.0,
+"score_end": 1808.0,
+"moves": 186,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "keeps to a corner",
+"seed": 100244,
+"score_24": 136.0,
+"score_end": 7176.0,
+"moves": 493,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100245,
+"score_24": 108.0,
+"score_end": 3096.0,
+"moves": 254,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100246,
+"score_24": 152.0,
+"score_end": 1500.0,
+"moves": 159,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100247,
+"score_24": 116.0,
+"score_end": 2312.0,
+"moves": 202,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100248,
+"score_24": 100.0,
+"score_end": 4160.0,
+"moves": 342,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100249,
+"score_24": 168.0,
+"score_end": 2728.0,
+"moves": 236,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100250,
+"score_24": 144.0,
+"score_end": 880.0,
+"moves": 116,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "keeps to a corner",
+"seed": 100251,
+"score_24": 100.0,
+"score_end": 684.0,
+"moves": 95,
+"merge_share": 0.125
+},
+{
+"player": "keeps to a corner",
+"seed": 100252,
+"score_24": 124.0,
+"score_end": 2812.0,
+"moves": 242,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100253,
+"score_24": 112.0,
+"score_end": 1116.0,
+"moves": 123,
+"merge_share": 0.7857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100254,
+"score_24": 100.0,
+"score_end": 3536.0,
+"moves": 298,
+"merge_share": 0.6153846153846154
+},
+{
+"player": "keeps to a corner",
+"seed": 100255,
+"score_24": 148.0,
+"score_end": 2060.0,
+"moves": 192,
+"merge_share": 0.5714285714285714
+},
+{
+"player": "keeps to a corner",
+"seed": 100256,
+"score_24": 88.0,
+"score_end": 3976.0,
+"moves": 322,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100257,
+"score_24": 108.0,
+"score_end": 4024.0,
+"moves": 329,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100258,
+"score_24": 140.0,
+"score_end": 784.0,
+"moves": 103,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100259,
+"score_24": 124.0,
+"score_end": 5392.0,
+"moves": 364,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100260,
+"score_24": 96.0,
+"score_end": 572.0,
+"moves": 87,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100261,
+"score_24": 104.0,
+"score_end": 2256.0,
+"moves": 193,
+"merge_share": 0.25
+},
+{
+"player": "keeps to a corner",
+"seed": 100262,
+"score_24": 92.0,
+"score_end": 5584.0,
+"moves": 400,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100263,
+"score_24": 148.0,
+"score_end": 2084.0,
+"moves": 193,
+"merge_share": 0.26666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100264,
+"score_24": 100.0,
+"score_end": 968.0,
+"moves": 121,
+"merge_share": 0.6428571428571429
+},
+{
+"player": "keeps to a corner",
+"seed": 100265,
+"score_24": 120.0,
+"score_end": 1456.0,
+"moves": 150,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100266,
+"score_24": 100.0,
+"score_end": 1800.0,
+"moves": 185,
+"merge_share": 0.36363636363636365
+},
+{
+"player": "keeps to a corner",
+"seed": 100267,
+"score_24": 104.0,
+"score_end": 1392.0,
+"moves": 141,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100268,
+"score_24": 104.0,
+"score_end": 2228.0,
+"moves": 192,
+"merge_share": 0.5384615384615384
+},
+{
+"player": "keeps to a corner",
+"seed": 100269,
+"score_24": 144.0,
+"score_end": 1808.0,
+"moves": 186,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100270,
+"score_24": 124.0,
+"score_end": 1420.0,
+"moves": 155,
+"merge_share": 0.2777777777777778
+},
+{
+"player": "keeps to a corner",
+"seed": 100271,
+"score_24": 100.0,
+"score_end": 1752.0,
+"moves": 177,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100272,
+"score_24": 148.0,
+"score_end": 664.0,
+"moves": 85,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100273,
+"score_24": 120.0,
+"score_end": 2620.0,
+"moves": 220,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100274,
+"score_24": 148.0,
+"score_end": 2600.0,
+"moves": 244,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100275,
+"score_24": 104.0,
+"score_end": 1680.0,
+"moves": 178,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100276,
+"score_24": 112.0,
+"score_end": 1852.0,
+"moves": 186,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100277,
+"score_24": 148.0,
+"score_end": 1148.0,
+"moves": 138,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100278,
+"score_24": 100.0,
+"score_end": 2804.0,
+"moves": 244,
+"merge_share": 0.2777777777777778
+},
+{
+"player": "keeps to a corner",
+"seed": 100279,
+"score_24": 92.0,
+"score_end": 2796.0,
+"moves": 242,
+"merge_share": 0.15
+},
+{
+"player": "keeps to a corner",
+"seed": 100280,
+"score_24": 100.0,
+"score_end": 1688.0,
+"moves": 173,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100281,
+"score_24": 96.0,
+"score_end": 5644.0,
+"moves": 394,
+"merge_share": 0.9285714285714286
+},
+{
+"player": "keeps to a corner",
+"seed": 100282,
+"score_24": 92.0,
+"score_end": 2628.0,
+"moves": 232,
+"merge_share": 0.26666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100283,
+"score_24": 84.0,
+"score_end": 1428.0,
+"moves": 147,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100284,
+"score_24": 120.0,
+"score_end": 4528.0,
+"moves": 307,
+"merge_share": 0.3
+},
+{
+"player": "keeps to a corner",
+"seed": 100285,
+"score_24": 84.0,
+"score_end": 3164.0,
+"moves": 263,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100286,
+"score_24": 124.0,
+"score_end": 1356.0,
+"moves": 141,
+"merge_share": 0.6
+},
+{
+"player": "keeps to a corner",
+"seed": 100287,
+"score_24": 96.0,
+"score_end": 3308.0,
+"moves": 274,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100288,
+"score_24": 112.0,
+"score_end": 3044.0,
+"moves": 260,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100289,
+"score_24": 92.0,
+"score_end": 1696.0,
+"moves": 170,
+"merge_share": 0.10526315789473684
+},
+{
+"player": "keeps to a corner",
+"seed": 100290,
+"score_24": 96.0,
+"score_end": 3504.0,
+"moves": 291,
+"merge_share": 0.375
+},
+{
+"player": "keeps to a corner",
+"seed": 100291,
+"score_24": 120.0,
+"score_end": 3096.0,
+"moves": 269,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100292,
+"score_24": 96.0,
+"score_end": 1172.0,
+"moves": 125,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100293,
+"score_24": 116.0,
+"score_end": 764.0,
+"moves": 99,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100294,
+"score_24": 116.0,
+"score_end": 2612.0,
+"moves": 235,
+"merge_share": 0.2608695652173913
+},
+{
+"player": "keeps to a corner",
+"seed": 100295,
+"score_24": 152.0,
+"score_end": 1800.0,
+"moves": 185,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100296,
+"score_24": 148.0,
+"score_end": 1808.0,
+"moves": 181,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "keeps to a corner",
+"seed": 100297,
+"score_24": 112.0,
+"score_end": 1852.0,
+"moves": 183,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100298,
+"score_24": 100.0,
+"score_end": 2172.0,
+"moves": 185,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100299,
+"score_24": 160.0,
+"score_end": 1588.0,
+"moves": 168,
+"merge_share": 0.6842105263157895
+},
+{
+"player": "keeps to a corner",
+"seed": 100300,
+"score_24": 96.0,
+"score_end": 972.0,
+"moves": 114,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100301,
+"score_24": 144.0,
+"score_end": 1368.0,
+"moves": 156,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100302,
+"score_24": 104.0,
+"score_end": 1808.0,
+"moves": 186,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100303,
+"score_24": 100.0,
+"score_end": 3992.0,
+"moves": 332,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100304,
+"score_24": 100.0,
+"score_end": 6528.0,
+"moves": 447,
+"merge_share": 0.75
+},
+{
+"player": "keeps to a corner",
+"seed": 100305,
+"score_24": 88.0,
+"score_end": 1028.0,
+"moves": 125,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100306,
+"score_24": 100.0,
+"score_end": 3628.0,
+"moves": 310,
+"merge_share": 0.375
+},
+{
+"player": "keeps to a corner",
+"seed": 100307,
+"score_24": 144.0,
+"score_end": 3948.0,
+"moves": 321,
+"merge_share": 0.47058823529411764
+},
+{
+"player": "keeps to a corner",
+"seed": 100308,
+"score_24": 112.0,
+"score_end": 2828.0,
+"moves": 246,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100309,
+"score_24": 100.0,
+"score_end": 1600.0,
+"moves": 167,
+"merge_share": 0.45
+},
+{
+"player": "keeps to a corner",
+"seed": 100310,
+"score_24": 152.0,
+"score_end": 1052.0,
+"moves": 113,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100311,
+"score_24": 104.0,
+"score_end": 2944.0,
+"moves": 262,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100312,
+"score_24": 100.0,
+"score_end": 2728.0,
+"moves": 236,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100313,
+"score_24": 144.0,
+"score_end": 3472.0,
+"moves": 287,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100314,
+"score_24": 72.0,
+"score_end": 1552.0,
+"moves": 161,
+"merge_share": 0.375
+},
+{
+"player": "keeps to a corner",
+"seed": 100315,
+"score_24": 116.0,
+"score_end": 1876.0,
+"moves": 195,
+"merge_share": 0.17647058823529413
+},
+{
+"player": "keeps to a corner",
+"seed": 100316,
+"score_24": 152.0,
+"score_end": 5844.0,
+"moves": 417,
+"merge_share": 0.38095238095238093
+},
+{
+"player": "keeps to a corner",
+"seed": 100317,
+"score_24": 108.0,
+"score_end": 1300.0,
+"moves": 131,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100318,
+"score_24": 120.0,
+"score_end": 2780.0,
+"moves": 238,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "keeps to a corner",
+"seed": 100319,
+"score_24": 112.0,
+"score_end": 1396.0,
+"moves": 145,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100320,
+"score_24": 92.0,
+"score_end": 3148.0,
+"moves": 256,
+"merge_share": 0.2777777777777778
+},
+{
+"player": "keeps to a corner",
+"seed": 100321,
+"score_24": 144.0,
+"score_end": 2804.0,
+"moves": 239,
+"merge_share": 0.9166666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100322,
+"score_24": 152.0,
+"score_end": 3148.0,
+"moves": 256,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "keeps to a corner",
+"seed": 100323,
+"score_24": 100.0,
+"score_end": 1412.0,
+"moves": 145,
+"merge_share": 0.10526315789473684
+},
+{
+"player": "keeps to a corner",
+"seed": 100324,
+"score_24": 116.0,
+"score_end": 1460.0,
+"moves": 150,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "keeps to a corner",
+"seed": 100325,
+"score_24": 100.0,
+"score_end": 3480.0,
+"moves": 288,
+"merge_share": 0.11764705882352941
+},
+{
+"player": "keeps to a corner",
+"seed": 100326,
+"score_24": 152.0,
+"score_end": 2588.0,
+"moves": 223,
+"merge_share": 0.47368421052631576
+},
+{
+"player": "keeps to a corner",
+"seed": 100327,
+"score_24": 100.0,
+"score_end": 2904.0,
+"moves": 253,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100328,
+"score_24": 156.0,
+"score_end": 3840.0,
+"moves": 321,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100329,
+"score_24": 152.0,
+"score_end": 2300.0,
+"moves": 196,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100330,
+"score_24": 96.0,
+"score_end": 2976.0,
+"moves": 256,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100331,
+"score_24": 120.0,
+"score_end": 1932.0,
+"moves": 201,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100332,
+"score_24": 104.0,
+"score_end": 2896.0,
+"moves": 250,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100333,
+"score_24": 160.0,
+"score_end": 1620.0,
+"moves": 172,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100334,
+"score_24": 148.0,
+"score_end": 2620.0,
+"moves": 206,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100335,
+"score_24": 100.0,
+"score_end": 1908.0,
+"moves": 196,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100336,
+"score_24": 100.0,
+"score_end": 1796.0,
+"moves": 184,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100337,
+"score_24": 108.0,
+"score_end": 2476.0,
+"moves": 211,
+"merge_share": 0.4444444444444444
+},
+{
+"player": "keeps to a corner",
+"seed": 100338,
+"score_24": 144.0,
+"score_end": 1472.0,
+"moves": 156,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100339,
+"score_24": 96.0,
+"score_end": 2212.0,
+"moves": 207,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100340,
+"score_24": 152.0,
+"score_end": 1536.0,
+"moves": 163,
+"merge_share": 0.2857142857142857
+},
+{
+"player": "keeps to a corner",
+"seed": 100341,
+"score_24": 112.0,
+"score_end": 2892.0,
+"moves": 249,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100342,
+"score_24": 112.0,
+"score_end": 3100.0,
+"moves": 253,
+"merge_share": 0.35
+},
+{
+"player": "keeps to a corner",
+"seed": 100343,
+"score_24": 96.0,
+"score_end": 3620.0,
+"moves": 307,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100344,
+"score_24": 100.0,
+"score_end": 2616.0,
+"moves": 249,
+"merge_share": 0.46153846153846156
+},
+{
+"player": "keeps to a corner",
+"seed": 100345,
+"score_24": 152.0,
+"score_end": 1888.0,
+"moves": 194,
+"merge_share": 0.5882352941176471
+},
+{
+"player": "keeps to a corner",
+"seed": 100346,
+"score_24": 144.0,
+"score_end": 788.0,
+"moves": 105,
+"merge_share": 0.5625
+},
+{
+"player": "keeps to a corner",
+"seed": 100347,
+"score_24": 104.0,
+"score_end": 5960.0,
+"moves": 433,
+"merge_share": 0.4166666666666667
+},
+{
+"player": "keeps to a corner",
+"seed": 100348,
+"score_24": 128.0,
+"score_end": 3200.0,
+"moves": 268,
+"merge_share": 0.2222222222222222
+},
+{
+"player": "keeps to a corner",
+"seed": 100349,
+"score_24": 152.0,
+"score_end": 1620.0,
+"moves": 160,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100350,
+"score_24": 92.0,
+"score_end": 3592.0,
+"moves": 304,
+"merge_share": 0.7
+},
+{
+"player": "keeps to a corner",
+"seed": 100351,
+"score_24": 120.0,
+"score_end": 1820.0,
+"moves": 190,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100352,
+"score_24": 152.0,
+"score_end": 1508.0,
+"moves": 160,
+"merge_share": 0.4375
+},
+{
+"player": "keeps to a corner",
+"seed": 100353,
+"score_24": 108.0,
+"score_end": 2984.0,
+"moves": 267,
+"merge_share": 0.29411764705882354
+},
+{
+"player": "keeps to a corner",
+"seed": 100354,
+"score_24": 88.0,
+"score_end": 3192.0,
+"moves": 267,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100355,
+"score_24": 88.0,
+"score_end": 3376.0,
+"moves": 280,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100356,
+"score_24": 136.0,
+"score_end": 2628.0,
+"moves": 219,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "keeps to a corner",
+"seed": 100357,
+"score_24": 116.0,
+"score_end": 6200.0,
+"moves": 441,
+"merge_share": 0.5
+},
+{
+"player": "keeps to a corner",
+"seed": 100358,
+"score_24": 152.0,
+"score_end": 1056.0,
+"moves": 127,
+"merge_share": 0.35294117647058826
+},
+{
+"player": "keeps to a corner",
+"seed": 100359,
+"score_24": 148.0,
+"score_end": 3620.0,
+"moves": 303,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100360,
+"score_24": 112.0,
+"score_end": 5024.0,
+"moves": 341,
+"merge_share": 0.42857142857142855
+},
+{
+"player": "keeps to a corner",
+"seed": 100361,
+"score_24": 100.0,
+"score_end": 2864.0,
+"moves": 247,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100362,
+"score_24": 156.0,
+"score_end": 3128.0,
+"moves": 261,
+"merge_share": 0.5333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100363,
+"score_24": 100.0,
+"score_end": 2604.0,
+"moves": 246,
+"merge_share": 0.7
+},
+{
+"player": "keeps to a corner",
+"seed": 100364,
+"score_24": 92.0,
+"score_end": 1660.0,
+"moves": 177,
+"merge_share": 0.38461538461538464
+},
+{
+"player": "keeps to a corner",
+"seed": 100365,
+"score_24": 72.0,
+"score_end": 3776.0,
+"moves": 304,
+"merge_share": 0.2631578947368421
+},
+{
+"player": "keeps to a corner",
+"seed": 100366,
+"score_24": 96.0,
+"score_end": 1824.0,
+"moves": 191,
+"merge_share": 0.6875
+},
+{
+"player": "keeps to a corner",
+"seed": 100367,
+"score_24": 84.0,
+"score_end": 3156.0,
+"moves": 261,
+"merge_share": 0.09090909090909091
+},
+{
+"player": "keeps to a corner",
+"seed": 100368,
+"score_24": 156.0,
+"score_end": 2772.0,
+"moves": 240,
+"merge_share": 0.38095238095238093
+},
+{
+"player": "keeps to a corner",
+"seed": 100369,
+"score_24": 152.0,
+"score_end": 3220.0,
+"moves": 270,
+"merge_share": 0.4117647058823529
+},
+{
+"player": "keeps to a corner",
+"seed": 100370,
+"score_24": 116.0,
+"score_end": 3084.0,
+"moves": 255,
+"merge_share": 0.3157894736842105
+},
+{
+"player": "keeps to a corner",
+"seed": 100371,
+"score_24": 120.0,
+"score_end": 4000.0,
+"moves": 329,
+"merge_share": 0.6666666666666666
+},
+{
+"player": "keeps to a corner",
+"seed": 100372,
+"score_24": 120.0,
+"score_end": 3276.0,
+"moves": 273,
+"merge_share": 0.5555555555555556
+},
+{
+"player": "keeps to a corner",
+"seed": 100373,
+"score_24": 120.0,
+"score_end": 1484.0,
+"moves": 155,
+"merge_share": 0.3333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100374,
+"score_24": 116.0,
+"score_end": 3212.0,
+"moves": 271,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100375,
+"score_24": 96.0,
+"score_end": 1816.0,
+"moves": 189,
+"merge_share": 0.3888888888888889
+},
+{
+"player": "keeps to a corner",
+"seed": 100376,
+"score_24": 116.0,
+"score_end": 1220.0,
+"moves": 133,
+"merge_share": 0.5833333333333334
+},
+{
+"player": "keeps to a corner",
+"seed": 100377,
+"score_24": 88.0,
+"score_end": 3860.0,
+"moves": 320,
+"merge_share": 0.21052631578947367
+},
+{
+"player": "keeps to a corner",
+"seed": 100378,
+"score_24": 96.0,
+"score_end": 2124.0,
+"moves": 210,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "keeps to a corner",
+"seed": 100379,
+"score_24": 144.0,
+"score_end": 6440.0,
+"moves": 458,
+"merge_share": 0.7333333333333333
+},
+{
+"player": "keeps to a corner",
+"seed": 100380,
+"score_24": 116.0,
+"score_end": 4000.0,
+"moves": 320,
+"merge_share": 0.35714285714285715
+},
+{
+"player": "keeps to a corner",
+"seed": 100381,
+"score_24": 116.0,
+"score_end": 2040.0,
+"moves": 201,
+"merge_share": 0.23529411764705882
+},
+{
+"player": "keeps to a corner",
+"seed": 100382,
+"score_24": 148.0,
+"score_end": 3216.0,
+"moves": 272,
+"merge_share": 0.4
+},
+{
+"player": "keeps to a corner",
+"seed": 100383,
+"score_24": 100.0,
+"score_end": 2508.0,
+"moves": 238,
+"merge_share": 0.3684210526315789
+},
+{
+"player": "biggest merge",
+"seed": 100000,
+"score_24": 124.0,
+"score_end": 2324.0,
+"moves": 196,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100001,
+"score_24": 152.0,
+"score_end": 2368.0,
+"moves": 193,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100002,
+"score_24": 148.0,
+"score_end": 1308.0,
+"moves": 133,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100003,
+"score_24": 148.0,
+"score_end": 2496.0,
+"moves": 216,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100004,
+"score_24": 148.0,
+"score_end": 2664.0,
+"moves": 227,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100005,
+"score_24": 144.0,
+"score_end": 2428.0,
+"moves": 205,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100006,
+"score_24": 156.0,
+"score_end": 2652.0,
+"moves": 234,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100007,
+"score_24": 152.0,
+"score_end": 2464.0,
+"moves": 210,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100008,
+"score_24": 172.0,
+"score_end": 712.0,
+"moves": 95,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100009,
+"score_24": 112.0,
+"score_end": 576.0,
+"moves": 83,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100010,
+"score_24": 120.0,
+"score_end": 2060.0,
+"moves": 173,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100011,
+"score_24": 96.0,
+"score_end": 3180.0,
+"moves": 264,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100012,
+"score_24": 112.0,
+"score_end": 2348.0,
+"moves": 197,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100013,
+"score_24": 140.0,
+"score_end": 1424.0,
+"moves": 147,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100014,
+"score_24": 112.0,
+"score_end": 1488.0,
+"moves": 153,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100015,
+"score_24": 116.0,
+"score_end": 1304.0,
+"moves": 136,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100016,
+"score_24": 144.0,
+"score_end": 4576.0,
+"moves": 310,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100017,
+"score_24": 144.0,
+"score_end": 2348.0,
+"moves": 196,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100018,
+"score_24": 148.0,
+"score_end": 1064.0,
+"moves": 119,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100019,
+"score_24": 168.0,
+"score_end": 5408.0,
+"moves": 376,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100020,
+"score_24": 144.0,
+"score_end": 1440.0,
+"moves": 150,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100021,
+"score_24": 100.0,
+"score_end": 2484.0,
+"moves": 211,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100022,
+"score_24": 156.0,
+"score_end": 1124.0,
+"moves": 120,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100023,
+"score_24": 120.0,
+"score_end": 1372.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100024,
+"score_24": 116.0,
+"score_end": 1436.0,
+"moves": 147,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100025,
+"score_24": 152.0,
+"score_end": 1584.0,
+"moves": 155,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100026,
+"score_24": 104.0,
+"score_end": 712.0,
+"moves": 96,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100027,
+"score_24": 100.0,
+"score_end": 1380.0,
+"moves": 141,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100028,
+"score_24": 156.0,
+"score_end": 1372.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100029,
+"score_24": 148.0,
+"score_end": 2104.0,
+"moves": 198,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100030,
+"score_24": 144.0,
+"score_end": 2948.0,
+"moves": 241,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100031,
+"score_24": 148.0,
+"score_end": 1476.0,
+"moves": 157,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100032,
+"score_24": 116.0,
+"score_end": 1484.0,
+"moves": 156,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100033,
+"score_24": 156.0,
+"score_end": 1588.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100034,
+"score_24": 156.0,
+"score_end": 1184.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100035,
+"score_24": 120.0,
+"score_end": 1452.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100036,
+"score_24": 132.0,
+"score_end": 1584.0,
+"moves": 158,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100037,
+"score_24": 144.0,
+"score_end": 1500.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100038,
+"score_24": 148.0,
+"score_end": 1336.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100039,
+"score_24": 112.0,
+"score_end": 1248.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100040,
+"score_24": 160.0,
+"score_end": 760.0,
+"moves": 102,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100041,
+"score_24": 116.0,
+"score_end": 1364.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100042,
+"score_24": 116.0,
+"score_end": 2232.0,
+"moves": 188,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100043,
+"score_24": 120.0,
+"score_end": 1424.0,
+"moves": 146,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100044,
+"score_24": 116.0,
+"score_end": 1196.0,
+"moves": 121,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100045,
+"score_24": 152.0,
+"score_end": 1516.0,
+"moves": 154,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100046,
+"score_24": 144.0,
+"score_end": 2416.0,
+"moves": 202,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100047,
+"score_24": 116.0,
+"score_end": 1096.0,
+"moves": 113,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100048,
+"score_24": 144.0,
+"score_end": 1496.0,
+"moves": 158,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100049,
+"score_24": 120.0,
+"score_end": 1304.0,
+"moves": 132,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100050,
+"score_24": 152.0,
+"score_end": 3120.0,
+"moves": 260,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100051,
+"score_24": 144.0,
+"score_end": 1376.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100052,
+"score_24": 156.0,
+"score_end": 4572.0,
+"moves": 313,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100053,
+"score_24": 144.0,
+"score_end": 968.0,
+"moves": 116,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100054,
+"score_24": 168.0,
+"score_end": 2928.0,
+"moves": 245,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100055,
+"score_24": 164.0,
+"score_end": 1352.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100056,
+"score_24": 152.0,
+"score_end": 2096.0,
+"moves": 175,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100057,
+"score_24": 144.0,
+"score_end": 1532.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100058,
+"score_24": 148.0,
+"score_end": 1348.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100059,
+"score_24": 148.0,
+"score_end": 2276.0,
+"moves": 188,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100060,
+"score_24": 88.0,
+"score_end": 1312.0,
+"moves": 134,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100061,
+"score_24": 164.0,
+"score_end": 3220.0,
+"moves": 268,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100062,
+"score_24": 120.0,
+"score_end": 860.0,
+"moves": 101,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100063,
+"score_24": 128.0,
+"score_end": 2332.0,
+"moves": 193,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100064,
+"score_24": 164.0,
+"score_end": 792.0,
+"moves": 100,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100065,
+"score_24": 164.0,
+"score_end": 3044.0,
+"moves": 251,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100066,
+"score_24": 168.0,
+"score_end": 5440.0,
+"moves": 384,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100067,
+"score_24": 100.0,
+"score_end": 1508.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100068,
+"score_24": 152.0,
+"score_end": 1120.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100069,
+"score_24": 152.0,
+"score_end": 3172.0,
+"moves": 266,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100070,
+"score_24": 148.0,
+"score_end": 2908.0,
+"moves": 230,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100071,
+"score_24": 120.0,
+"score_end": 1672.0,
+"moves": 164,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100072,
+"score_24": 140.0,
+"score_end": 3116.0,
+"moves": 253,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100073,
+"score_24": 148.0,
+"score_end": 1420.0,
+"moves": 151,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100074,
+"score_24": 152.0,
+"score_end": 1028.0,
+"moves": 111,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100075,
+"score_24": 148.0,
+"score_end": 1488.0,
+"moves": 157,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100076,
+"score_24": 160.0,
+"score_end": 1748.0,
+"moves": 167,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100077,
+"score_24": 148.0,
+"score_end": 1332.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100078,
+"score_24": 112.0,
+"score_end": 2712.0,
+"moves": 218,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100079,
+"score_24": 152.0,
+"score_end": 3044.0,
+"moves": 248,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100080,
+"score_24": 164.0,
+"score_end": 1100.0,
+"moves": 114,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100081,
+"score_24": 144.0,
+"score_end": 1464.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100082,
+"score_24": 156.0,
+"score_end": 2156.0,
+"moves": 185,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100083,
+"score_24": 148.0,
+"score_end": 1200.0,
+"moves": 132,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100084,
+"score_24": 140.0,
+"score_end": 1604.0,
+"moves": 158,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100085,
+"score_24": 168.0,
+"score_end": 1648.0,
+"moves": 164,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100086,
+"score_24": 124.0,
+"score_end": 1528.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100087,
+"score_24": 156.0,
+"score_end": 1408.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100088,
+"score_24": 96.0,
+"score_end": 1364.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100089,
+"score_24": 148.0,
+"score_end": 2404.0,
+"moves": 206,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100090,
+"score_24": 96.0,
+"score_end": 2300.0,
+"moves": 189,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100091,
+"score_24": 152.0,
+"score_end": 884.0,
+"moves": 107,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100092,
+"score_24": 152.0,
+"score_end": 2384.0,
+"moves": 204,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100093,
+"score_24": 156.0,
+"score_end": 1728.0,
+"moves": 174,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100094,
+"score_24": 96.0,
+"score_end": 3452.0,
+"moves": 288,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100095,
+"score_24": 112.0,
+"score_end": 3020.0,
+"moves": 243,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100096,
+"score_24": 156.0,
+"score_end": 2464.0,
+"moves": 213,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100097,
+"score_24": 104.0,
+"score_end": 744.0,
+"moves": 96,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100098,
+"score_24": 148.0,
+"score_end": 1272.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100099,
+"score_24": 112.0,
+"score_end": 2748.0,
+"moves": 220,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100100,
+"score_24": 96.0,
+"score_end": 1636.0,
+"moves": 167,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100101,
+"score_24": 152.0,
+"score_end": 1684.0,
+"moves": 177,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100102,
+"score_24": 112.0,
+"score_end": 2440.0,
+"moves": 204,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100103,
+"score_24": 120.0,
+"score_end": 1420.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100104,
+"score_24": 152.0,
+"score_end": 884.0,
+"moves": 107,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100105,
+"score_24": 152.0,
+"score_end": 2384.0,
+"moves": 198,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100106,
+"score_24": 156.0,
+"score_end": 816.0,
+"moves": 106,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100107,
+"score_24": 116.0,
+"score_end": 1720.0,
+"moves": 175,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100108,
+"score_24": 164.0,
+"score_end": 1200.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100109,
+"score_24": 144.0,
+"score_end": 2548.0,
+"moves": 214,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100110,
+"score_24": 116.0,
+"score_end": 2896.0,
+"moves": 240,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100111,
+"score_24": 112.0,
+"score_end": 1148.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100112,
+"score_24": 148.0,
+"score_end": 1652.0,
+"moves": 167,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100113,
+"score_24": 124.0,
+"score_end": 2520.0,
+"moves": 221,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100114,
+"score_24": 164.0,
+"score_end": 2488.0,
+"moves": 212,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100115,
+"score_24": 100.0,
+"score_end": 1336.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100116,
+"score_24": 144.0,
+"score_end": 2852.0,
+"moves": 234,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100117,
+"score_24": 148.0,
+"score_end": 2600.0,
+"moves": 226,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100118,
+"score_24": 148.0,
+"score_end": 1456.0,
+"moves": 153,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100119,
+"score_24": 148.0,
+"score_end": 2864.0,
+"moves": 234,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100120,
+"score_24": 92.0,
+"score_end": 2056.0,
+"moves": 171,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100121,
+"score_24": 168.0,
+"score_end": 1784.0,
+"moves": 181,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100122,
+"score_24": 164.0,
+"score_end": 2256.0,
+"moves": 189,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100123,
+"score_24": 172.0,
+"score_end": 876.0,
+"moves": 105,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100124,
+"score_24": 140.0,
+"score_end": 1276.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100125,
+"score_24": 152.0,
+"score_end": 2060.0,
+"moves": 173,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100126,
+"score_24": 152.0,
+"score_end": 1232.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100127,
+"score_24": 116.0,
+"score_end": 2876.0,
+"moves": 243,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100128,
+"score_24": 116.0,
+"score_end": 1544.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100129,
+"score_24": 168.0,
+"score_end": 1660.0,
+"moves": 166,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100130,
+"score_24": 92.0,
+"score_end": 2116.0,
+"moves": 180,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100131,
+"score_24": 156.0,
+"score_end": 2732.0,
+"moves": 232,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100132,
+"score_24": 144.0,
+"score_end": 1352.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100133,
+"score_24": 144.0,
+"score_end": 3188.0,
+"moves": 266,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100134,
+"score_24": 116.0,
+"score_end": 2636.0,
+"moves": 224,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100135,
+"score_24": 160.0,
+"score_end": 656.0,
+"moves": 84,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100136,
+"score_24": 108.0,
+"score_end": 2300.0,
+"moves": 190,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100137,
+"score_24": 152.0,
+"score_end": 1332.0,
+"moves": 138,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100138,
+"score_24": 152.0,
+"score_end": 1344.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100139,
+"score_24": 156.0,
+"score_end": 1216.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100140,
+"score_24": 116.0,
+"score_end": 1024.0,
+"moves": 110,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100141,
+"score_24": 148.0,
+"score_end": 1540.0,
+"moves": 156,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100142,
+"score_24": 124.0,
+"score_end": 1384.0,
+"moves": 141,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100143,
+"score_24": 152.0,
+"score_end": 1584.0,
+"moves": 164,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100144,
+"score_24": 168.0,
+"score_end": 2060.0,
+"moves": 192,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100145,
+"score_24": 112.0,
+"score_end": 1312.0,
+"moves": 135,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100146,
+"score_24": 152.0,
+"score_end": 2572.0,
+"moves": 214,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100147,
+"score_24": 152.0,
+"score_end": 1580.0,
+"moves": 161,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100148,
+"score_24": 104.0,
+"score_end": 2020.0,
+"moves": 190,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100149,
+"score_24": 144.0,
+"score_end": 1748.0,
+"moves": 163,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100150,
+"score_24": 112.0,
+"score_end": 736.0,
+"moves": 96,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100151,
+"score_24": 156.0,
+"score_end": 2320.0,
+"moves": 195,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100152,
+"score_24": 112.0,
+"score_end": 1584.0,
+"moves": 154,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100153,
+"score_24": 156.0,
+"score_end": 2152.0,
+"moves": 202,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100154,
+"score_24": 156.0,
+"score_end": 1112.0,
+"moves": 119,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100155,
+"score_24": 104.0,
+"score_end": 1272.0,
+"moves": 134,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100156,
+"score_24": 168.0,
+"score_end": 3004.0,
+"moves": 246,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100157,
+"score_24": 152.0,
+"score_end": 2600.0,
+"moves": 220,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100158,
+"score_24": 148.0,
+"score_end": 1116.0,
+"moves": 118,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100159,
+"score_24": 136.0,
+"score_end": 2912.0,
+"moves": 240,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100160,
+"score_24": 152.0,
+"score_end": 1668.0,
+"moves": 162,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100161,
+"score_24": 116.0,
+"score_end": 1432.0,
+"moves": 147,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100162,
+"score_24": 156.0,
+"score_end": 2968.0,
+"moves": 247,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100163,
+"score_24": 144.0,
+"score_end": 1324.0,
+"moves": 138,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100164,
+"score_24": 100.0,
+"score_end": 2884.0,
+"moves": 237,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100165,
+"score_24": 108.0,
+"score_end": 2424.0,
+"moves": 200,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100166,
+"score_24": 152.0,
+"score_end": 2452.0,
+"moves": 210,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100167,
+"score_24": 116.0,
+"score_end": 644.0,
+"moves": 84,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100168,
+"score_24": 148.0,
+"score_end": 1600.0,
+"moves": 165,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100169,
+"score_24": 104.0,
+"score_end": 1148.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100170,
+"score_24": 148.0,
+"score_end": 2372.0,
+"moves": 203,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100171,
+"score_24": 112.0,
+"score_end": 1512.0,
+"moves": 151,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100172,
+"score_24": 96.0,
+"score_end": 968.0,
+"moves": 114,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100173,
+"score_24": 144.0,
+"score_end": 1432.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100174,
+"score_24": 172.0,
+"score_end": 1372.0,
+"moves": 138,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100175,
+"score_24": 152.0,
+"score_end": 2600.0,
+"moves": 220,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100176,
+"score_24": 112.0,
+"score_end": 1312.0,
+"moves": 135,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100177,
+"score_24": 148.0,
+"score_end": 1452.0,
+"moves": 149,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100178,
+"score_24": 116.0,
+"score_end": 1364.0,
+"moves": 142,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100179,
+"score_24": 116.0,
+"score_end": 2440.0,
+"moves": 208,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100180,
+"score_24": 148.0,
+"score_end": 1520.0,
+"moves": 154,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100181,
+"score_24": 116.0,
+"score_end": 1404.0,
+"moves": 141,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100182,
+"score_24": 148.0,
+"score_end": 2764.0,
+"moves": 224,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100183,
+"score_24": 168.0,
+"score_end": 1800.0,
+"moves": 171,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100184,
+"score_24": 156.0,
+"score_end": 1088.0,
+"moves": 121,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100185,
+"score_24": 144.0,
+"score_end": 1516.0,
+"moves": 153,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100186,
+"score_24": 156.0,
+"score_end": 1020.0,
+"moves": 121,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100187,
+"score_24": 112.0,
+"score_end": 1460.0,
+"moves": 153,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100188,
+"score_24": 116.0,
+"score_end": 2480.0,
+"moves": 212,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100189,
+"score_24": 144.0,
+"score_end": 1128.0,
+"moves": 120,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100190,
+"score_24": 152.0,
+"score_end": 1588.0,
+"moves": 160,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100191,
+"score_24": 116.0,
+"score_end": 2464.0,
+"moves": 212,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100192,
+"score_24": 152.0,
+"score_end": 1440.0,
+"moves": 150,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100193,
+"score_24": 156.0,
+"score_end": 1320.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100194,
+"score_24": 144.0,
+"score_end": 4844.0,
+"moves": 336,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100195,
+"score_24": 168.0,
+"score_end": 3032.0,
+"moves": 243,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100196,
+"score_24": 172.0,
+"score_end": 2604.0,
+"moves": 220,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100197,
+"score_24": 120.0,
+"score_end": 1604.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100198,
+"score_24": 148.0,
+"score_end": 2864.0,
+"moves": 233,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100199,
+"score_24": 96.0,
+"score_end": 1436.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100200,
+"score_24": 92.0,
+"score_end": 1264.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100201,
+"score_24": 88.0,
+"score_end": 1704.0,
+"moves": 171,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100202,
+"score_24": 168.0,
+"score_end": 1456.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100203,
+"score_24": 124.0,
+"score_end": 2620.0,
+"moves": 220,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100204,
+"score_24": 112.0,
+"score_end": 3064.0,
+"moves": 252,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100205,
+"score_24": 156.0,
+"score_end": 2316.0,
+"moves": 193,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100206,
+"score_24": 144.0,
+"score_end": 1548.0,
+"moves": 160,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100207,
+"score_24": 156.0,
+"score_end": 2072.0,
+"moves": 195,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100208,
+"score_24": 172.0,
+"score_end": 1384.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100209,
+"score_24": 120.0,
+"score_end": 1304.0,
+"moves": 135,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100210,
+"score_24": 172.0,
+"score_end": 3740.0,
+"moves": 297,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100211,
+"score_24": 156.0,
+"score_end": 644.0,
+"moves": 89,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100212,
+"score_24": 156.0,
+"score_end": 624.0,
+"moves": 85,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100213,
+"score_24": 92.0,
+"score_end": 2672.0,
+"moves": 218,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100214,
+"score_24": 152.0,
+"score_end": 2844.0,
+"moves": 234,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100215,
+"score_24": 156.0,
+"score_end": 716.0,
+"moves": 96,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100216,
+"score_24": 168.0,
+"score_end": 1720.0,
+"moves": 171,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100217,
+"score_24": 156.0,
+"score_end": 3156.0,
+"moves": 258,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100218,
+"score_24": 120.0,
+"score_end": 2312.0,
+"moves": 193,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100219,
+"score_24": 116.0,
+"score_end": 1376.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100220,
+"score_24": 108.0,
+"score_end": 888.0,
+"moves": 108,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100221,
+"score_24": 136.0,
+"score_end": 2812.0,
+"moves": 229,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100222,
+"score_24": 172.0,
+"score_end": 2480.0,
+"moves": 213,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100223,
+"score_24": 108.0,
+"score_end": 5088.0,
+"moves": 346,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100224,
+"score_24": 156.0,
+"score_end": 1076.0,
+"moves": 118,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100225,
+"score_24": 156.0,
+"score_end": 2656.0,
+"moves": 225,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100226,
+"score_24": 96.0,
+"score_end": 1024.0,
+"moves": 110,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100227,
+"score_24": 144.0,
+"score_end": 500.0,
+"moves": 71,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100228,
+"score_24": 148.0,
+"score_end": 2300.0,
+"moves": 190,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100229,
+"score_24": 152.0,
+"score_end": 2900.0,
+"moves": 229,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100230,
+"score_24": 96.0,
+"score_end": 1280.0,
+"moves": 136,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100231,
+"score_24": 116.0,
+"score_end": 2396.0,
+"moves": 208,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100232,
+"score_24": 156.0,
+"score_end": 2456.0,
+"moves": 211,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100233,
+"score_24": 112.0,
+"score_end": 1420.0,
+"moves": 147,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100234,
+"score_24": 144.0,
+"score_end": 2752.0,
+"moves": 219,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100235,
+"score_24": 96.0,
+"score_end": 1428.0,
+"moves": 146,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100236,
+"score_24": 148.0,
+"score_end": 2996.0,
+"moves": 246,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100237,
+"score_24": 116.0,
+"score_end": 1476.0,
+"moves": 158,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100238,
+"score_24": 96.0,
+"score_end": 2212.0,
+"moves": 181,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100239,
+"score_24": 152.0,
+"score_end": 2940.0,
+"moves": 248,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100240,
+"score_24": 148.0,
+"score_end": 3160.0,
+"moves": 266,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100241,
+"score_24": 120.0,
+"score_end": 2108.0,
+"moves": 180,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100242,
+"score_24": 116.0,
+"score_end": 2468.0,
+"moves": 207,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100243,
+"score_24": 116.0,
+"score_end": 1088.0,
+"moves": 118,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100244,
+"score_24": 156.0,
+"score_end": 1056.0,
+"moves": 111,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100245,
+"score_24": 124.0,
+"score_end": 3192.0,
+"moves": 263,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100246,
+"score_24": 168.0,
+"score_end": 1312.0,
+"moves": 134,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100247,
+"score_24": 120.0,
+"score_end": 3000.0,
+"moves": 241,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100248,
+"score_24": 108.0,
+"score_end": 1548.0,
+"moves": 151,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100249,
+"score_24": 140.0,
+"score_end": 1420.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100250,
+"score_24": 152.0,
+"score_end": 1408.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100251,
+"score_24": 120.0,
+"score_end": 1528.0,
+"moves": 156,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100252,
+"score_24": 116.0,
+"score_end": 2472.0,
+"moves": 211,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100253,
+"score_24": 112.0,
+"score_end": 1332.0,
+"moves": 135,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100254,
+"score_24": 148.0,
+"score_end": 2456.0,
+"moves": 207,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100255,
+"score_24": 156.0,
+"score_end": 580.0,
+"moves": 80,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100256,
+"score_24": 148.0,
+"score_end": 5116.0,
+"moves": 349,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100257,
+"score_24": 104.0,
+"score_end": 2580.0,
+"moves": 225,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100258,
+"score_24": 116.0,
+"score_end": 2752.0,
+"moves": 221,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100259,
+"score_24": 144.0,
+"score_end": 2772.0,
+"moves": 223,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100260,
+"score_24": 148.0,
+"score_end": 1544.0,
+"moves": 163,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100261,
+"score_24": 112.0,
+"score_end": 1436.0,
+"moves": 149,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100262,
+"score_24": 116.0,
+"score_end": 2416.0,
+"moves": 203,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100263,
+"score_24": 148.0,
+"score_end": 1348.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100264,
+"score_24": 116.0,
+"score_end": 1668.0,
+"moves": 170,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100265,
+"score_24": 148.0,
+"score_end": 740.0,
+"moves": 95,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100266,
+"score_24": 140.0,
+"score_end": 932.0,
+"moves": 114,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100267,
+"score_24": 96.0,
+"score_end": 1456.0,
+"moves": 150,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100268,
+"score_24": 144.0,
+"score_end": 2564.0,
+"moves": 217,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100269,
+"score_24": 128.0,
+"score_end": 2220.0,
+"moves": 182,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100270,
+"score_24": 152.0,
+"score_end": 892.0,
+"moves": 109,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100271,
+"score_24": 156.0,
+"score_end": 2560.0,
+"moves": 211,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100272,
+"score_24": 148.0,
+"score_end": 4784.0,
+"moves": 323,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100273,
+"score_24": 168.0,
+"score_end": 1456.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100274,
+"score_24": 108.0,
+"score_end": 1400.0,
+"moves": 146,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100275,
+"score_24": 156.0,
+"score_end": 1332.0,
+"moves": 136,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100276,
+"score_24": 116.0,
+"score_end": 2824.0,
+"moves": 231,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100277,
+"score_24": 96.0,
+"score_end": 1412.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100278,
+"score_24": 148.0,
+"score_end": 1552.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100279,
+"score_24": 148.0,
+"score_end": 5332.0,
+"moves": 366,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100280,
+"score_24": 96.0,
+"score_end": 996.0,
+"moves": 118,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100281,
+"score_24": 116.0,
+"score_end": 2460.0,
+"moves": 207,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100282,
+"score_24": 120.0,
+"score_end": 1152.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100283,
+"score_24": 116.0,
+"score_end": 2948.0,
+"moves": 243,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100284,
+"score_24": 108.0,
+"score_end": 3256.0,
+"moves": 267,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100285,
+"score_24": 156.0,
+"score_end": 984.0,
+"moves": 102,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100286,
+"score_24": 116.0,
+"score_end": 1656.0,
+"moves": 171,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100287,
+"score_24": 116.0,
+"score_end": 1508.0,
+"moves": 160,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100288,
+"score_24": 116.0,
+"score_end": 1308.0,
+"moves": 134,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100289,
+"score_24": 152.0,
+"score_end": 1432.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100290,
+"score_24": 164.0,
+"score_end": 3268.0,
+"moves": 269,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100291,
+"score_24": 116.0,
+"score_end": 3168.0,
+"moves": 264,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100292,
+"score_24": 148.0,
+"score_end": 2348.0,
+"moves": 197,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100293,
+"score_24": 88.0,
+"score_end": 2324.0,
+"moves": 195,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100294,
+"score_24": 148.0,
+"score_end": 1320.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100295,
+"score_24": 108.0,
+"score_end": 3176.0,
+"moves": 268,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100296,
+"score_24": 148.0,
+"score_end": 804.0,
+"moves": 102,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100297,
+"score_24": 112.0,
+"score_end": 2928.0,
+"moves": 244,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100298,
+"score_24": 152.0,
+"score_end": 1400.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100299,
+"score_24": 148.0,
+"score_end": 2360.0,
+"moves": 203,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100300,
+"score_24": 148.0,
+"score_end": 1784.0,
+"moves": 164,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100301,
+"score_24": 120.0,
+"score_end": 1440.0,
+"moves": 149,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100302,
+"score_24": 148.0,
+"score_end": 1632.0,
+"moves": 166,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100303,
+"score_24": 148.0,
+"score_end": 3208.0,
+"moves": 265,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100304,
+"score_24": 116.0,
+"score_end": 5048.0,
+"moves": 347,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100305,
+"score_24": 112.0,
+"score_end": 1156.0,
+"moves": 126,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100306,
+"score_24": 108.0,
+"score_end": 3096.0,
+"moves": 261,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100307,
+"score_24": 148.0,
+"score_end": 3172.0,
+"moves": 262,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100308,
+"score_24": 172.0,
+"score_end": 3436.0,
+"moves": 283,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100309,
+"score_24": 116.0,
+"score_end": 1248.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100310,
+"score_24": 168.0,
+"score_end": 1504.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100311,
+"score_24": 144.0,
+"score_end": 1508.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100312,
+"score_24": 172.0,
+"score_end": 2992.0,
+"moves": 242,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100313,
+"score_24": 104.0,
+"score_end": 1680.0,
+"moves": 172,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100314,
+"score_24": 152.0,
+"score_end": 2384.0,
+"moves": 195,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100315,
+"score_24": 144.0,
+"score_end": 1388.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100316,
+"score_24": 112.0,
+"score_end": 2164.0,
+"moves": 183,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100317,
+"score_24": 156.0,
+"score_end": 1304.0,
+"moves": 133,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100318,
+"score_24": 144.0,
+"score_end": 1496.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100319,
+"score_24": 168.0,
+"score_end": 1256.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100320,
+"score_24": 148.0,
+"score_end": 4048.0,
+"moves": 305,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100321,
+"score_24": 116.0,
+"score_end": 1348.0,
+"moves": 140,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100322,
+"score_24": 148.0,
+"score_end": 2060.0,
+"moves": 188,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100323,
+"score_24": 96.0,
+"score_end": 2672.0,
+"moves": 214,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100324,
+"score_24": 88.0,
+"score_end": 1456.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100325,
+"score_24": 116.0,
+"score_end": 1148.0,
+"moves": 125,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100326,
+"score_24": 120.0,
+"score_end": 728.0,
+"moves": 96,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100327,
+"score_24": 148.0,
+"score_end": 3044.0,
+"moves": 248,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100328,
+"score_24": 104.0,
+"score_end": 2240.0,
+"moves": 194,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100329,
+"score_24": 152.0,
+"score_end": 3272.0,
+"moves": 270,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100330,
+"score_24": 104.0,
+"score_end": 1380.0,
+"moves": 146,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100331,
+"score_24": 144.0,
+"score_end": 2912.0,
+"moves": 246,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100332,
+"score_24": 148.0,
+"score_end": 1632.0,
+"moves": 166,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100333,
+"score_24": 120.0,
+"score_end": 1336.0,
+"moves": 139,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100334,
+"score_24": 156.0,
+"score_end": 2292.0,
+"moves": 188,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100335,
+"score_24": 156.0,
+"score_end": 1480.0,
+"moves": 154,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100336,
+"score_24": 156.0,
+"score_end": 2436.0,
+"moves": 212,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100337,
+"score_24": 144.0,
+"score_end": 1560.0,
+"moves": 162,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100338,
+"score_24": 116.0,
+"score_end": 1432.0,
+"moves": 148,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100339,
+"score_24": 152.0,
+"score_end": 3160.0,
+"moves": 258,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100340,
+"score_24": 144.0,
+"score_end": 5388.0,
+"moves": 379,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100341,
+"score_24": 148.0,
+"score_end": 1464.0,
+"moves": 144,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100342,
+"score_24": 172.0,
+"score_end": 1360.0,
+"moves": 141,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100343,
+"score_24": 152.0,
+"score_end": 3040.0,
+"moves": 253,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100344,
+"score_24": 148.0,
+"score_end": 716.0,
+"moves": 97,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100345,
+"score_24": 140.0,
+"score_end": 1372.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100346,
+"score_24": 144.0,
+"score_end": 2964.0,
+"moves": 238,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100347,
+"score_24": 172.0,
+"score_end": 1504.0,
+"moves": 153,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100348,
+"score_24": 168.0,
+"score_end": 1288.0,
+"moves": 130,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100349,
+"score_24": 112.0,
+"score_end": 2404.0,
+"moves": 202,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100350,
+"score_24": 120.0,
+"score_end": 2460.0,
+"moves": 211,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100351,
+"score_24": 148.0,
+"score_end": 3304.0,
+"moves": 269,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100352,
+"score_24": 120.0,
+"score_end": 1544.0,
+"moves": 152,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100353,
+"score_24": 172.0,
+"score_end": 2780.0,
+"moves": 224,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100354,
+"score_24": 144.0,
+"score_end": 2472.0,
+"moves": 214,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100355,
+"score_24": 144.0,
+"score_end": 1012.0,
+"moves": 108,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100356,
+"score_24": 148.0,
+"score_end": 2596.0,
+"moves": 219,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100357,
+"score_24": 152.0,
+"score_end": 5264.0,
+"moves": 358,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100358,
+"score_24": 116.0,
+"score_end": 1312.0,
+"moves": 134,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100359,
+"score_24": 152.0,
+"score_end": 1328.0,
+"moves": 137,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100360,
+"score_24": 144.0,
+"score_end": 1984.0,
+"moves": 160,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100361,
+"score_24": 168.0,
+"score_end": 596.0,
+"moves": 83,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100362,
+"score_24": 112.0,
+"score_end": 1624.0,
+"moves": 163,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100363,
+"score_24": 148.0,
+"score_end": 2808.0,
+"moves": 230,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100364,
+"score_24": 148.0,
+"score_end": 560.0,
+"moves": 76,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100365,
+"score_24": 116.0,
+"score_end": 5972.0,
+"moves": 392,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100366,
+"score_24": 168.0,
+"score_end": 4864.0,
+"moves": 335,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100367,
+"score_24": 152.0,
+"score_end": 1184.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100368,
+"score_24": 152.0,
+"score_end": 2336.0,
+"moves": 198,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100369,
+"score_24": 148.0,
+"score_end": 2832.0,
+"moves": 230,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100370,
+"score_24": 120.0,
+"score_end": 1624.0,
+"moves": 163,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100371,
+"score_24": 144.0,
+"score_end": 1480.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100372,
+"score_24": 148.0,
+"score_end": 1136.0,
+"moves": 122,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100373,
+"score_24": 164.0,
+"score_end": 2432.0,
+"moves": 205,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100374,
+"score_24": 100.0,
+"score_end": 2224.0,
+"moves": 189,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100375,
+"score_24": 156.0,
+"score_end": 1404.0,
+"moves": 145,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100376,
+"score_24": 144.0,
+"score_end": 1400.0,
+"moves": 143,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100377,
+"score_24": 156.0,
+"score_end": 1220.0,
+"moves": 128,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100378,
+"score_24": 116.0,
+"score_end": 1260.0,
+"moves": 132,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100379,
+"score_24": 148.0,
+"score_end": 1684.0,
+"moves": 159,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100380,
+"score_24": 148.0,
+"score_end": 1112.0,
+"moves": 123,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100381,
+"score_24": 148.0,
+"score_end": 2404.0,
+"moves": 198,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100382,
+"score_24": 152.0,
+"score_end": 580.0,
+"moves": 79,
+"merge_share": 1.0
+},
+{
+"player": "biggest merge",
+"seed": 100383,
+"score_24": 108.0,
+"score_end": 2948.0,
+"moves": 239,
+"merge_share": 1.0
+},
+{
+"player": "looks two moves ahead",
+"seed": 100000,
+"score_24": 160.0,
+"score_end": 16512.0,
+"moves": 991,
+"merge_share": 0.9333333333333333
+},
+{
+"player": "looks two moves ahead",
+"seed": 100001,
+"score_24": 176.0,
+"score_end": 18548.0,
+"moves": 1079,
+"merge_share": 0.7368421052631579
+},
+{
+"player": "looks two moves ahead",
+"seed": 100002,
+"score_24": 148.0,
+"score_end": 8672.0,
+"moves": 602,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100003,
+"score_24": 156.0,
+"score_end": 21848.0,
+"moves": 1047,
+"merge_share": 0.9444444444444444
+},
+{
+"player": "looks two moves ahead",
+"seed": 100004,
+"score_24": 148.0,
+"score_end": 20712.0,
+"moves": 1007,
+"merge_share": 0.9285714285714286
+},
+{
+"player": "looks two moves ahead",
+"seed": 100005,
+"score_24": 168.0,
+"score_end": 20500.0,
+"moves": 982,
+"merge_share": 0.7894736842105263
+},
+{
+"player": "looks two moves ahead",
+"seed": 100006,
+"score_24": 160.0,
+"score_end": 12456.0,
+"moves": 741,
+"merge_share": 0.9285714285714286
+},
+{
+"player": "looks two moves ahead",
+"seed": 100007,
+"score_24": 168.0,
+"score_end": 20464.0,
+"moves": 973,
+"merge_share": 0.8333333333333334
+},
+{
+"player": "looks two moves ahead",
+"seed": 100008,
+"score_24": 128.0,
+"score_end": 10476.0,
+"moves": 612,
+"merge_share": 0.6875
+},
+{
+"player": "looks two moves ahead",
+"seed": 100009,
+"score_24": 148.0,
+"score_end": 21960.0,
+"moves": 1073,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100010,
+"score_24": 152.0,
+"score_end": 15748.0,
+"moves": 930,
+"merge_share": 0.8666666666666667
+},
+{
+"player": "looks two moves ahead",
+"seed": 100011,
+"score_24": 168.0,
+"score_end": 20716.0,
+"moves": 997,
+"merge_share": 0.9230769230769231
+},
+{
+"player": "looks two moves ahead",
+"seed": 100012,
+"score_24": 156.0,
+"score_end": 17260.0,
+"moves": 1018,
+"merge_share": 0.9375
+},
+{
+"player": "looks two moves ahead",
+"seed": 100013,
+"score_24": 160.0,
+"score_end": 6924.0,
+"moves": 470,
+"merge_share": 0.8235294117647058
+},
+{
+"player": "looks two moves ahead",
+"seed": 100014,
+"score_24": 168.0,
+"score_end": 22676.0,
+"moves": 1141,
+"merge_share": 0.9285714285714286
+},
+{
+"player": "looks two moves ahead",
+"seed": 100015,
+"score_24": 152.0,
+"score_end": 17160.0,
+"moves": 1037,
+"merge_share": 0.8235294117647058
+},
+{
+"player": "looks two moves ahead",
+"seed": 100016,
+"score_24": 160.0,
+"score_end": 12296.0,
+"moves": 729,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100017,
+"score_24": 152.0,
+"score_end": 20516.0,
+"moves": 988,
+"merge_share": 0.9411764705882353
+},
+{
+"player": "looks two moves ahead",
+"seed": 100018,
+"score_24": 148.0,
+"score_end": 9628.0,
+"moves": 658,
+"merge_share": 0.7777777777777778
+},
+{
+"player": "looks two moves ahead",
+"seed": 100019,
+"score_24": 168.0,
+"score_end": 14384.0,
+"moves": 841,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "looks two moves ahead",
+"seed": 100020,
+"score_24": 152.0,
+"score_end": 7920.0,
+"moves": 544,
+"merge_share": 0.6923076923076923
+},
+{
+"player": "looks two moves ahead",
+"seed": 100021,
+"score_24": 156.0,
+"score_end": 20200.0,
+"moves": 954,
+"merge_share": 0.875
+},
+{
+"player": "looks two moves ahead",
+"seed": 100022,
+"score_24": 156.0,
+"score_end": 11412.0,
+"moves": 672,
+"merge_share": 0.8
+},
+{
+"player": "looks two moves ahead",
+"seed": 100023,
+"score_24": 168.0,
+"score_end": 16980.0,
+"moves": 1007,
+"merge_share": 0.7368421052631579
+},
+{
+"player": "looks two moves ahead",
+"seed": 100024,
+"score_24": 152.0,
+"score_end": 16560.0,
+"moves": 981,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100025,
+"score_24": 172.0,
+"score_end": 14288.0,
+"moves": 878,
+"merge_share": 0.7894736842105263
+},
+{
+"player": "looks two moves ahead",
+"seed": 100026,
+"score_24": 156.0,
+"score_end": 11956.0,
+"moves": 708,
+"merge_share": 0.8666666666666667
+},
+{
+"player": "looks two moves ahead",
+"seed": 100027,
+"score_24": 168.0,
+"score_end": 7220.0,
+"moves": 500,
+"merge_share": 0.7777777777777778
+},
+{
+"player": "looks two moves ahead",
+"seed": 100028,
+"score_24": 156.0,
+"score_end": 6624.0,
+"moves": 451,
+"merge_share": 0.9230769230769231
+},
+{
+"player": "looks two moves ahead",
+"seed": 100029,
+"score_24": 156.0,
+"score_end": 8924.0,
+"moves": 610,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "looks two moves ahead",
+"seed": 100030,
+"score_24": 168.0,
+"score_end": 18448.0,
+"moves": 1071,
+"merge_share": 1.0
+},
+{
+"player": "looks two moves ahead",
+"seed": 100031,
+"score_24": 156.0,
+"score_end": 20736.0,
+"moves": 1008,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "looks two moves ahead",
+"seed": 100032,
+"score_24": 156.0,
+"score_end": 8148.0,
+"moves": 549,
+"merge_share": 0.9230769230769231
+},
+{
+"player": "looks two moves ahead",
+"seed": 100033,
+"score_24": 148.0,
+"score_end": 13952.0,
+"moves": 843,
+"merge_share": 0.875
+},
+{
+"player": "looks two moves ahead",
+"seed": 100034,
+"score_24": 148.0,
+"score_end": 12220.0,
+"moves": 730,
+"merge_share": 0.875
+},
+{
+"player": "looks two moves ahead",
+"seed": 100035,
+"score_24": 116.0,
+"score_end": 17108.0,
+"moves": 1022,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "looks two moves ahead",
+"seed": 100036,
+"score_24": 172.0,
+"score_end": 16828.0,
+"moves": 1017,
+"merge_share": 0.8461538461538461
+},
+{
+"player": "looks two moves ahead",
+"seed": 100037,
+"score_24": 172.0,
+"score_end": 20552.0,
+"moves": 991,
+"merge_share": 0.7777777777777778
+},
+{
+"player": "looks two moves ahead",
+"seed": 100038,
+"score_24": 164.0,
+"score_end": 16924.0,
+"moves": 999,
+"merge_share": 0.8235294117647058
+},
+{
+"player": "looks two moves ahead",
+"seed": 100039,
+"score_24": 160.0,
+"score_end": 12364.0,
+"moves": 745,
+"merge_share": 0.6842105263157895
+},
+{
+"player": "looks two moves ahead",
+"seed": 100040,
+"score_24": 152.0,
+"score_end": 15040.0,
+"moves": 861,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "looks two moves ahead",
+"seed": 100041,
+"score_24": 156.0,
+"score_end": 7512.0,
+"moves": 528,
+"merge_share": 1.0
+},
+{
+"player": "looks two moves ahead",
+"seed": 100042,
+"score_24": 172.0,
+"score_end": 21960.0,
+"moves": 1070,
+"merge_share": 0.7777777777777778
+},
+{
+"player": "looks two moves ahead",
+"seed": 100043,
+"score_24": 172.0,
+"score_end": 21896.0,
+"moves": 1060,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100044,
+"score_24": 116.0,
+"score_end": 16268.0,
+"moves": 969,
+"merge_share": 0.8
+},
+{
+"player": "looks two moves ahead",
+"seed": 100045,
+"score_24": 160.0,
+"score_end": 20576.0,
+"moves": 987,
+"merge_share": 0.7647058823529411
+},
+{
+"player": "looks two moves ahead",
+"seed": 100046,
+"score_24": 164.0,
+"score_end": 17344.0,
+"moves": 1019,
+"merge_share": 0.8571428571428571
+},
+{
+"player": "looks two moves ahead",
+"seed": 100047,
+"score_24": 168.0,
+"score_end": 21916.0,
+"moves": 1067,
+"merge_share": 1.0
+},
+{
+"player": "looks two moves ahead",
+"seed": 100048,
+"score_24": 152.0,
+"score_end": 16300.0,
+"moves": 973,
+"merge_share": 1.0
+},
+{
+"player": "looks two moves ahead",
+"seed": 100049,
+"score_24": 172.0,
+"score_end": 20380.0,
+"moves": 982,
+"merge_share": 0.8
+},
+{
+"player": "looks two moves ahead",
+"seed": 100050,
+"score_24": 156.0,
+"score_end": 20224.0,
+"moves": 947,
+"merge_share": 0.6470588235294118
+},
+{
+"player": "looks two moves ahead",
+"seed": 100051,
+"score_24": 168.0,
+"score_end": 20268.0,
+"moves": 959,
+"merge_share": 0.8235294117647058
+},
+{
+"player": "looks two moves ahead",
+"seed": 100052,
+"score_24": 156.0,
+"score_end": 18144.0,
+"moves": 1090,
+"merge_share": 0.8461538461538461
+},
+{
+"player": "looks two moves ahead",
+"seed": 100053,
+"score_24": 176.0,
+"score_end": 20456.0,
+"moves": 982,
+"merge_share": 0.7222222222222222
+},
+{
+"player": "looks two moves ahead",
+"seed": 100054,
+"score_24": 176.0,
+"score_end": 20200.0,
+"moves": 952,
+"merge_share": 0.8333333333333334
+},
+{
+"player": "looks two moves ahead",
+"seed": 100055,
+"score_24": 160.0,
+"score_end": 16280.0,
+"moves": 950,
+"merge_share": 0.7058823529411765
+},
+{
+"player": "looks two moves ahead",
+"seed": 100056,
+"score_24": 140.0,
+"score_end": 16060.0,
+"moves": 943,
+"merge_share": 0.5263157894736842
+},
+{
+"player": "looks two moves ahead",
+"seed": 100057,
+"score_24": 144.0,
+"score_end": 20288.0,
+"moves": 975,
+"merge_share": 0.9090909090909091
+},
+{
+"player": "looks two moves ahead",
+"seed": 100058,
+"score_24": 152.0,
+"score_end": 16632.0,
+"moves": 999,
+"merge_share": 0.9333333333333333
+},
+{
+"player": "looks two moves ahead",
+"seed": 100059,
+"score_24": 152.0,
+"score_end": 20212.0,
+"moves": 956,
+"merge_share": 0.7692307692307693
+},
+{
+"player": "looks two moves ahead",
+"seed": 100060,
+"score_24": 172.0,
+"score_end": 14284.0,
+"moves": 877,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100061,
+"score_24": 156.0,
+"score_end": 16588.0,
+"moves": 993,
+"merge_share": 0.8125
+},
+{
+"player": "looks two moves ahead",
+"seed": 100062,
+"score_24": 120.0,
+"score_end": 8804.0,
+"moves": 598,
+"merge_share": 0.5294117647058824
+},
+{
+"player": "looks two moves ahead",
+"seed": 100063,
+"score_24": 148.0,
+"score_end": 21156.0,
+"moves": 1052,
+"merge_share": 0.8125
+}
+]

@@ -76,3 +76,27 @@ better programs or by writing shorter answers.
 **Decision.** Run both again at 2,048 and 6,144 tokens, and later at 16,384, with the [rule written first](../results/recheck_forecast.md).
 
 **Cost.** A larger turn limit also needs a larger episode limit, so the runs differ in both. One training run can't show how often this happens.
+
+## 5. Test the method on two more recipes, without copying them
+
+**Accepted, 31 December 2026, before any paid run.**
+
+**Context.** One result on one recipe could be luck. Goaly's Recipe Hub has two more: [`openenv-2048`](https://looper.goaly.ai/recipes/goaly/openenv-2048)
+teaches Qwen3.5-4B to play 2048 with GRPO, and [`translation-sft`](https://looper.goaly.ai/recipes/goaly/translation-sft) shows supervised training on five
+sentence pairs. Both are examples to start from. I wanted to know whether the checks that caught the token-limit effect find anything there.
+
+**Considered**
+
+| Option | For | Against |
+|---|---|---|
+| Run both as published and report their scores | Simple | Two more scores, with the same doubt about what they mean |
+| Run Health RL as well | Goaly's main case study | Its judges are billed by other providers, about $60 to $90 for one 500-conversation check |
+| Reuse the coding LoRA for both tasks | No training to pay for | It was trained on another task, and the 2048 recipe defaults to a smaller model |
+| Keep each recipe's settings and change what the score is measured on | Asks the question that mattered last time | More evaluation than training |
+
+**Decision.** The last one. For 2048, score whole games as well as the recipe's 24 moves, next to simple players. For translation, train on 5 and on 4,096 pairs and
+score everyday sentences and news. The coding LoRA is tested on both, as a check for side effects. [The forecasts](../results/transfer/forecast.md) were
+committed first.
+
+**Cost.** 40 of the 2048 recipe's 200 steps, so a flat result would say little about the full run. The recipes carry no licence, so this repo imports a clone of
+the game and includes none of its code.
