@@ -1,27 +1,55 @@
 # looper-step-trace
 
-A Code RL run on Goaly's Looper, traced to show what each training step waits for, what it costs, and whether its result can
-be believed. It builds on the Looper cookbook's `code_rl` recipe: GRPO with LoRA on Qwen3.5-9B, DeepCoder problems, Docker sandboxes.
+A coding agent trained on Goaly's Looper, with every step traced to answer two questions: what is a step waiting for, and
+can the result be believed?
 
-## What I found
+It builds on the Looper cookbook's `code_rl` recipe: GRPO with LoRA on Qwen3.5-9B, DeepCoder problems, Docker sandboxes. The
+main run is 20 steps and 1,256 attempts.
 
-1. **Half of each step is idle.** Sampling and training take turns: 58% and 42% of a step after the first. Letting
-   the next batch sample while the last one trains made steps **1.78 times faster**, 53 s to 30 s, in a four-arm test with the
-   forecast (1.6) committed first. Whether the model learns as well that way is not tested. ([overlap test](results/overlap.md))
-2. **The benchmark gain is mostly about limits.** After 20 steps LiveCodeBench went from 84 to 111 of 279. Given more room, the
-   lead goes away: +11.5 points at 2,048 tokens, +3.2 at 6,144, -2.5 at 16,384. There is no evidence of better programming.
-   ([the run and its checks](results/long_run/README.md))
-3. **The coding agent stopped testing its code.** Attempts that called its tool fell from 53% to 1%. With the recipe's two-turn
-   limit, attempts that ran out of turns were right 3 times in 87. ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
-4. **Temperature 0 does not repeat** on the hosted sampler: 5 of 16 prompts gave the same reply twice.
-   ([raw replies](results/repeat.json))
+## Steps ran 1.78 times faster when sampling overlapped training
 
-Finding 2 is a known effect, reported in November 2026 as [Budget Internalization](https://arxiv.org/abs/2611.26172). This is one
-small case of it. Each forecast and rule was committed before its run, and the misses are kept in
-[the experiment log](docs/experiments.md).
+The recipe samples a batch, then trains on it. In the 20-step run, finishing the attempts took 58% of a step and training 42%,
+one after the other. Letting the next batch sample while the last one trains:
 
+| Mean of steps 3 to 7, two runs each | In turns (the recipe) | Overlapped |
+|---|---|---|
+| Seconds a step | 53.1 | 29.8 |
+| Trainer waiting for attempts | 30.2 s | 4.0 s |
+| Training and publishing weights | 22.9 s | 25.8 s |
+| Problems with mixed scores, which GRPO learns from (all 7 steps) | 98 of 112 | 98 of 112 |
 
-*Step 2 of the two-step trial. The step cannot train until the bottom row is done.*
+The overlapped loop is Looper's own `train_rl_async` with a policy lag of 1. What is mine is the measurement, the
+forecast and the test. Replaying the long run's traces said 1.9 times; I expected less, and committed 1.6 (1.3 to 1.9) before running. Counting the slow first step, a whole 7-step run was
+1.47 times faster. Whether the model learns as well this way is not tested. ([overlap test](results/overlap.md))
+
+## The benchmark gain was mostly at the recipe's token limit
+
+After 20 steps LiveCodeBench went from 84 to 111 of 279. That was far above my forecast, so I ran both models again at three limits:
+
+| Token limit | Base | Trained | Difference in points (95% interval) |
+|---|---|---|---|
+| 2,048 (the recipe's) | 79 | 111 | +11.5 (6.8 to 16.5) |
+| 6,144 | 107 | 116 | +3.2 (-2.2 to 8.2) |
+| 16,384 | 121 | 114 | -2.5 (-7.9 to 2.9) |
+
+These are fresh answers, and the sampler does not repeat itself, which is why the base model has 79 here and 84 in the run. Of
+the 41 problems the trained model gained at 2,048, the base model had been cut off on 29. The model learned to finish inside the
+limit; I have no evidence that it programs better. This effect was published in November 2026 as
+[Budget Internalization](https://arxiv.org/abs/2611.26172), and this is one small case of it. ([the run and its checks](results/long_run/README.md))
+
+## Two smaller findings
+
+- **The agent stopped testing its code.** Attempts that called the recipe's testing tool fell from 53% to 1%, and the score didn't show it.
+  The two-turn limit is a suspect, not a proven cause. ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
+- **Temperature 0 did not repeat.** 5 of 16 prompts gave the same tokens twice. ([comparison](results/repeat.json))
+
+## Limits
+
+- One training run and one seed. The speed test is two runs a side.
+- Every time is measured from the client. It can't show whether Looper's GPUs were busy, or tell queueing from decoding.
+- Nothing here touches GPU kernels, the serving engine or multi-node training. Those are behind Looper's API.
+
+Forecasts and rules were committed before the runs they are about, and the misses are kept in the [experiment log](docs/experiments.md).
 
 ## Run it
 
@@ -43,20 +71,10 @@ downloads the problems, including LiveCodeBench's 2.4 GB of tests.
 
 ## What it adds to the recipe
 
-- **A trace of every attempt,** and `step_trace.waits`, which turns a run's traces into the split above.
-- **A check on the gain:** 279 held-out problems before and after, a leak check, a paired interval, and `lab.recheck` at other limits.
-- **A guard on the reward.** A busy machine can fail a right answer. A known program runs beside the graders, and if it slows too
-  much, answers that scored 0 are graded again. It never had to act in the training runs.
+- **A trace of every attempt,** and `step_trace.waits`, which says what each step waited for.
+- **Checks on a gain:** a leak check, a paired interval, and `lab.recheck` at other limits.
 - **A fix for `from __future__`,** which the recipe's grader would fail even in a right program.
 - **A token budget and `--resume`.**
-- **512 connections instead of the SDK's 100.** This matters only past 100 requests in flight, which these training runs never reached.
-- **Tool sandboxes that start on first use.** No measurable gain so far.
-
-## Limits
-
-- One training run and one seed. Everything is seen from the client: Looper's SDK returns no server timings for a request, so queueing and
-  decoding can't be told apart.
-- Nothing here touches GPU kernels, the serving engine or multi-node training. Those are behind Looper's API.
 
 ## Files
 

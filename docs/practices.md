@@ -23,7 +23,7 @@ Little's law.
 |---|---|
 | Prompt caching (ch. 9) | Measured: shared prefixes are cached and billed at a fifth of the price |
 | Ask for n answers in one request | Measured: an eighth of the prompt tokens; 2x faster with 512-token answers, 1.25x with 2,048. **Not yet in the recipe** |
-| Size the client's connection pool to its concurrency | Matters past 100 requests in flight, which the training run never reached. A-B-B-A at 12 arrivals a second: acceptance p95 13 to 16 s on the SDK's pool, 2.3 to 3.7 s on 512 (`results/steady_pool.md`) |
+| Size the client's connection pool to its concurrency | Matters past 100 requests in flight. The 20-step run peaked at 64; an overlapped run sends 128. A-B-B-A at 12 arrivals a second: acceptance p95 13.0 and 16.5 s on the SDK's pool, 2.3 and 3.7 s on 512 (`results/steady_pool.md`) |
 | Hedge slow requests (*The Tail at Scale*) | **Not used:** it pays for duplicate generation; one 60 s stall in all runs |
 | Quantization, distillation, speculative decoding, batching, parallelism (ch. 9) | **The provider's side.** A hosted sampler gives no control over them |
 
@@ -52,4 +52,5 @@ steps will not show which loss is better; they can show whether the trace moves 
 - Write the forecast and the rule for a surprising result before the run, and commit them.
 - Repeat one measurement. The hosted sampler does not repeat at temperature 0.
 - Look at what the model does, not only its score. Tool use fell from 53% to 1% of attempts and no score showed it.
+- Compare all the attempts before naming a cause. Leaving out the cut-off ones made the tool look bad when it was ahead.
 - Search for the finding before writing it up. The shorter-answers effect had been published a month earlier.

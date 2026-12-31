@@ -17,7 +17,8 @@ Tokens a second rose from about 6,800 to 8,300 (23%). Median acceptance time did
 accepts at once, the same arrivals waited 16 s at p95 with 100 connections and 20 kept alive, 30 s with 100 and 100, and
 about 0.02 s with 512, whichever number was kept alive. The limit is the cause.
 
-**When it matters:** only past 100 requests in flight. The 20-step run peaked at 64, so it gained nothing from this. With the
+**When it matters:** only past 100 requests in flight. The 20-step run peaked at 64, so it gained nothing from this. The
+overlapped arms sent 128 at once, already with 512 connections, so what the default would have cost them is not known. With the
 recipe's own 128 attempts sent at once, the local test finished in 41 s with 100 connections and 36 s with 512, one run each,
 and it has not been measured on Looper.
 

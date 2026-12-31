@@ -1,13 +1,13 @@
 # The 20-step run, and why its headline number is not what it looks like (29 Dec 2026)
 
-LiveCodeBench went from 84 to 111 of 279. Most of that is the model learning to finish inside two limits the recipe sets,
-2,048 tokens a turn and two turns. The lead shrinks as both models get more room: 32 problems at 2,048 tokens, 9 at 6,144,
+LiveCodeBench went from 84 to 111 of 279. The gain is concentrated at the recipe's own limit of 2,048 tokens a turn, where the base
+model is often cut off. Both models were run again with more room, and the lead shrinks with it: 32 problems at 2,048 tokens, 9 at 6,144,
 and 7 behind at 16,384. There is no evidence here of better programming.
 
 ## The run
 
 20 GRPO steps of 8 problems x 8 attempts on Qwen3.5-9B with LoRA rank 32, training on the 93 problems that passed the
-[screen](../screen_select.md). 1,256 attempts. LiveCodeBench, one greedy answer per problem, before and after. About $2.90.
+[screen](../screen_select.md). 1,256 attempts, not 1,280: 93 does not divide by 8, so step 12 had 5 problems. LiveCodeBench, one greedy answer per problem, before and after. About $2.90.
 
     python train.py --train-file problems/train-mixed.json --steps 20 --token-budget 14000000
 
@@ -22,33 +22,47 @@ From the traces, with `python -m step_trace.waits results/long_run`. Means over 
 | 11-15 | 22.3 s | 13.8 s | 17.3 s | 20.5 s | 1.3 s |
 | 16-20 | 24.0 s | 15.8 s | 18.0 s | 16.4 s | 7.1 s |
 
-- **The two halves take turns.** Rollouts took 546 s and training 460 s. After the first step it is 58% and 42%, and each
-  side sits idle while the other works. That is the largest thing to fix. [Overlapping them](../overlap.md) made steps 1.78 times faster.
+- **The two halves take turns.** Rollouts took 546 s and training 460 s. After the first step it is 58% and 42%, and in this
+  loop neither starts until the other is done. These are the client's times: they don't show whether Looper's GPUs were idle. It is the largest thing to fix. [Overlapping them](../overlap.md) made steps 1.78 times faster.
 - **Then the slowest answer.** Half the attempts were done 9.4 s (median) before the last one, about 40% of a rollout. In 18
   of 20 steps the last attempt spent longer sampling than being graded.
 - **Then this machine.** As answers got shorter they finished closer together, and the wait for one of 8 graders grew.
 - **The first step's training took about 90 s**, later ones about 20. I don't know why.
 - **Training time follows the tokens:** 12 s plus 128 s per million generated tokens. Fitted on steps 2 to 10, it is off by
   8% (median) on steps 11 to 20. The same kind of line from the longest attempt to the rollout is off by 21%, too rough to use.
+  Steps 5, 10, 15 and 20 also save a checkpoint inside the timed call. They took 1 to 4 s more than a line through the other steps gives,
+  and that line is 9 s plus 164 s per million.
 
 Starting tool sandboxes on demand, in alternating steps, showed no gain: rollouts averaged 27.9 s with it and 25.8 s without.
-Those steps also drew longer answers, so ten against nine steps settles nothing.
+That comparison was not fair. Those steps drew longer answers, and a sandbox started on demand held one of the 8 graders and was
+counted as tool time (median 0.32 s against 0.22 s). The code now starts it outside the grader queue and times it as a start; it has not been measured again.
 
 ## The model stopped using its tool
 
 The recipe gives the model a tool that runs its program. By the end it had almost stopped calling it.
 
-| | Steps 1 to 9 | Steps 16 to 20 |
-|---|---|---|
-| Attempts that called the tool | 305 of 576 (53%) | 4 of 320 (1%) |
-| Attempts that ran out of turns | 87, of which 3 right | 1 |
-| Attempts cut off by the token limit | 123 of 576 | 6 of 320 |
+| | Steps 1-9 | 10-12 | 13-15 | 16-20 |
+|---|---|---|---|---|
+| Attempts that called the tool | 305 of 576 (53%) | 67 of 168 (40%) | 14 of 192 (7%) | 4 of 320 (1%) |
+| Right, with the tool | 202 of 305 (66%) | 41 of 67 (61%) | 10 of 14 | 3 of 4 |
+| Right, without it | 120 of 271 (44%) | 70 of 101 (69%) | 129 of 178 (72%) | 234 of 316 (74%) |
+| Cut off by the token limit, without it | 115 of 271 | 6 of 101 | 5 of 178 | 6 of 316 |
+| Ran out of turns, and of those right | 87, 3 | 22, 2 | 3, 0 | 1, 0 |
 
-The likely reason is the two-turn limit. A model that spends its last turn on a tool call has no turn left to answer, and
-that scored right 3 times in 87. Answering at once was right about three times in four, early and late (120 of 156, then 234 of
-310). So the reward taught a coding agent to skip testing its code. I have not tested this with a higher turn limit.
+It is not the choice of problems: on the 31 problems seen both early and late, use fell from 140 of 248 attempts to 3 of 248.
 
-I missed this when I first wrote the run up. A reviewer found it in the traces; `used_tool` is now printed every step.
+**At first the reward favoured the tool.** In steps 1 to 9, tool users scored above their group's mean (+0.18 standard deviations) and
+the others below it (-0.20), largely because direct answers were often cut off. By steps 10 to 12 answers were shorter, few were cut off, and
+that advantage was gone (-0.04 against +0.03).
+
+**What was left against the tool may be the two-turn limit.** An attempt that spends its last turn on a tool call can't answer
+afterwards, and those were right 5 times in 113. In step 12, 12 of the 18 tool attempts ended that way, and use fell from 18 of 40
+attempts to 8 of 64 in the next step. That is suggestive, no more: step 12 had only 5 problems, and use was already falling by step 10. Shorter answers in
+general, or less exploration, could do the same. A run with a third turn would test it; I have not done one.
+
+*Corrected twice.* I missed the drop when I first wrote the run up, and a reviewer found it in the traces. I then wrote that the reward had
+taught the agent to skip testing from the start. That compared only some of the attempts, and the table shows it is wrong for steps 1 to 9.
+`used_tool` is now printed every step.
 
 ## Against the forecast
 
@@ -75,7 +89,7 @@ against 81% in the two-step trial with unscreened problems.
 
 ## The check
 
-Both models were graded again at 2,048 and at 6,144 tokens, with the rule written first
+Both models wrote fresh answers at 2,048 and at 6,144 tokens, with the rule written first
 ([recheck_forecast.md](../recheck_forecast.md)): no claim of better programming unless the trained model is clearly ahead at
 6,144.
 
@@ -86,7 +100,8 @@ Both models were graded again at 2,048 and at 6,144 tokens, with the rule writte
 | Mean generated tokens | 1,718 | 1,042 | 4,008 | 1,465 |
 
 At 2,048 the change is +11.5 points (6.8 to 16.5). At 6,144 it is +3.2 (-2.2 to +8.2). The gain is 8.2 points smaller with
-more room (2.5 to 14.0, same problems), which is the direct evidence that it depends on the limit. An interval that includes
+more room (2.5 to 14.0, same problems), which is the direct evidence that it depends on the limit. Of the 41 problems the trained
+model gained at 2,048, the base model had been cut off on 29. On the 105 where neither was cut off, it won 12 and lost 9. An interval that includes
 zero does not show there is no gain: 279 problems would usually miss a true gain of 3 points.
 
 **All of the +9 at 6,144 comes from problems the base model still could not finish:**
@@ -119,7 +134,8 @@ The forecast held: base 121 (forecast 118 to 130), trained 114 (114 to 120), cha
 32% as many tokens, where I expected about a quarter.
 
 The two-turn limit shows here too. Of the base model's answers, 41 ended by running out of turns, one of them right. The
-trained model had 2. So part of what the base model loses, even with room to think, is the turn limit and not its programming.
+trained model had 2. So part of what the base model loses, even with this much room, is the turn limit and not its programming, and
+the comparison may still flatter the trained model.
 
 ## Shorter answers
 
@@ -137,8 +153,9 @@ behind it with more room. This run has the same shape and is one small case of i
 [repeat.json](../repeat.json): 16 prompts sent twice to the base model at temperature 0, one turn and no tools, gave 5
 identical replies, and one pair differed from the first token.
 
-Grading the same models again at 2,048 gave the same verdict on 256 of 279 problems (base) and 243 (trained), and the base
-total went from 84 to 79. The intervals above cover noise that is independent from answer to answer. They do not cover
+Running the benchmark again at 2,048 changed the verdict on 36 of 279 problems for the trained model (18 up, 18 down, so still 111) and on
+23 for the base model (9 up, 14 down, so 84 became 79). For the base model the setup differed too: the run served it
+through the trainer with an untrained LoRA, and the check served it as a plain base model. The intervals above cover noise that is independent from answer to answer. They do not cover
 another training seed, or anything that shifts a whole batch together. I don't know the cause here; in other serving
 systems, results that depend on [what else is in the batch](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) do this.
 
