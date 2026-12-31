@@ -2,13 +2,14 @@
 
 import asyncio
 import json
+import random
 import types
 import unittest
 from unittest import mock
 
 import fakes
 
-from transfer import game2048, players, translate
+from transfer import game2048, players, playouts, translate
 from transfer.stats import paired, verdict
 
 BOARD = [2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2]
@@ -42,6 +43,43 @@ class Players(unittest.TestCase):
     def test_the_boards_are_none_the_recipe_uses(self):
         trained_on = 4 + 200 * 8  # its longest default run at its largest batch
         self.assertGreater(players.FIRST_BOARD, trained_on)
+
+
+class Playouts(unittest.TestCase):
+    def test_moves_match_the_other_player_code(self):
+        rng = random.Random(3)
+        for _ in range(200):
+            board = [rng.choice([0, 0, 2, 2, 4, 8]) for _ in range(16)]
+            for action in range(4):
+                self.assertEqual(playouts.push(board, action), players.slide(board, action))
+
+    def test_a_finished_board_is_worth_nothing(self):
+        stuck = [2, 4, 2, 4, 4, 2, 4, 2] * 2
+        self.assertEqual(playouts.legal_moves(stuck), [])
+        self.assertEqual(playouts.worth(stuck, playouts=5), (0, 0))
+
+    def test_an_orderly_board_is_worth_more_than_the_same_tiles_scattered(self):
+        ordered = [128, 64, 32, 16, 0, 2, 4, 8] + [0] * 8
+        scattered = [2, 128, 4, 64, 0, 32, 8, 16] + [0] * 8
+        self.assertGreater(playouts.worth(ordered)[0], playouts.worth(scattered)[0] + 100)
+
+    def test_the_reward_is_the_score_plus_the_worth_of_the_last_board(self):
+        board = [2, 2] + [0] * 14
+        observation = types.SimpleNamespace(info_state=[float(t) for t in board])
+        environment = types.SimpleNamespace(
+            total_reward=100.0, result=types.SimpleNamespace(observation=observation)
+        )
+
+        async def score():
+            verifier = await playouts.BoardWorth.Config(seed=7).build()
+            return await verifier.verify([], environment)
+
+        value, _ = playouts.worth(board, seed=7)
+        self.assertEqual(asyncio.run(score()).reward, 100 + value)
+
+    def test_ties_count_half(self):
+        rows = [dict(player=p, board=0, short=s) for p, s in (("a", 1), ("a", 3), ("b", 1))]
+        self.assertEqual(playouts.preferred(rows, "a", "b", lambda r: r["short"]), 0.75)
 
 
 class Stats(unittest.TestCase):

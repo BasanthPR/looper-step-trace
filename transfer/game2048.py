@@ -7,22 +7,27 @@ the rules are the recipe's own. RECIPE is the path of the clone.
     uv run --project $RECIPE python -m transfer.game2048 rehearse   free: a scripted player
     uv run --project $RECIPE python -m transfer.game2048 slots      about $1
     uv run --project $RECIPE python -m transfer.game2048 train      about $6
+    uv run --project $RECIPE python -m transfer.game2048 worth      about $5, after train
     uv run --project $RECIPE python -m transfer.game2048 habit      about $1
 
-The last three need LOOPER_API_KEY.
+`worth` is `train` with one change: the reward adds what the last board is still worth
+(transfer/playouts.py). All but `rehearse` need LOOPER_API_KEY.
 """
 
 import asyncio
+import dataclasses
 import json
 import statistics as st
 import sys
 import time
 from collections import Counter
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 
 from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
 from transfer.players import CAP, FIRST_BOARD, MODEL_BOARDS, merge_share
+from transfer.playouts import BoardWorth
 
 MODEL = "Qwen/Qwen3.5-4B"
 CODE_MODEL = "Qwen/Qwen3.5-9B"
@@ -289,7 +294,15 @@ async def slots(service, games, meter, out):
         await asyncio.gather(*(sampler.stop() for sampler in samplers.values()))
 
 
-async def train(service, games, meter, out):
+async def untrained(service, runtime, boards, meter):
+    base = await base_sampler(service, MODEL, MODEL_BOARDS)
+    try:
+        return await play_all(boards, runtime, base, meter, whole=True)
+    finally:
+        await base.stop()
+
+
+async def train(service, games, meter, out, worth=False):
     """The recipe's training, for 40 steps, with whole games on 64 boards before and after."""
     from looper_cookbook import train_rl_async
     from looper_cookbook.datasets.tasks import TaskDataset
@@ -298,12 +311,11 @@ async def train(service, games, meter, out):
     formatter = chat_formatter(MODEL)
     runtime, boards = greedy(formatter), games.tasks(BOARDS)
     at_once = BATCH * GROUP
-    base = await base_sampler(service, MODEL, MODEL_BOARDS)
-    try:
-        before = await play_all(boards, runtime, base, meter, whole=True)
-    finally:
-        await base.stop()
-    told("untrained", before)
+    if worth:  # the same untrained model on the same boards: no need to pay for it twice
+        before = json.loads((OUT / "game2048_train.json").read_text())["before"]
+    else:
+        before = await untrained(service, runtime, boards, meter)
+        told("untrained", before)
     save(out, meter, model=MODEL, before=before)
 
     trainer = await service.create_training_client(
@@ -321,6 +333,11 @@ async def train(service, games, meter, out):
     )
     first = len(RECIPE_BOARDS)
     learning = games.tasks(range(first, first + STEPS * BATCH))
+    if worth:
+        learning = [
+            dataclasses.replace(task, verifier=BoardWorth.Config(seed=task.environment.seed))
+            for task in learning
+        ]
     dataset = TaskDataset([MeteredTask(task, meter) for task in learning], batch_size=BATCH)
     reports = []
 
@@ -350,7 +367,7 @@ async def train(service, games, meter, out):
     )
     after = await play_all(boards, runtime, sampler, meter, whole=True)
     told("trained", after)
-    saved = await (await trainer.save_weights(f"game2048-{STEPS}-steps")).result(timeout_s=300)
+    saved = await (await trainer.save_weights(f"{out.stem}-{STEPS}-steps")).result(timeout_s=300)
     save(
         out,
         meter,
@@ -440,6 +457,9 @@ async def rehearse(games, meter):
     print(dict(meter.tokens), f"${meter.usd():.3f} if it were sampled, uncached")
 
 
+PAID = dict(slots=slots, train=train, worth=partial(train, worth=True), habit=habit)
+
+
 async def main(command):
     meter = Meter()
     async with table() as games:
@@ -450,11 +470,11 @@ async def main(command):
         refuse_to_overwrite(out)
         require_key()
         async with await connect(f"game2048-{command}") as service:
-            await dict(slots=slots, train=train, habit=habit)[command](service, games, meter, out)
+            await PAID[command](service, games, meter, out)
     print(f"at most ${meter.usd():.2f}", dict(meter.tokens))
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["rehearse"], ["slots"], ["train"], ["habit"]):
+    if sys.argv[1:] not in [["rehearse"], *([name] for name in PAID)]:
         raise SystemExit(__doc__)
     asyncio.run(main(sys.argv[1]))
