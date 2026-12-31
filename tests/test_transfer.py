@@ -75,19 +75,43 @@ class Playouts(unittest.TestCase):
         playing = sum(played(seed) for seed in range(6))
         self.assertGreater(waiting, 0.9 * playing)
 
-    def test_the_reward_is_the_score_plus_the_worth_of_the_last_board(self):
+    def test_a_charge_for_each_missed_move_makes_even_random_play_beat_waiting(self):
+        def played(seed):
+            rng = random.Random(seed)
+
+            def choose(board, rng):
+                legal = playouts.legal_moves(board)
+                return rng.choice(legal) if legal else None
+
+            board = playouts.fresh(random.Random(seed))
+            end, earned, made = playouts.advance(board, choose, rng, most=24)
+            return earned + playouts.worth(end)[0] - playouts.CHARGE * (24 - made)
+
+        waiting = sum(playouts.idle(seed) - playouts.CHARGE * 24 for seed in range(6))
+        self.assertGreater(sum(played(seed) for seed in range(6)), waiting)
+
+    def test_the_reward_is_score_plus_board_worth_less_the_charge(self):
         board = [2, 2] + [0] * 14
-        observation = types.SimpleNamespace(info_state=[float(t) for t in board])
-        environment = types.SimpleNamespace(
-            total_reward=100.0, result=types.SimpleNamespace(observation=observation)
-        )
-
-        async def score():
-            verifier = await playouts.BoardWorth.Config(seed=7).build()
-            return await verifier.verify([], environment)
-
         value, _ = playouts.worth(board, seed=7)
-        self.assertEqual(asyncio.run(score()).reward, 100 + value)
+
+        def reward(moves, charge, done=False):
+            observation = types.SimpleNamespace(info_state=[float(t) for t in board])
+            environment = types.SimpleNamespace(
+                total_reward=100.0,
+                steps=moves,
+                result=types.SimpleNamespace(observation=observation, done=done),
+            )
+
+            async def score():
+                verifier = await playouts.BoardWorth.Config(seed=7, charge=charge).build()
+                return await verifier.verify([], environment)
+
+            return asyncio.run(score()).reward
+
+        self.assertEqual(reward(10, charge=0), 100 + value)
+        self.assertEqual(reward(24, charge=50), 100 + value)
+        self.assertEqual(reward(10, charge=50), 100 + value - 700)
+        self.assertEqual(reward(10, charge=50, done=True), 100 + value)
 
     def test_ties_count_half(self):
         rows = [dict(player=p, board=0, short=s) for p, s in (("a", 1), ("a", 3), ("b", 1))]

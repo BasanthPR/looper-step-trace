@@ -22,9 +22,11 @@ from looper_cookbook.verifiers.base import Score, Verifier
 from transfer.players import CAP, DOWN, LEFT, LINES, PLAYERS, RIGHT, UP
 
 PLAYOUTS = 400
+CHARGE = 50  # for each of the 24 moves not made; the weakest player loses about 17 a move
 CORNER = (UP, LEFT, RIGHT, DOWN)  # the player that keeps to a corner plays the boards out
 BOARDS, REPEATS = 24, 6
 OUT = Path("results/transfer/playouts.json")
+WAITS = "never moving"
 
 
 @cache
@@ -97,24 +99,35 @@ def fresh(rng):
 
 
 class BoardWorth(Verifier):
-    """The recipe's score, plus what the board the model leaves behind is still worth."""
+    """The recipe's score, plus what the board the model leaves behind is still worth.
+
+    `charge` is taken for each of the 24 moves not made while the game is still alive. Without it,
+    waiting costs nothing, and a weak player does better to wait than to move.
+    """
 
     @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)
     class Config:
         seed: int = 0
+        charge: float = 0.0
 
         async def build(self):
-            return BoardWorth(self.seed)
+            return BoardWorth(self.seed, self.charge)
 
-    def __init__(self, seed):
+    def __init__(self, seed, charge=0.0):
         self.seed = seed
+        self.charge = charge
 
     async def verify(self, messages, environment):
         board = environment.result.observation.info_state
         value, error = await asyncio.to_thread(worth, board, PLAYOUTS, self.seed)
+        missed = 0 if environment.result.done else CAP - environment.steps
         return Score(
-            reward=environment.total_reward + value,
-            metrics={"board_worth": value, "board_worth_error": error},
+            reward=environment.total_reward + value - self.charge * missed,
+            metrics={
+                "board_worth": value,
+                "board_worth_error": error,
+                "missed_moves": float(missed),
+            },
         )
 
 
@@ -126,15 +139,20 @@ def trial(job):
         legal = legal_moves(board)
         return PLAYERS[name](board, legal, rng) if legal else None
 
-    board, short, _ = advance(start, choose, rng, most=CAP)
-    return dict(player=name, board=seed, repeat=repeat, short=short, worth=worth(board)[0])
+    board, points = start, []
+    for _ in range(CAP):
+        board, earned, made = advance(board, choose, rng, most=1)
+        if not made:
+            break
+        points.append(earned)
+    return dict(player=name, board=seed, repeat=repeat, points=points, worth=worth(board)[0])
 
 
 def idle(seed):
-    """What a game with no moves earns under BoardWorth: the whole worth of the opening board.
+    """The worth of an opening board: all that a game with no moves leaves behind.
 
-    This is the player the first check left out. Nothing in the reward charges for waiting, so
-    it does as well as the best one here, and GRPO found that before I did.
+    The first check left this player out. Nothing in that reward charged for waiting, so it did
+    as well as the best player here, and GRPO found that before I did.
     """
     return worth(fresh(random.Random(seed)))[0]
 
@@ -154,18 +172,47 @@ def main():
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(trial, jobs, chunksize=4))
         waiting = list(pool.map(idle, range(BOARDS)))
+    rows += [
+        dict(player=WAITS, board=seed, repeat=0, points=[], worth=value)
+        for seed, value in enumerate(waiting)
+    ]
     OUT.write_text(json.dumps(rows))
-    rewards = {
-        "24 moves": lambda row: row["short"],
-        "24 moves, plus the board's worth": lambda row: row["short"] + row["worth"],
+    print(table(rows))
+
+
+def rewards():
+    def total(row):
+        return sum(row["points"])
+
+    def discounted(row):
+        earned = sum(0.99**turn * points for turn, points in enumerate(row["points"]))
+        return earned + 0.99**CAP * row["worth"]
+
+    return {
+        "24 moves": total,
+        "plus the board's worth": lambda row: total(row) + row["worth"],
+        "the same, discounted 0.99 a move": discounted,
+        f"plus worth, less {CHARGE} a missed move": lambda row: (
+            total(row) + row["worth"] - CHARGE * (CAP - len(row["points"]))
+        ),
     }
-    print("| reward | " + " | ".join(PLAYERS) + " | corner beats biggest merge |")
-    print("|---" * (len(PLAYERS) + 2) + "|")
-    for name, reward in rewards.items():
-        means = [st.fmean(reward(r) for r in rows if r["player"] == p) for p in PLAYERS]
-        share = preferred(rows, "keeps to a corner", "biggest merge", reward)
-        print(f"| {name} | " + " | ".join(f"{m:,.0f}" for m in means) + f" | {share:.0%} |")
-    print(f"never moving, under the second reward: {st.fmean(waiting):,.0f}")
+
+
+def table(rows):
+    """Each player's mean reward, and whether even the weakest one does better than not moving."""
+    names = [*PLAYERS, WAITS]
+    columns = [*names, "corner beats biggest merge", "weakest beats never moving"]
+    lines = ["| reward | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
+    for label, reward in rewards().items():
+        means = {p: st.fmean(reward(r) for r in rows if r["player"] == p) for p in names}
+        weakest = min(PLAYERS, key=means.get)
+        shares = [
+            preferred(rows, "keeps to a corner", "biggest merge", reward),
+            preferred(rows, weakest, WAITS, reward),
+        ]
+        cells = [f"{means[p]:,.0f}" for p in names] + [f"{share:.0%}" for share in shares]
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

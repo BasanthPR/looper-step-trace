@@ -8,10 +8,11 @@ the rules are the recipe's own. RECIPE is the path of the clone.
     uv run --project $RECIPE python -m transfer.game2048 slots      about $1
     uv run --project $RECIPE python -m transfer.game2048 train      about $6
     uv run --project $RECIPE python -m transfer.game2048 worth      about $5, after train
+    uv run --project $RECIPE python -m transfer.game2048 fixed      about $6, after train
     uv run --project $RECIPE python -m transfer.game2048 habit      about $1
 
 `worth` is `train` with one change: the reward adds what the last board is still worth
-(transfer/playouts.py). All but `rehearse` need LOOPER_API_KEY.
+(transfer/playouts.py). `fixed` also charges for each move not made. All but `rehearse` need LOOPER_API_KEY.
 """
 
 import asyncio
@@ -27,7 +28,7 @@ from pathlib import Path
 
 from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
 from transfer.players import CAP, FIRST_BOARD, MODEL_BOARDS, merge_share
-from transfer.playouts import BoardWorth
+from transfer.playouts import CHARGE, BoardWorth
 
 MODEL = "Qwen/Qwen3.5-4B"
 CODE_MODEL = "Qwen/Qwen3.5-9B"
@@ -45,7 +46,7 @@ CODE_SEQ_LEN = 8192  # its checkpoint resumes only at this length; 24 moves take
 
 STEPS = 40  # of the recipe's 200
 SLOTS = (16, 32, 32, 16)  # the recipe's 16 against one for every game in flight
-STOP_USD = 9.0
+STOP_USD = 7.0
 MOST_MOVES = 2_000
 # Qwen3.5-9B's prices per token. The 4B's should be lower, so these overstate its cost.
 PRICE = dict(prompt=0.15e-6, cached=0.03e-6, generated=0.41e-6, trained=0.75e-6)
@@ -316,7 +317,7 @@ async def keep_then_play(trainer, sampler, runtime, boards, meter, out, found):
     save(out, meter, **found, after=after)
 
 
-async def train(service, games, meter, out, worth=False):
+async def train(service, games, meter, out, worth=False, charge=0.0):
     """The recipe's training, for 40 steps, with whole games on 64 boards before and after."""
     from looper_cookbook import train_rl_async
     from looper_cookbook.datasets.tasks import TaskDataset
@@ -351,7 +352,9 @@ async def train(service, games, meter, out, worth=False):
     learning = games.tasks(range(first, first + STEPS * BATCH))
     if worth:
         learning = [
-            dataclasses.replace(task, verifier=BoardWorth.Config(seed=task.environment.seed))
+            dataclasses.replace(
+                task, verifier=BoardWorth.Config(seed=task.environment.seed, charge=charge)
+            )
             for task in learning
         ]
     dataset = TaskDataset([MeteredTask(task, meter) for task in learning], batch_size=BATCH)
@@ -463,7 +466,13 @@ async def rehearse(games, meter):
     print(dict(meter.tokens), f"${meter.usd():.3f} if it were sampled, uncached")
 
 
-PAID = dict(slots=slots, train=train, worth=partial(train, worth=True), habit=habit)
+PAID = dict(
+    slots=slots,
+    train=train,
+    worth=partial(train, worth=True),
+    fixed=partial(train, worth=True, charge=CHARGE),
+    habit=habit,
+)
 
 
 async def main(command):
