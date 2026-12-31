@@ -53,11 +53,12 @@ and over whole games it now scores about what that simple player does, well belo
 
 The coding model scored 111 after 24 moves against 112 untrained, so the coding training neither helped nor hurt here.
 
-## What I would try next, not run
+## The fix
 
-Add the discount back: each move's points times 0.99 per turn before it, plus the last board's worth times 0.99 to the power 24. I tried that in the simulator:
-keeping to a corner then beats waiting on 22 of 24 boards, but only by about 87 points in roughly 2,000, not far above the playouts' noise of about 60. So I
-would also end the game, with nothing for the board, at the first refused move. Either change should be checked against the idle player before any paid run.
+I first suggested adding a 0.99 discount a move. **That doesn't work**, and the free check shows it: the random player still beats not moving on only 12% of
+pairs. Its moves cost the board about 17 points each, far more than waiting loses to the discount.
+
+Charging 50 points for each move not made does work in the same check (99%). [Its forecast](fixed_forecast.md) was committed before the paid run.
 
 ## What went wrong along the way
 
