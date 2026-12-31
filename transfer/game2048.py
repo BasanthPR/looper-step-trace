@@ -10,6 +10,7 @@ the rules are the recipe's own. RECIPE is the path of the clone.
     uv run --project $RECIPE python -m transfer.game2048 worth      about $5, after train
     uv run --project $RECIPE python -m transfer.game2048 fixed      about $6, after train
     uv run --project $RECIPE python -m transfer.game2048 habit      about $1
+    uv run --project $RECIPE python -m transfer.game2048 compact    about $4, after fixed
 
 `worth` is `train` with one change: the reward adds what the last board is still worth
 (transfer/playouts.py). `fixed` also charges for each move not made. All but `rehearse` need LOOPER_API_KEY.
@@ -225,6 +226,28 @@ def told(label, played):
     )
 
 
+def shorter(observation):
+    """The two fields the prompt names, the tiles as whole numbers."""
+    shown = json.loads(observation)
+    board = [int(tile) for tile in shown["info_state"]]
+    kept = dict(info_state=board, legal_actions=shown["legal_actions"])
+    return json.dumps(kept, separators=(",", ":"))
+
+
+class Compact:
+    """A board that describes itself in fewer tokens. The game under it is unchanged."""
+
+    def __init__(self, board):
+        self.board = board
+        self.seed = board.seed
+
+    async def build(self):
+        game = await self.board.build()
+        full = game.render
+        game.render = lambda: shorter(full())
+        return game
+
+
 class Table:
     """The recipe's server, and tasks for boards on it."""
 
@@ -248,11 +271,11 @@ class Table:
 
 
 @asynccontextmanager
-async def table():
+async def table(games=2 * MODEL_BOARDS):
     from local_server import local_server
     from looper_cookbook.environments.openenv import fetch_action_schema
 
-    async with local_server(2 * MODEL_BOARDS) as url:
+    async with local_server(games) as url:
         yield Table(url, await fetch_action_schema(url))
 
 
@@ -420,6 +443,47 @@ async def habit(service, games, meter, out):
         await asyncio.gather(base.stop(), code.stop())
 
 
+async def compact(service, games, meter, out):
+    """The same boards with the full observation and the short one, before and after training.
+
+    The trained model learned from the full one, so its short arm is also a check that the weights
+    hold when the prompt they were trained on changes.
+    """
+    from looper_sdk import SamplerConfig
+
+    runtime, boards = greedy(chat_formatter(MODEL)), games.tasks(BOARDS)
+    short = [dataclasses.replace(t, environment=Compact(t.environment)) for t in boards]
+    fixed = json.loads((OUT / "game2048_fixed.json").read_text())
+    saved = f"game2048_fixed-{STEPS}-steps"
+    assert fixed["after"], "the fixed run has not finished"
+    models = dict(untrained=f"base:{MODEL}", trained=saved)
+    found = {}
+
+    async def arm(name, sampler, form, tasks):
+        own = Meter()
+        played = await play_all(tasks, runtime, sampler, own, whole=True)
+        told(f"{name}, {form}", played)
+        found[f"{name}, {form}"] = dict(played, tokens=dict(own.tokens))
+        meter.tokens.update(own.tokens)
+        save(out, meter, model=MODEL, checkpoint=saved, arms=found)
+
+    async def model(name, checkpoint):
+        config = SamplerConfig(
+            checkpoint_name=checkpoint,
+            max_seq_len=EPISODE_TOKENS,
+            max_concurrent_sequences=2 * MODEL_BOARDS,
+        )
+        sampler = await service.create_sampling_client(config, timeout_s=1800)
+        try:
+            await asyncio.gather(
+                arm(name, sampler, "full", boards), arm(name, sampler, "short", short)
+            )
+        finally:
+            await sampler.stop()
+
+    await asyncio.gather(*(model(name, checkpoint) for name, checkpoint in models.items()))
+
+
 class Scripted:
     """A sampler that always makes the first legal move. For the free rehearsal."""
 
@@ -473,12 +537,14 @@ PAID = dict(
     worth=partial(train, worth=True),
     fixed=partial(train, worth=True, charge=CHARGE),
     habit=habit,
+    compact=compact,
 )
 
 
 async def main(command):
     meter = Meter()
-    async with table() as games:
+    at_once = 4 if command == "compact" else 2
+    async with table(at_once * MODEL_BOARDS) as games:
         if command == "rehearse":
             await rehearse(games, meter)
             return

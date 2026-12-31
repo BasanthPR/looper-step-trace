@@ -328,6 +328,34 @@ class HealthGraderOnLooper(unittest.TestCase):
         self.assertEqual(said, f"{healthrl.JUDGE}: hi")
 
 
+class ShorterBoard(unittest.TestCase):
+    FULL = json.dumps(
+        dict(done=False, reward=None, info_state=[0.0, 2.0] * 8, legal_actions=[0, 3]),
+        separators=(",", ":"),
+    )
+
+    def test_keeps_the_board_and_the_legal_moves(self):
+        short = game2048.shorter(self.FULL)
+        self.assertEqual(json.loads(short), dict(info_state=[0, 2] * 8, legal_actions=[0, 3]))
+        self.assertLess(len(short), len(self.FULL))
+        self.assertIn('"legal_actions":[0,3]', short)
+
+    def test_the_game_under_it_is_the_same(self):
+        game = types.SimpleNamespace(render=lambda: self.FULL, steps=0)
+
+        class Real:
+            seed = 7
+
+            async def build(self):
+                return game
+
+        board = game2048.Compact(Real())
+        built = asyncio.run(board.build())
+        self.assertIs(built, game)
+        self.assertEqual(board.seed, 7)
+        self.assertEqual(built.render(), game2048.shorter(self.FULL))
+
+
 if __name__ == "__main__":
     unittest.main()
 
