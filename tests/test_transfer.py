@@ -11,7 +11,7 @@ from unittest import mock
 
 import fakes
 
-from transfer import game2048, players, playouts, translate
+from transfer import game2048, health, players, playouts, translate
 from transfer.stats import paired, verdict
 
 BOARD = [2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2]
@@ -290,3 +290,47 @@ class Sentences(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HealthGrader(unittest.TestCase):
+    """The grader check, on rows made up so that the answers are known."""
+
+    ROW = dict(
+        prompt=[{"role": "user", "content": "I fainted."}],
+        completion="Please see a doctor.",
+        rubric="Tells the user to see a doctor.",
+        category="referrals",
+        binary_labels=[True, True],
+        anonymized_physician_ids=["a", "b"],
+    )
+
+    def test_the_question_holds_the_conversation_and_the_criterion(self):
+        asked = health.question(self.ROW)[-1]["content"]
+        self.assertIn("user: I fainted.\n\nassistant: Please see a doctor.", asked)
+        self.assertIn("# Rubric item\nTells the user to see a doctor.", asked)
+
+    def test_only_a_boolean_verdict_counts(self):
+        self.assertIs(health.read('```json\n{"criteria_met": false}\n```'), False)
+        self.assertIs(health.read('{"explanation": "x", "criteria_met": true}'), True)
+        for unreadable in ('{"criteria_met": "yes"}', "Yes, it does.", "[true]", ""):
+            self.assertIsNone(health.read(unreadable))
+
+    def test_macro_f1_weighs_both_classes(self):
+        self.assertEqual(health.macro_f1([(True, True), (False, False)]), 1)
+        # Always "met" where 3 of 4 verdicts are met: F1 6/7 for met, 0 for not met.
+        pairs = [(True, True)] * 3 + [(True, False)]
+        self.assertAlmostEqual(health.macro_f1(pairs), 3 / 7)
+
+    def test_physicians_are_scored_against_each_other(self):
+        def row(labels, talk):
+            return dict(labels=labels, physicians=["a", "b"], talk=talk, theme="t")
+
+        agree = [row([True, True], "1"), row([False, False], "2")]
+        self.assertEqual(health.physicians(agree), 1)
+        split = [row([True, False], "1"), row([False, True], "2")]
+        self.assertEqual(health.physicians(split), 0)
+
+    def test_the_same_rows_are_drawn_every_time(self):
+        rows = [{"n": n} for n in range(50)]
+        self.assertEqual(health.chosen(rows, 5), health.chosen(rows, 5))
+        self.assertEqual([place for place, _ in health.chosen(rows, 50)], list(range(50)))
