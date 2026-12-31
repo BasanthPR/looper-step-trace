@@ -36,6 +36,16 @@ def line(x1, y1, x2, y2, colour=RULE, width=1):
     )
 
 
+def arrow(x1, y1, x2, y2):
+    """A line with a head at its second end, across or up."""
+    head = (
+        f"{x2:.1f},{y2:.1f} {x2 - 7:.1f},{y2 - 4:.1f} {x2 - 7:.1f},{y2 + 4:.1f}"
+        if y1 == y2
+        else f"{x2:.1f},{y2:.1f} {x2 - 4:.1f},{y2 + 7:.1f} {x2 + 4:.1f},{y2 + 7:.1f}"
+    )
+    return line(x1, y1, x2, y2, MUTED, 1.5) + f'<polygon points="{head}" fill="{MUTED}"/>'
+
+
 def picture(height, title, description, parts):
     return "\n".join(
         [
@@ -56,6 +66,43 @@ def key(y, *entries):
         parts += [box(x, y - 11, 12, 12, colour), text(x + 18, y, words, colour=MUTED)]
         x += 40 + 7.2 * len(words)
     return parts
+
+
+def training_step():
+    """The loop, coloured by where each part runs."""
+    stages = (
+        (BLUE, "8 problems, 8 attempts", "the model writes a program"),
+        (ORANGE, "Testing tool", "optional, tries a draft"),
+        (ORANGE, "Hidden tests", "pass is 1, fail is 0"),
+        (BLUE, "Train and publish", "GRPO, then new weights"),
+    )
+    parts = key(58, (BLUE, "on Looper"), (ORANGE, "on my machine, in Docker"))
+    wide, gap, y = 180, 28, 84
+    for i, (colour, name, detail) in enumerate(stages):
+        x = 24 + i * (wide + gap)
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{wide}" height="64" rx="6" fill="#ffffff" '
+            f'stroke="{colour}" stroke-width="2"/>'
+        )
+        parts.append(text(x + wide / 2, y + 28, name, 14, "middle", weight=600))
+        parts.append(text(x + wide / 2, y + 48, detail, 12, "middle", MUTED))
+        if i:
+            parts.append(arrow(x - gap + 4, y + 32, x - 5, y + 32))
+    first, last = 24 + wide / 2, 24 + 3 * (wide + gap) + wide / 2
+    parts += [line(last, y + 66, last, 176, MUTED, 1.5), line(first, 176, last, 176, MUTED, 1.5)]
+    parts += [arrow(first, 176, first, y + 69)]
+    parts.append(box((first + last) / 2 - 100, 168, 200, 16, "#ffffff"))
+    parts.append(
+        text((first + last) / 2, 180, "next step, with the new weights", 12, "middle", MUTED)
+    )
+    return picture(
+        200,
+        "One training step",
+        "Eight attempts at each of eight problems are sampled on Looper. Each may try a "
+        "draft in a local sandbox, then hidden tests grade the answer locally. Looper trains on the "
+        "results and publishes new weights for the next step.",
+        parts,
+    )
 
 
 def overlap():
@@ -160,7 +207,7 @@ def tool_use():
     )
 
 
-FIGURES = dict(overlap=overlap, token_limits=limits, tool_use=tool_use)
+FIGURES = dict(training_step=training_step, overlap=overlap, token_limits=limits, tool_use=tool_use)
 
 
 def main():

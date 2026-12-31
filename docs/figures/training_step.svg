@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" role="img" aria-label="Eight attempts at each of eight problems are sampled on Looper. Each may try a draft in a local sandbox, then hidden tests grade the answer locally. Looper trains on the results and publishes new weights for the next step." font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="200" rx="8" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="16" text-anchor="start" fill="#1f2328" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">One training step</text>
+<rect x="24.0" y="47.0" width="12.0" height="12.0" fill="#0072B2"/>
+<text x="42.0" y="58.0" font-size="13" text-anchor="start" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">on Looper</text>
+<rect x="128.8" y="47.0" width="12.0" height="12.0" fill="#D55E00"/>
+<text x="146.8" y="58.0" font-size="13" text-anchor="start" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">on my machine, in Docker</text>
+<rect x="24" y="84" width="180" height="64" rx="6" fill="#ffffff" stroke="#0072B2" stroke-width="2"/>
+<text x="114.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">8 problems, 8 attempts</text>
+<text x="114.0" y="132.0" font-size="12" text-anchor="middle" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">the model writes a program</text>
+<rect x="232" y="84" width="180" height="64" rx="6" fill="#ffffff" stroke="#D55E00" stroke-width="2"/>
+<text x="322.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">Testing tool</text>
+<text x="322.0" y="132.0" font-size="12" text-anchor="middle" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">optional, tries a draft</text>
+<line x1="208.0" y1="116.0" x2="227.0" y2="116.0" stroke="#57606a" stroke-width="1.5"/><polygon points="227.0,116.0 220.0,112.0 220.0,120.0" fill="#57606a"/>
+<rect x="440" y="84" width="180" height="64" rx="6" fill="#ffffff" stroke="#D55E00" stroke-width="2"/>
+<text x="530.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">Hidden tests</text>
+<text x="530.0" y="132.0" font-size="12" text-anchor="middle" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">pass is 1, fail is 0</text>
+<line x1="416.0" y1="116.0" x2="435.0" y2="116.0" stroke="#57606a" stroke-width="1.5"/><polygon points="435.0,116.0 428.0,112.0 428.0,120.0" fill="#57606a"/>
+<rect x="648" y="84" width="180" height="64" rx="6" fill="#ffffff" stroke="#0072B2" stroke-width="2"/>
+<text x="738.0" y="112.0" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="600" stroke="#ffffff" stroke-width="4" paint-order="stroke">Train and publish</text>
+<text x="738.0" y="132.0" font-size="12" text-anchor="middle" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">GRPO, then new weights</text>
+<line x1="624.0" y1="116.0" x2="643.0" y2="116.0" stroke="#57606a" stroke-width="1.5"/><polygon points="643.0,116.0 636.0,112.0 636.0,120.0" fill="#57606a"/>
+<line x1="738.0" y1="150.0" x2="738.0" y2="176.0" stroke="#57606a" stroke-width="1.5"/>
+<line x1="114.0" y1="176.0" x2="738.0" y2="176.0" stroke="#57606a" stroke-width="1.5"/>
+<line x1="114.0" y1="176.0" x2="114.0" y2="153.0" stroke="#57606a" stroke-width="1.5"/><polygon points="114.0,153.0 110.0,160.0 118.0,160.0" fill="#57606a"/>
+<rect x="326.0" y="168.0" width="200.0" height="16.0" fill="#ffffff"/>
+<text x="426.0" y="180.0" font-size="12" text-anchor="middle" fill="#57606a" font-weight="400" stroke="#ffffff" stroke-width="4" paint-order="stroke">next step, with the new weights</text>
+</svg>

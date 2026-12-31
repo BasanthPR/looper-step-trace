@@ -24,16 +24,9 @@ The base is the [Looper cookbook](https://github.com/goalyinc/looper-cookbook)'s
 two turns. It can run its program with a testing tool, then it answers, and hidden tests decide whether the answer earns 1 or 0. Eight attempts
 at each of eight problems make a step. GRPO then raises the odds of whatever the better attempts in each group of eight did.
 
-```mermaid
-flowchart LR
-    P[8 problems] --> S[Sample 8 attempts each<br/>on Looper]
-    S <--> T[Testing tool<br/>local Docker sandbox]
-    S --> G[Hidden tests<br/>local Docker sandbox]
-    G --> U[Train and publish weights<br/>on Looper]
-    U -->|next step| S
-```
+![One training step: sampling and training on Looper, testing and grading in local Docker](docs/figures/training_step.svg)
 
-| | |
+| Part | What I used |
 |---|---|
 | Model and method | Qwen3.5-9B, LoRA rank 32, GRPO, 2,048 tokens a turn, thinking off |
 | Training problems | 93 from [DeepCoder](https://www.together.ai/blog/deepcoder), [screened](results/screen_select.md) for ones the base model solves sometimes |
@@ -64,6 +57,8 @@ get in each other's way, which seemed optimistic, so the [forecast I committed](
 1.9. I also wrote down the rule: claim a speedup only if both overlapped runs beat both of the others.
 
 ![Timeline of steps 3 to 7 at policy lag 0 and 1](docs/figures/overlap.svg)
+
+*The first run at each setting. The table has both.*
 
 | Mean of steps 3 to 7, two runs each | Policy lag 0 | Policy lag 1 |
 |---|---|---|
