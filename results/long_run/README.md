@@ -1,8 +1,8 @@
 # The 20-step run, and why its headline number is not what it looks like (29 Dec 2026)
 
 LiveCodeBench went from 84 to 111 of 279. Most of that is the model learning to finish inside two limits the recipe sets,
-2,048 tokens a turn and two turns. With 6,144 tokens each, the base model solves 107 and the trained one 116, which I can't
-tell apart from no change. There is no evidence here of better programming.
+2,048 tokens a turn and two turns. The lead shrinks as both models get more room: 32 problems at 2,048 tokens, 9 at 6,144,
+and 7 behind at 16,384. There is no evidence here of better programming.
 
 ## The run
 
@@ -23,7 +23,7 @@ From the traces, with `python -m step_trace.waits results/long_run`. Means over 
 | 16-20 | 24.0 s | 15.8 s | 18.0 s | 16.4 s | 7.1 s |
 
 - **The two halves take turns.** Rollouts took 546 s and training 460 s. After the first step it is 58% and 42%, and each
-  side sits idle while the other works. That is the largest thing to fix, and [the overlap test](../overlap.md) tries it.
+  side sits idle while the other works. That is the largest thing to fix. [Overlapping them](../overlap.md) made steps 1.78 times faster.
 - **Then the slowest answer.** Half the attempts were done 9.4 s (median) before the last one, about 40% of a rollout. In 18
   of 20 steps the last attempt spent longer sampling than being graded.
 - **Then this machine.** As answers got shorter they finished closer together, and the wait for one of 8 graders grew.
@@ -100,17 +100,37 @@ Choosing problems by whether the base model finished favours it, so 100 against 
 But it means "about as accurate" holds only up to 6,144 tokens. I had expected 6,144 to cut almost nothing, against my own
 earlier [length study](../lengths.md), where 17 of 48 answers reached it.
 
-<!-- 16k -->
+### With 16,384 tokens
+
+Run a day later, forecast and rule first ([recheck_16k_forecast.md](../recheck_16k_forecast.md)), about $1.24:
+
+| Of 279 problems | 2,048 | 6,144 | 16,384 |
+|---|---|---|---|
+| Base solved (cut off) | 79 (172) | 107 (129) | 121 (77) |
+| Trained solved (cut off) | 111 (59) | 116 (23) | 114 (16) |
+| Trained minus base, points | +11.5 (6.8 to 16.5) | +3.2 (-2.2 to +8.2) | -2.5 (-7.9 to +2.9) |
+| Mean tokens, base and trained | 1,718 and 1,042 | 4,008 and 1,465 | 7,716 and 2,455 |
+
+By the rule this is **undecided**: the interval reaches below -5 and above 0, so I can claim neither a loss nor "as good". What is
+clear is the trend. From 2,048 to 16,384 tokens the trained model's lead falls by 14.0 points (8.2 to 20.1). More room helped
+the base model at each step (79, 107, 121) and stopped helping the trained one after 6,144.
+
+The forecast held: base 121 (forecast 118 to 130), trained 114 (114 to 120), change -2.5 (-2), base cut off 77 (50 to 90). It wrote
+32% as many tokens, where I expected about a quarter.
+
+The two-turn limit shows here too. Of the base model's answers, 41 ended by running out of turns, one of them right. The
+trained model had 2. So part of what the base model loses, even with room to think, is the turn limit and not its programming.
 
 ## Shorter answers
 
 At 6,144 the trained model generated 37% as many tokens as the base model (95% interval 32% to 41%). That figure leans on the
 base model's cut-off answers. On the 85 problems both solved, mean length went from 1,251 to 530 tokens and the median from
-780 to 471. This was noticed afterwards, on one run, and only within the limits tested.
+780 to 471. At 16,384 the share was 32% (26% to 38%), and on the 88 problems both solved, 1,600 against 574 tokens. The
+6,144 figures were noticed afterwards; all of it is one training run.
 
 This is a known effect. *Budget Internalization* ([arXiv 2611.26172](https://arxiv.org/abs/2611.26172), November 2026)
 trained three small models, one of them Qwen3.5-4B, under a fixed limit: they beat the base model near that limit and fell
-behind it with more room. This run is one small case of it, on a 9B model, trained on code with thinking off, through a hosted service.
+behind it with more room. This run has the same shape and is one small case of it, on a 9B model, trained on code with thinking off, through a hosted service.
 
 ## Greedy decoding does not repeat
 
@@ -133,4 +153,4 @@ systems, results that depend on [what else is in the batch](https://thinkingmach
 ## Files
 
 `report.json`, `steps.csv`, `trace.html`, `waits.md`, `waits.json` and one `stepNNN.json` a step. The check is
-`lab/recheck.py` and `results/recheck.json`.
+`lab/recheck.py`, `results/recheck.json` and `results/recheck_16k.json`.

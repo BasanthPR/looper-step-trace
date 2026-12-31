@@ -1,83 +1,72 @@
 # looper-step-trace
 
-For each Code RL training step on Goaly's Looper: what it waited for, what it cost, and whether its rewards can be trusted.
-It builds on the Looper cookbook's `code_rl` recipe (GRPO with LoRA, DeepCoder problems, Docker sandboxes).
+A Code RL run on Goaly's Looper, traced to show what each training step waits for, what it costs, and whether its result can
+be believed. It builds on the Looper cookbook's `code_rl` recipe: GRPO with LoRA on Qwen3.5-9B, DeepCoder problems, Docker sandboxes.
 
-**Status:** a 20-step run on Looper is done. LiveCodeBench went from 84 to 111 of 279, but a check showed that is mostly the
-model learning to answer within the 2,048-token limit, not better programming. It does write much shorter answers at about
-the same accuracy. Start with [the run write-up](results/long_run/README.md); every paid run is in
+## What I found
+
+1. **Half of each step is idle.** Sampling and training take turns: 58% and 42% of a step after the first. Letting
+   the next batch sample while the last one trains made steps **1.78 times faster**, 53 s to 30 s, in a four-arm test with the
+   forecast (1.6) committed first. Whether the model learns as well that way is not tested. ([overlap test](results/overlap.md))
+2. **The benchmark gain is mostly about limits.** After 20 steps LiveCodeBench went from 84 to 111 of 279. Given more room, the
+   lead goes away: +11.5 points at 2,048 tokens, +3.2 at 6,144, -2.5 at 16,384. There is no evidence of better programming.
+   ([the run and its checks](results/long_run/README.md))
+3. **The coding agent stopped testing its code.** Attempts that called its tool fell from 53% to 1%. With the recipe's two-turn
+   limit, attempts that ran out of turns were right 3 times in 87. ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
+4. **Temperature 0 does not repeat** on the hosted sampler: 5 of 16 prompts gave the same reply twice.
+   ([raw replies](results/repeat.json))
+
+Finding 2 is a known effect, reported in November 2026 as [Budget Internalization](https://arxiv.org/abs/2611.26172). This is one
+small case of it. Each forecast and rule was committed before its run, and the misses are kept in
 [the experiment log](docs/experiments.md).
 
-## Before you begin
 
-Python 3.12, `uv`, and Docker. Looper calls spend credit.
+*Step 2 of the two-step trial. The step cannot train until the bottom row is done.*
+
+## Run it
+
+Python 3.12, `uv` and Docker. The tests are free; everything after them spends Looper credit.
 
     uv sync
-    uv run python -m unittest discover -s tests      # free, no Docker needed
+    uv run python -m unittest discover -s tests
 
-## Run
+Set `LOOPER_API_KEY` in your shell, never in a file here, then:
 
-Set `LOOPER_API_KEY` in your shell (never in a file in this repo), then:
+    uv run python train.py --steps 2 --save-every 2          # two-step trial, about $0.50
+    uv run python -m lab.screen select                       # keep problems the model sometimes solves, about $1
+    uv run python train.py --train-file problems/train-mixed.json --steps 20 --token-budget 14000000      # about $3
+    uv run python -m step_trace.waits runs/<time>            # what each step waited for, free
+    uv run python -m lab.recheck runs/<time>/report.json --out results/my_recheck.json     # is a gain only a limit? about $1
 
-    uv run python train.py --steps 2 --save-every 2      # a paid two-step trial
-    uv run python -m lab.screen select                   # keep training problems solved sometimes (about $1)
-    uv run python train.py --train-file problems/train-mixed.json --steps 20 --token-budget 14000000
-    uv run python -m lab.recheck results/long_run/report.json   # is a gain only shorter answers? (about $1)
-
-Each run writes `runs/<time>/`: one trace a step, `steps.csv`, `report.json` and `trace.html`.
+A run writes `runs/<time>/`: one trace a step, `steps.csv`, `report.json` and `trace.html`, which opens in a browser. The first run
+downloads the problems, including LiveCodeBench's 2.4 GB of tests.
 
 ## What it adds to the recipe
 
-The Code RL docs list a run log and a pass/fail check among what the recipe does not have yet.
-
-- **Step trace.** Every attempt's request, sampling, tool, grader wait, grading and cleanup, on one page per run, with
-  latency percentiles, requests in flight, sampling cost and cost per group that can teach.
-- **Pass/fail check.** 279 held-out LiveCodeBench problems before and after, a leak check against the training problems,
-  and a paired interval on the change.
-- **Reward guard.** At most `--graders` sandboxes run tests at once. A canary program that needs a fixed amount of CPU time
-  runs beside them; if it slowed past `--canary-slowdown`, every answer that scored 0 is graded again, one at a time.
-- **`from __future__` fix.** The recipe writes imports above each program, so such a program scored 0 even when right (also
-  listed in the docs).
-- **Room for a whole step's requests.** The SDK's HTTP client has no limit set, so 100 connections apply; the recipe
-  passes a 512-connection transport.
-- **On-demand tool sandboxes**, compared with the recipe's own start in alternating steps.
-- **A token budget** that stops the run early, and `--resume`.
-- **Two published changes, off by default:** `--loss dapo|dr-grpo` and `--length-penalty`. See `docs/practices.md`.
-
-The loop is synchronous, as the recipe's is. For long-tailed tasks the Looper docs point to `train_rl_async`; the trace is
-how to tell whether this task is one.
-
-## Measured so far
-
-Forecasts were committed before the runs they predict, and the misses are recorded beside them.
-
-- **Sampler** (`results/sampler.md`, `results/sampler_forecast.md`): 256 requests at once gave 3.2 to 4.2 times the
-  tokens a second of 16.
-- **Steady arrivals** (`results/steady.md`): at 12 a second, acceptance took up to 12.8 s at p95.
-- **Connection pool** (`results/steady_pool.md`, `results/pool_forecast.md`): at 12 a second, 512 connections instead of the
-  SDK's 100 cut acceptance p95 from 13 to 16 s down to 2.3 to 3.7 s and raised tokens a second by about 23%.
-- **Answer length** (`results/lengths.md`): at the recipe's 2,048-token limit, 28 of 48 first answers were cut off and 8
-  of 21 right answers were lost. Higher limits cost about 40% more tokens per right answer.
-- **Reward load** (`results/grader_load_forecast.md`, free): on 8 CPUs, a correct program needing 2 s of CPU never failed
-  at 16 graders at once, failed about 63% of the time at 24, and almost always at 32. A synthetic program.
-- **Prices** (`results/prices.md`): dollars a million tokens for Qwen3.5-9B. Training tokens are $0.75 a million, from the Billing page.
-
-- **The long run** (`results/long_run/README.md`): 84 to 111 of 279 at 2,048 tokens; at 6,144, 107 against 116, which is not
-  distinguishable from no change. Replies got much shorter.
-- **Repeatability** (`results/repeat.json`): at temperature 0, 5 of 16 identical prompts gave identical replies.
+- **A trace of every attempt,** and `step_trace.waits`, which turns a run's traces into the split above.
+- **A check on the gain:** 279 held-out problems before and after, a leak check, a paired interval, and `lab.recheck` at other limits.
+- **A guard on the reward.** A busy machine can fail a right answer. A known program runs beside the graders, and if it slows too
+  much, answers that scored 0 are graded again. It never had to act in the training runs.
+- **A fix for `from __future__`,** which the recipe's grader would fail even in a right program.
+- **A token budget and `--resume`.**
+- **512 connections instead of the SDK's 100.** This matters only past 100 requests in flight, which these training runs never reached.
+- **Tool sandboxes that start on first use.** No measurable gain so far.
 
 ## Limits
 
-The SDK returns no per-request server timings and no stream, so a client cannot separate queueing from decoding, or
-report time to first token. Looper's Performer page gives server queue percentiles for a whole run.
+- One training run and one seed. Everything is seen from the client: Looper's SDK returns no server timings for a request, so queueing and
+  decoding can't be told apart.
+- Nothing here touches GPU kernels, the serving engine or multi-node training. Those are behind Looper's API.
 
 ## Files
 
 | path | purpose |
 |---|---|
 | `train.py` | the training loop and its flags |
-| `step_trace/` | trace, summary, page, canary, reward fix, connections, on-demand sandbox |
-| `lab/` | experiments |
-| `results/` | forecasts, raw rows and reports |
-| `docs/practices.md` | which inference and RL practices are applied, and which are not |
+| `step_trace/` | trace, step-time report, page, reward guard and fixes |
+| `results/` | forecasts, raw rows and write-ups |
+| `lab/` | the experiments, one script each |
+| `docs/` | [experiment log](docs/experiments.md), [practices applied and not](docs/practices.md) |
 | `tests/` | offline tests with a stand-in trainer, sampler and grader |
+
+Apache 2.0, like the cookbook.

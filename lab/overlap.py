@@ -5,7 +5,8 @@ while a step trains, at the price of attempts from weights one step old. Here th
 0 is the recipe's order, 1 lets one more batch run ahead. Arms go 0, 1, 1, 0, each a fresh LoRA on the same problems in the same order.
 
     uv run python -m lab.overlap forecast      free: replays the long run's traces through the loop's rules
-    uv run python -m lab.overlap run           about $3; needs Docker, the key and problems/
+    uv run python -m lab.overlap run           about $5; needs Docker, the key and problems/
+    uv run python -m lab.overlap finish        the arms a budget stop left out, added to the same file
 """
 import asyncio, dataclasses, heapq, json, os, statistics as st, sys, time
 from collections import defaultdict
@@ -96,8 +97,9 @@ async def main():
             found = {lag: replay(some, lag) for lag in (0, 1)}
             print(name, {lag: round(pace(e), 1) for lag, (e, _) in found.items()}, "speedup", round(pace(found[0][0]) / pace(found[1][0]), 2), "stale", found[1][1])
         return
-    if sys.argv[1:] != ["run"]: raise SystemExit(__doc__)
-    if OUT.exists(): raise SystemExit(f"{OUT} exists; move it first.")
+    if sys.argv[1:] not in (["run"], ["finish"]): raise SystemExit(__doc__)
+    kept = json.loads(OUT.read_text()) if sys.argv[1] == "finish" else None
+    if kept is None and OUT.exists(): raise SystemExit(f"{OUT} exists; move it first.")
     import train
     from looper_cookbook.message_formatters.models import message_formatter
     from looper_cookbook.sandboxes.docker import DockerSandbox
@@ -110,12 +112,12 @@ async def main():
     formatter = message_formatter(args.model, AutoTokenizer.from_pretrained(args.model), enable_thinking=False); sandbox = DockerSandbox.Config(image=args.image, memory_mb=1024, cpus=1.0)
     found = train.fitting(train.saved(Path("problems/train-mixed.json"), None), formatter, room=args.max_episode_tokens - args.max_turn_tokens)
     tasks = [train.on_demand(train.hoisting(train.deepcoder.task(p, sandbox=sandbox, max_episode_tokens=args.max_episode_tokens))) for p in found]
-    arms, spent = [], 0.0
+    arms, spent = (kept["arms"], kept["usd_estimate"]) if kept else ([], 0.0)
     async with await ServiceClient.Config(project=os.environ.get("LOOPER_PROJECT", "step-trace"), display_name="overlap").build(runtime=roomy()) as service:
         load = metered(sandbox, sorted([await timed(sandbox) for _ in range(3)])[1])
-        for lag in ORDER:
-            if spent + (spent / len(arms) if arms else 0) > STOP_USD: print("stopping: the next arm could pass the budget"); break
-            arms.append(await arm(service, lag, tasks, formatter, load, args, train)); spent += dollars(arms[-1])
+        for lag in ORDER[len(arms):]:
+            if not kept and spent + (spent / len(arms) if arms else 0) > STOP_USD: print("stopping: the next arm could pass the budget"); break
+            arms.append(await arm(service, lag, tasks, formatter, load, args, train) | dict(ended=time.strftime("%H:%M"))); spent += dollars(arms[-1])
             OUT.write_text(json.dumps(dict(at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), usd_estimate=round(spent, 2), arms=arms), indent=1)); print(f"arm done, about ${spent:.2f}", flush=True)
     if len(arms) == len(ORDER): print(json.dumps(compare(arms)))
 
