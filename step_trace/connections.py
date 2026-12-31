@@ -11,8 +11,16 @@ def limits(connections=CONNECTIONS):
 
 
 def roomy(connections=CONNECTIONS):
-    """A ServiceClient.Runtime whose transport has that many connections: ServiceClient.Config.build(runtime=roomy()).
-    An explicit transport ignores proxy settings in the environment. The SDK gives sampling a pool of its own, so that long
-    waits cannot hold up its heartbeats; one transport puts both in the same pool, so keep requests well under the limit."""
-    from looper_sdk import ServiceClient
-    return ServiceClient.Runtime(transport=httpx.AsyncHTTPTransport(limits=limits(connections)))
+    """What ServiceClient.Config.build(runtime=roomy()) needs: a runtime whose transports have that many connections.
+    An explicit transport ignores proxy settings in the environment."""
+    return _Runtime(connections)
+
+
+class _Runtime:
+    """Stands in for ServiceClient.Runtime. The SDK reads `transport` once for its heartbeats and training calls and once for
+    sampling, so that long waits on samples cannot hold up a heartbeat. A new transport each time keeps the two apart; one shared
+    transport would put them back in the same pool."""
+    storage_transport = None
+    def __init__(self, connections): self.connections = connections
+    @property
+    def transport(self): return httpx.AsyncHTTPTransport(limits=limits(self.connections))

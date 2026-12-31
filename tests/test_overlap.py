@@ -6,16 +6,31 @@ from step_trace import waits
 
 class OverlapTest(unittest.TestCase):
     def test_in_turns_a_step_costs_its_slowest_group_and_its_training(self):
-        ends, stale = overlap.replay([([10, 30], 20)] * 4, lag=0, count=2)
+        ends, stale = overlap.replay([([10, 30], 20)] * 4, lag=0)
         self.assertEqual((ends, stale), ([50, 100, 150, 200], 0))
 
     def test_overlapped_steps_cost_the_longer_half_when_training_is_longer(self):
-        ends, _ = overlap.replay([([10, 10], 20)] * 6, lag=1, count=2)
+        ends, _ = overlap.replay([([10, 10], 20)] * 6, lag=1)
         self.assertEqual(overlap.pace(ends), 20)
 
     def test_a_group_two_steps_old_is_dropped(self):
-        ends, stale = overlap.replay([([1, 90], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20)], lag=1, count=2)
+        ends, stale = overlap.replay([([1, 90], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20), ([1, 1], 20)], lag=1)
         self.assertEqual(stale, 1)
+
+    def test_a_short_step_does_not_borrow_the_next_steps_groups(self):
+        ends, _ = overlap.replay([([10, 10], 5), ([10], 5), ([40, 40], 5)], lag=0)
+        self.assertEqual(ends, [15, 30, 75])
+
+    def test_the_budget_holds_on_a_first_run_and_on_a_resumed_one(self):
+        self.assertTrue(overlap.affordable([], 0.0, 4.5))
+        self.assertFalse(overlap.affordable([1, 2, 3], 4.0, 4.5))
+        self.assertTrue(overlap.affordable([1, 2, 3], 4.0, 6.0))
+
+    def test_an_unread_cost_stops_the_run(self):
+        full = dict(prompt=1_000_000, generated=1_000_000, cached=0, requests=2, unread=0)
+        self.assertAlmostEqual(overlap.dollars(dict(tokens=full)), 0.15 + 0.41 + 1.5)
+        for tokens in ({}, full | dict(unread=1)):
+            with self.assertRaises(SystemExit): overlap.dollars(dict(tokens=tokens))
 
     def test_only_a_clean_split_counts(self):
         arm = lambda lag, s: dict(lag=lag, step_ends=[s * i for i in range(1, 6)])

@@ -83,7 +83,8 @@ async def main():
                     rows += pair[0] + pair[1]
                     out.write_text(json.dumps(dict(at=time.strftime("%Y-%m-%dT%H:%M:%S%z"), checkpoint=checkpoint, rows=rows, usd=cost(spent)), indent=1))
                 print(f"{min(start + CHUNK, len(fitted))} of {len(fitted)} problems, ${cost(spent) or 0:.2f}", flush=True)
-                if (cost(spent) or 0) > given.stop_usd: print("stopping: budget"); break
+                if not spent or spent.get("unread"): print("stopping: Looper did not say what every request cost; look at the Billing page"); break
+                if cost(spent) > given.stop_usd: print("stopping: budget"); break
         finally:
             await base.stop(); await trained.stop()
     for limit in limits: print(json.dumps(compare(rows, limit)))

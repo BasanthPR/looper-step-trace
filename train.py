@@ -4,7 +4,8 @@ Reinforcement learning (GRPO, LoRA) on DeepCoder's training problems, measured o
 after. Built on Goaly's Code RL recipe, with four additions: a trace of every attempt, a guard that keeps a busy machine from
 failing right answers, tool sandboxes that start only when the model first uses them, and a token budget.
 """
-import argparse, asyncio, csv, dataclasses, json, math, os, random, time
+import argparse, asyncio, csv, dataclasses, hashlib, json, math, os, random, time
+from importlib.metadata import version
 from pathlib import Path
 from uuid import uuid4
 
@@ -153,7 +154,7 @@ async def run(args, trainer, sampler, formatter, train_tasks, eval_tasks, out, w
         async with watching(recorder): episodes, health = await guarded(attempts, runtime, sampler, recorder, load, args.canary_slowdown)
         groups = [episodes[i:i + args.group_size] for i in range(0, len(episodes), args.group_size)]
         began = time.monotonic(); result, state = await train_rl.train_step(trainer, groups, loop, step=step - offset); train_s = time.monotonic() - began
-        await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, trainer=diagnostics(result), **health)
+        await recorder.usage(); recorder.save(out / f"step{step + 1:03}.json", step=step + 1, on_demand=on, train_and_publish_s=train_s, saved_state=state is not None, trainer=diagnostics(result), **health)
         s = summary(recorder.trace(), limits=(1024,)); cost = spent(episodes); used += cost
         if state is not None: note(checkpoint=state.id, checkpoint_step=step + 1, checkpoint_tokens_used=used)
         hoisted = sum(needs_hoisting(messages) is not None for _, messages, _ in recorder.graded.values())   # would have failed unfixed
@@ -207,6 +208,12 @@ def saved(path, read):
     return [deepcoder.Problem(**{**p, "tests": tuple(CodeTest(**t) for t in p["tests"])}) for p in json.loads(path.read_text())]
 
 
+def made_with(train, held):
+    """What a later run must match to be comparable, and what the settings alone don't say."""
+    digest = lambda problems: hashlib.sha256(json.dumps([dataclasses.asdict(p) for p in problems], sort_keys=True).encode()).hexdigest()[:16]
+    return dict(train_sha256=digest(train), held_out_sha256=digest(held), **{name: version(name) for name in ("goaly-looper", "goaly-looper-cookbook", "transformers")})
+
+
 async def main():
     from looper_cookbook.message_formatters.models import message_formatter
     from looper_cookbook.sandboxes.docker import DockerSandbox
@@ -224,7 +231,7 @@ async def main():
     held = saved(Path("problems") / "livecodebench.json", lambda: data.problems("test", subsets=["lcbv5"]))
     leaked = set(data.leaks(train, held))     # no problem we train on may be one we measure on
     print(f"{len(leaked)} training problems repeat a held-out one and are left out", flush=True)
-    facts = dict(leaked_training_problems=len(leaked), training_problems_checked=len(train))
+    facts = dict(leaked_training_problems=len(leaked), training_problems_checked=len(train), made_with=made_with(train, held))
     train_tasks, eval_tasks = make([p for i, p in enumerate(train) if i not in leaked]), make(held[:args.eval_problems])
     attempts = args.batch_size * args.group_size; print(f"{len(train_tasks)} training problems, {len(eval_tasks)} held out, {args.steps * attempts} training attempts at most")
     config = TrainingConfig(**(dict(init_checkpoint_id=resumed["checkpoint"]) if resumed else dict(model=args.model)), kind=Lora(rank=32), max_seq_len=args.max_episode_tokens, tokens_per_step=attempts * args.max_episode_tokens,

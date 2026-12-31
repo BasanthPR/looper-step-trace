@@ -12,7 +12,8 @@ on this machine's monotonic clock. Looper reports token counts instead, prefix-c
 """
 import asyncio, contextlib, dataclasses, itertools, json, time
 from contextlib import contextmanager
-from looper_cookbook.environments.base import Environment
+from looper_cookbook.environments.base import Environment, refusal
+from step_trace.lazy import LazyEnvironment
 from looper_cookbook.verifiers.base import Verifier
 
 class Recorder:
@@ -106,6 +107,8 @@ class _Environment(Environment):
     def sandbox(self): return self.inner.sandbox
     async def execute(self, action): return await self.inner.execute(action)
     async def step(self, action):
+        if isinstance(self.inner, LazyEnvironment) and self.inner.inner is None and refusal(action, self.tools) is None:
+            with self.r.span(self.me, "environment"): await self.inner.start()      # a start, so it neither holds a grader nor counts as tool time
         async with self.r.turn(self.me):
             with self.r.span(self.me, "tool"): return await self.inner.step(action)
     async def close(self): await self.inner.close()

@@ -94,8 +94,10 @@ class Recording(unittest.TestCase):
         self.assertTrue(all(s["end"] - s["start"] >= .09 for s in r.spans if s["stage"] == "sample"))
         self.assertGreater(summary(json.loads(json.dumps(dict(attempts=r.attempts, spans=r.spans))))["last_first_request_s"], .04)
     def test_a_lazy_environment_starts_only_for_the_attempt_that_calls_the_tool(self):
-        episodes, _, built = self.run_batch(lazy=True)
+        episodes, r, built = self.run_batch(lazy=True)
         self.assertEqual([e.reward for e in episodes], [1.0] * 3); self.assertEqual(len(built), 1)
+        took = lambda stage: [s["end"] - s["start"] for s in r.spans if s["stage"] == stage]
+        self.assertGreater(max(took("environment")), .045); self.assertLess(max(took("tool")), .075)    # the 0.05 s start is not counted as the 0.03 s tool run
 
 @contextlib.asynccontextmanager
 async def unwatched(_): yield

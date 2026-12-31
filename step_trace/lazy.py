@@ -17,8 +17,11 @@ class LazyEnvironment(Environment):
     def tools(self): return self._tools
     @property
     def sandbox(self): return self.inner.sandbox if self.inner else None
-    async def execute(self, action):
+    async def start(self):
+        """Starts the sandbox if it is not running. The tracer calls this first, so that a start is timed as a start."""
         if self.inner is None: self.inner = await self._config.build()
+    async def execute(self, action):
+        await self.start()
         return await self.inner.execute(action)
     async def close(self):
         if self.inner is not None: await self.inner.close()
