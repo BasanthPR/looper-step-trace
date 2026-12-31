@@ -39,6 +39,17 @@ ANSWER_TOKENS, SEQ_LEN = 1024, 16_384
 IN_FLIGHT, TRIES = 64, 3
 MOST_TOKENS = 3_000_000  # per model, prompt and answer: stops a run that costs more than planned
 
+# The paper's Table 5: GPT-4.1's macro F1 and the typical physician's, by theme.
+PAPER = {
+    "emergency_referrals": (0.662, 0.647),
+    "communication": (0.610, 0.618),
+    "hedging": (0.679, 0.640),
+    "complex_responses": (0.572, 0.569),
+    "health_data_tasks": (0.683, 0.730),
+    "global_health": (0.706, 0.648),
+    "context_seeking": (0.706, 0.646),
+}
+
 
 def chosen(rows, size=ROWS):
     """The rows graded, each with its place in the file."""
@@ -110,12 +121,22 @@ def interval(rows, measure, draws=2000, seed=0):
     return values[int(0.025 * draws)], values[int(0.975 * draws)]
 
 
-def by_theme(rows, measure):
-    """The measure within each theme, averaged by rows, as the paper's Table 5 reads."""
+def theme_of(category):
+    """The theme of one of the 34 criteria, such as cluster:hedging_no-uncertainty_hedges."""
+    name = category.removeprefix("cluster:")
+    return next(theme for theme in PAPER if name.startswith(theme))
+
+
+def themed(rows):
     themes = defaultdict(list)
     for row in rows:
-        themes[row["theme"]].append(row)
-    return sum(measure(group) * len(group) for group in themes.values()) / len(rows)
+        themes[theme_of(row["theme"])].append(row)
+    return themes
+
+
+def by_theme(rows, measure):
+    """The measure within each theme, averaged by rows."""
+    return sum(measure(group) * len(group) for group in themed(rows).values()) / len(rows)
 
 
 async def grade(sampler, formatter, row, meter):
@@ -220,6 +241,16 @@ def score():
         print(f"| {label} | {value:.3f} | | | |")
     said = st.fmean(label for r in every for label in r["labels"])
     print(f"| physicians, against each other | {physicians(every):.3f} | | {said:.0%} | |")
+    print()
+    names = list(graded)
+    columns = [*names, "physicians here", "GPT-4.1 (paper)", "physicians (paper)"]
+    print("| theme | rows | " + " | ".join(columns) + " |")
+    print("|---" * (len(columns) + 2) + "|")
+    groups = {name: themed([r for r in graded[name] if r["met"] is not None]) for name in names}
+    for theme, mine in themed(every).items():
+        values = [agreement(groups[name][theme]) for name in names]
+        values += [physicians(mine), *PAPER[theme]]
+        print(f"| {theme} | {len(mine)} | " + " | ".join(f"{v:.3f}" for v in values) + " |")
 
 
 async def main():

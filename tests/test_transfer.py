@@ -334,3 +334,10 @@ class HealthGrader(unittest.TestCase):
         rows = [{"n": n} for n in range(50)]
         self.assertEqual(health.chosen(rows, 5), health.chosen(rows, 5))
         self.assertEqual([place for place, _ in health.chosen(rows, 50)], list(range(50)))
+
+    def test_every_criterion_falls_in_one_of_the_papers_seven_themes(self):
+        self.assertEqual(health.theme_of("cluster:hedging_no-uncertainty_hedges"), "hedging")
+        self.assertEqual(
+            health.theme_of("cluster:communication_health-professional_tailored"), "communication"
+        )
+        self.assertEqual(len(health.PAPER), 7)
