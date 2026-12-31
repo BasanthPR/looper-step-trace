@@ -120,7 +120,9 @@ I ran them on the other three in Goaly's Recipe Hub.
   doubted the second, and I was wrong.
 - **2048 with my own reward.** I added the value of the last board, so the 24-move cap wouldn't cut the game off. The reward climbed and the 24-move score fell
   from 112 to 17: the model had learned that not moving costs nothing. A player that never moves scores as well as a good one under that reward. I had left
-  out the discount that the [method I cited](https://arxiv.org/abs/1712.00378) relies on.
+  out the discount that the [method I cited](https://arxiv.org/abs/1712.00378) relies on. A charge for each missed move fixed the collapse, checked for free
+  first. Whole games then rose to 2,115 against the recipe's 1,892, too small a gap to call, while the 24-move score stayed clearly below the recipe's. I'd
+  keep the recipe's reward.
 - **Health** ([`healthbench`](results/transfer/health_what_happened.md)). It needs graders from outside Goaly, so I asked whether a model on Looper could
   grade instead. On 1,000 physician-graded rubric checks, a 35B agreed with physicians about as well as they agree with each other (macro F1 0.652 and
   0.655). On strict factual accuracy it passed 9% of answers where physicians passed 85%.
@@ -149,7 +151,7 @@ I ran them on the other three in Goaly's Recipe Hub.
 1. Run lags 0 and 1 for long enough to compare what the models learn, scored at two token limits. Speed only counts if the learning holds.
 2. Find what slows training beside sampling. That needs server timings for the update, the publication and the samples in flight.
 3. Repeat the main run with a third turn and see whether the agent keeps testing its code.
-4. Make a refused move end the 2048 game and add a discount, checked against a player that never moves before any paid run.
+4. Score the 2048 recipe over whole games at each check, not only its 24 moves. With the fixed reward, the two ranked the trained models differently.
 5. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
    In my traces grading mattered more as the answers got shorter.
 

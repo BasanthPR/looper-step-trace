@@ -1,4 +1,4 @@
-# 2048: against its forecasts (about $17 for everything on the two recipes)
+# 2048: against its forecasts
 
 Forecasts: [the recipe's run](forecast.md) and [the new reward](worth_forecast.md), both committed before any result. Goaly's `openenv-2048` recipe trains
 Qwen3.5-4B to play 2048 with GRPO. Its reward is the points earned in 24 moves. I ran 40 of its 200 steps twice, changing only the reward:
@@ -59,6 +59,31 @@ I first suggested adding a 0.99 discount a move. **That doesn't work**, and the 
 pairs. Its moves cost the board about 17 points each, far more than waiting loses to the discount.
 
 Charging 50 points for each move not made does work in the same check (99%). [Its forecast](fixed_forecast.md) was committed before the paid run.
+
+## The fix, run
+
+The same model, boards, 40 steps and settings, on the same 64 boards. The run cost about $4.60 at the 4B's billed prices, worked out from its token counts.
+
+| Player | After 24 moves | Whole game | Moves | Takes the biggest merge | Refused moves a game |
+|---|---|---|---|---|---|
+| Untrained model | 112 | 1,444 | 144 | 53% | 3.5 |
+| After the recipe's training | 131 | 1,892 | 173 | 76% | 0.3 |
+| After the last board, less 50 a missed move | 109 | **2,115** | 195 | 46% | 4.4 |
+
+The model did not stop moving, and its whole games beat the untrained model by 672 points (345 to 1,008). The forecasts did less well:
+
+| Forecast | What happened | Verdict |
+|---|---|---|
+| Refused moves under 1 a game | 4.4 | Wrong |
+| 24 moves above untrained, and near the recipe's | 109, which is 22 below the recipe (15 to 29) | Wrong |
+| Whole game above untrained, no clear difference from the recipe | +672 on untrained, +224 on the recipe (-136 to 587) | Right |
+| Refused moves fall during training | 0.85 a game in steps 1 to 8, 0.90 in steps 33 to 40 | Wrong |
+
+The two measures rank the trained models differently. At 24 moves the recipe's reward is clearly ahead. Over whole games the fixed reward is 224 points ahead,
+too little to tell apart on 64 boards. It also takes the biggest merge less often than before training, closer to the corner player's 41%. Whether more steps
+would make that pay, I don't know.
+
+**I would keep the recipe's reward.** It is ahead at 24 moves, not clearly behind over whole games, refuses far fewer moves, and needs no playouts.
 
 ## What went wrong along the way
 

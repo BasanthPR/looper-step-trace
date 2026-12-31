@@ -103,4 +103,5 @@ the game and includes none of its code.
 
 **Added after the runs.** I then tried a second 2048 reward that also counts what the last board is worth. It failed: with no discount, waiting cost
 nothing and the model stopped moving ([what happened](../results/transfer/game2048_what_happened.md#my-reward-taught-the-model-not-to-move)). A free check
-against a player that does nothing would have caught it before I paid.
+against a player that does nothing would have caught it before I paid. With 50 points charged for each missed move the model kept moving, but the reward
+did not beat the recipe's: clearly behind at 24 moves, not clearly ahead over whole games. The recipe's stays.
