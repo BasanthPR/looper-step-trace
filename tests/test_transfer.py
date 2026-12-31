@@ -11,7 +11,7 @@ from unittest import mock
 
 import fakes
 
-from transfer import game2048, health, players, playouts, translate
+from transfer import game2048, health, healthrl, players, playouts, translate
 from transfer.stats import paired, verdict
 
 BOARD = [2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2]
@@ -286,6 +286,46 @@ class Sentences(unittest.TestCase):
                 arm["batch"] * arm["steps"] / (5 if arm["pairs"] == "five" else translate.PAIRS)
             )
             self.assertEqual(passes, 10 if name == "five pairs" else 1)
+
+
+class HealthGraderOnLooper(unittest.TestCase):
+    def test_score_and_its_parts(self):
+        rows = [
+            dict(score=0.5, points=[5, -2], met=[True, False], tokens=100),
+            dict(score=-0.5, points=[5, -2], met=[False, True], tokens=300),
+        ]
+        out = healthrl.summary(rows)
+        self.assertEqual(out["score"], 0.0)
+        self.assertEqual(out["positive"], 50.0)
+        self.assertEqual(out["penalties"], 50.0)
+        self.assertEqual(out["tokens"], 200)
+
+    def test_a_gain_that_is_only_length_vanishes_at_equal_length(self):
+        longer = [0, 100, 200, 300]
+        gain, low, high = healthrl.at_equal_length([0.0, 1.0, 2.0, 3.0], longer)
+        self.assertAlmostEqual(gain, 0.0)
+        self.assertAlmostEqual(low, 0.0)
+        self.assertAlmostEqual(high, 0.0)
+
+    def test_a_gain_at_every_length_survives(self):
+        self.assertAlmostEqual(healthrl.intercept([2.0, 2.0, 2.0], [10, 50, 90]), 2.0)
+        self.assertAlmostEqual(healthrl.intercept([2.0, 4.0], [7, 7]), 3.0)
+
+    def test_the_cookbook_judge_asks_the_model_on_looper(self):
+        from looper_cookbook.verifiers.llm_judge.base import JudgeClient
+
+        class Fixed:
+            async def ask(self, messages, config):
+                return f"{config.model}: {messages[0]['content']}"
+
+        before = JudgeClient._send
+        try:
+            healthrl.on_looper({healthrl.JUDGE: Fixed()})
+            client = JudgeClient(healthrl.judge_config(healthrl.JUDGE, 0.0, 16))
+            said = asyncio.run(client.ask([{"role": "user", "content": "hi"}], str))
+        finally:
+            JudgeClient._send = before
+        self.assertEqual(said, f"{healthrl.JUDGE}: hi")
 
 
 if __name__ == "__main__":
