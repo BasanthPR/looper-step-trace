@@ -62,7 +62,7 @@ general, or less exploration, could do the same. A run with a third turn would t
 
 These are averages over groups with mixed scores, the only ones GRPO learns from, using the sample standard deviation as Looper does.
 
-*Corrected twice.* I missed the drop when I first wrote the run up, and a review found it in the traces. I then wrote that the reward had
+*Corrected twice.* I missed the drop when I first wrote the run up, and a review found it in the traces. The stock recipe prints `turns`, which would have hinted at it, but my loop did not. I then wrote that the reward had
 taught the agent to skip testing from the start. That compared only some of the attempts, and the table shows it is wrong for steps 1 to 9.
 `used_tool` is now printed every step.
 

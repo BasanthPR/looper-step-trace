@@ -108,8 +108,8 @@ models. I found the paper after seeing the result. Mine is one small case of it,
 
 ![Share of attempts that called the testing tool at each training step](docs/figures/tool_use.svg)
 
-By the end the agent had almost stopped calling the tool that runs its code. I missed this in my first write-up, because the score was going up and
-nothing I printed showed it. My first explanation, that the reward had punished the tool all along, was wrong too. In steps 1 to 9 the attempts
+By the end the agent had almost stopped calling the tool that runs its code. I missed this in my first write-up. The score was going up, and
+my training loop had dropped `turns`, a number the stock recipe prints that would have hinted at it. My first explanation, that the reward had punished the tool all along, was wrong too. In steps 1 to 9 the attempts
 that used the tool scored better than the rest of their groups.
 
 I don't know the cause. The two-turn limit is my main suspect, because an attempt that spends its last turn on a tool call can't answer
@@ -122,7 +122,7 @@ afterwards. A run with a third turn would test that. `used_tool` is now printed 
 | In the first trial 81% of the generated tokens went to groups where every attempt scored the same, which teach GRPO nothing | Screened 300 problems and kept the 93 the base model solves sometimes. The main run wasted 17%, though it differed in other ways as well |
 | Past 100 requests in flight, requests waited up to 16.5 s (p95) just to be accepted | Traced it to the HTTP client's default of [100 connections](https://www.python-httpx.org/advanced/resource-limits/). With 512 it was 2.3 to 3.7 s. This was a separate [load test](results/pool_what_happened.md); the main run never had more than 64 in flight |
 | With 24 or more graders on 8 CPUs, [correct programs timed out and scored 0](results/grader_load_forecast.md) | Grade 8 at a time, with a known-good program running beside them. If it slows past 1.5 times, that step is graded again |
-| The grader failed correct programs that begin with `from __future__` | Moved those lines to the top before grading ([fix](step_trace/future.py)) |
+| Correct programs that begin with `from __future__` fail in the grader, a gap the recipe's own README lists | Moved those lines to the top before grading ([fix](step_trace/future.py)) |
 | At temperature 0, only 5 of 16 prompts [gave the same answer twice](results/repeat.json) | Stopped treating one benchmark score as exact. [Batching](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) causes this on other systems; I don't know the cause here |
 
 ## What it doesn't show

@@ -51,6 +51,7 @@ steps will not show which loss is better; they can show whether the trace moves 
   not skill.
 - Write the forecast and the rule for a surprising result before the run, and commit them.
 - Repeat one measurement. The hosted sampler does not repeat at temperature 0.
-- Look at what the model does, not only its score. Tool use fell from 53% to 1% of attempts and no score showed it.
+- Look at what the model does, not only its score. Tool use fell from 53% to 1% of attempts while the score rose. The stock recipe prints `turns`,
+  which would have hinted at it, and my loop had left it out.
 - Compare all the attempts before naming a cause. Leaving out the cut-off ones made the tool look bad when it was ahead.
 - Search for the finding before writing it up. The shorter-answers effect had been published a month earlier.

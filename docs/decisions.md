@@ -7,13 +7,13 @@ Four choices that shaped the project, what else I considered, and what each one 
 **Accepted, 29 December 2026.**
 
 **Context.** I wanted to know what a step waits for. The SDK version used here returns finished answers and token counts, with no server
-timings, and the recipe reports one time for the whole rollout.
+timings, and the stock loop the recipe uses reports no step times.
 
 **Considered**
 
 | Option | For | Against |
 |---|---|---|
-| Use the recipe's own metrics | Nothing to build | An average hides the one attempt a step waits for |
+| Use the async loop's metrics, `time/wait_s` and `time/train_s` | Nothing to build | They say how long a step waited, not which attempt it waited for or why |
 | Wrap the client, sandbox and grader, and record each attempt | Shows the last attempt and what it was doing | Can't separate queueing from decoding on the server |
 | Fork the recipe and time it from inside | Full control | I would then be measuring my fork |
 
