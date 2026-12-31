@@ -1,8 +1,8 @@
 # The 20-step run, and why its headline number is not what it looks like (29 Dec 2026)
 
-LiveCodeBench went from 84 to 111 of 279. The gain is concentrated at the recipe's own limit of 2,048 tokens a turn, where the base
-model is often cut off. Both models were run again with more room, and the lead shrinks with it: 32 problems at 2,048 tokens, 9 at 6,144,
-and 7 behind at 16,384. There is no evidence here of better programming.
+LiveCodeBench went from 84 to 111 of 279. The gain depends on the token limit. At the recipe's 2,048 tokens a turn the
+base model is often cut off, and the trained model leads by 32 problems. With more room the lead shrinks: 9 at 6,144 tokens, and 7 behind at
+16,384. Solving more within a real budget is an improvement. I have no clear evidence of better programming beyond that.
 
 ## The run
 
@@ -51,16 +51,18 @@ The recipe gives the model a tool that runs its program. By the end it had almos
 
 It is not the choice of problems: on the 31 problems seen both early and late, use fell from 140 of 248 attempts to 3 of 248.
 
-**At first the reward favoured the tool.** In steps 1 to 9, tool users scored above their group's mean (+0.18 standard deviations) and
-the others below it (-0.20), largely because direct answers were often cut off. By steps 10 to 12 answers were shorter, few were cut off, and
-that advantage was gone (-0.04 against +0.03).
+**At first the reward favoured the tool.** In steps 1 to 9, tool users scored above their group's mean (+0.17 standard deviations) and
+the others below it (-0.18), largely because direct answers were often cut off. By steps 10 to 12 answers were shorter, few were cut off, and
+that advantage was gone (-0.03 against +0.03).
 
 **What was left against the tool may be the two-turn limit.** An attempt that spends its last turn on a tool call can't answer
 afterwards, and those were right 5 times in 113. In step 12, 12 of the 18 tool attempts ended that way, and use fell from 18 of 40
 attempts to 8 of 64 in the next step. That is suggestive, no more: step 12 had only 5 problems, and use was already falling by step 10. Shorter answers in
 general, or less exploration, could do the same. A run with a third turn would test it; I have not done one.
 
-*Corrected twice.* I missed the drop when I first wrote the run up, and a reviewer found it in the traces. I then wrote that the reward had
+These are averages over groups with mixed scores, the only ones GRPO learns from, using the sample standard deviation as Looper does.
+
+*Corrected twice.* I missed the drop when I first wrote the run up, and a review found it in the traces. I then wrote that the reward had
 taught the agent to skip testing from the start. That compared only some of the attempts, and the table shows it is wrong for steps 1 to 9.
 `used_tool` is now printed every step.
 
@@ -114,6 +116,9 @@ zero does not show there is no gain: 279 problems would usually miss a true gain
 Choosing problems by whether the base model finished favours it, so 100 against 107 does not prove harm (15 gained, 22 lost).
 But it means "about as accurate" holds only up to 6,144 tokens. I had expected 6,144 to cut almost nothing, against my own
 earlier [length study](../lengths.md), where 17 of 48 answers reached it.
+
+A longer turn needs a longer episode, so the turn limit is not the only thing that moves. The episode limit was 8,192, 12,288 and 22,528 tokens
+in the three checks.
 
 ### With 16,384 tokens
 

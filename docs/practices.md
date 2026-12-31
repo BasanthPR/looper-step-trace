@@ -35,9 +35,9 @@ Little's law.
 | Check the reward before trusting it | Known-answer canaries every step; `from __future__` fix; answers regraded when the machine slows |
 | Watch truncation: a cut-off answer scored 0 rewards brevity, not skill (DAPO's overlong filtering and soft penalty) | Measured (58% of first answers at 2,048) and counted per step. `--length-penalty` turns on the cookbook's soft penalty |
 | DAPO's wider upper clip; Dr. GRPO's undivided advantage | `--loss dapo`, `--loss dr-grpo`, from Looper's SDK |
-| DAPO's dynamic sampling: resample until every group can teach | Looper has it as `drop_tied_groups` in `train_rl_async`, and the Health RL recipe turns it on. **Not used here:** the problems were screened once instead, which took wasted tokens from 81% to 17% |
+| DAPO's dynamic sampling: resample until every group can teach | Looper has it as `drop_tied_groups` in `train_rl_async`, and the Health RL recipe turns it on. **Not used here:** the problems were screened once instead. Tokens in groups that can't teach were 81% in the two-step trial and 17% in the main run, but the runs differ in length and in how far the model had trained, so the screen can't take all the credit |
 | Leave cut-off answers out of the loss (DAPO, DeepCoder) | **Not done:** the recipe scores them 0, and the long run shows what that teaches |
-| Overlap sampling with training (`train_rl_async`) | Tested against the recipe's order in `results/overlap.md` |
+| Overlap sampling with training (`train_rl_async`) | Tested at a policy lag of 0 and 1 in `results/overlap.md` |
 | Held-out set with a leak check, and an interval on the change | 279 LiveCodeBench problems, shingle overlap with a planted-copy control, paired bootstrap |
 
 ## Rule for changes
