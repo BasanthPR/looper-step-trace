@@ -23,7 +23,7 @@ Little's law.
 |---|---|
 | Prompt caching (ch. 9) | Measured: shared prefixes are cached and billed at a fifth of the price |
 | Ask for n answers in one request | Measured: an eighth of the prompt tokens; 2x faster with 512-token answers, 1.25x with 2,048. **Not yet in the recipe** |
-| Size the client's connection pool to its concurrency | Fixed in the recipe. A-B-B-A at 12 arrivals a second: acceptance p95 13 to 16 s on the SDK's pool, 2.3 to 3.7 s on 512 (`results/steady_pool.md`) |
+| Size the client's connection pool to its concurrency | Matters past 100 requests in flight, which the training run never reached. A-B-B-A at 12 arrivals a second: acceptance p95 13 to 16 s on the SDK's pool, 2.3 to 3.7 s on 512 (`results/steady_pool.md`) |
 | Hedge slow requests (*The Tail at Scale*) | **Not used:** it pays for duplicate generation; one 60 s stall in all runs |
 | Quantization, distillation, speculative decoding, batching, parallelism (ch. 9) | **The provider's side.** A hosted sampler gives no control over them |
 
@@ -33,14 +33,16 @@ Little's law.
 |---|---|
 | GRPO learns only from groups whose rewards differ | Counted every step; cost is reported per such group |
 | Check the reward before trusting it | Known-answer canaries every step; `from __future__` fix; answers regraded when the machine slows |
-| Watch truncation: a cut-off answer scored 0 is noise (DAPO, overlong filtering and soft penalty) | Measured (58% of first answers at 2,048) and counted per step. `--length-penalty` turns on the cookbook's soft penalty |
+| Watch truncation: a cut-off answer scored 0 rewards brevity, not skill (DAPO's overlong filtering and soft penalty) | Measured (58% of first answers at 2,048) and counted per step. `--length-penalty` turns on the cookbook's soft penalty |
 | DAPO's wider upper clip; Dr. GRPO's undivided advantage | `--loss dapo`, `--loss dr-grpo`, from Looper's SDK |
-| DAPO's dynamic sampling: resample until every group can teach | **Not used:** costs more sampling; the informative share is measured first |
+| DAPO's dynamic sampling: resample until every group can teach | Looper has it as `drop_tied_groups` in `train_rl_async`, and the Health RL recipe turns it on. **Not used here:** the problems were screened once instead, which took wasted tokens from 81% to 17% |
+| Leave cut-off answers out of the loss (DAPO, DeepCoder) | **Not done:** the recipe scores them 0, and the long run shows what that teaches |
+| Overlap sampling with training (`train_rl_async`) | Tested against the recipe's order in `results/overlap.md` |
 | Held-out set with a leak check, and an interval on the change | 279 LiveCodeBench problems, shingle overlap with a planted-copy control, paired bootstrap |
 
 ## Rule for changes
 
-Both flags are off. One change at a time, a forecast committed before the run, and the same problems either side. Twenty
+`--loss` and `--length-penalty` are off by default. One change at a time, a forecast committed before the run, and the same problems either side. Twenty
 steps will not show which loss is better; they can show whether the trace moves as forecast.
 
 ## Before believing a gain (learned from the 20-step run)
@@ -48,5 +50,6 @@ steps will not show which loss is better; they can show whether the trace moves 
 - Score both models at a token limit neither should hit. A limit that cuts one of them more than the other measures length,
   not skill.
 - Write the forecast and the rule for a surprising result before the run, and commit them.
-- Repeat one measurement. The hosted sampler does not repeat at temperature 0, so one pass has noise that an interval over
-  problems does not show.
+- Repeat one measurement. The hosted sampler does not repeat at temperature 0.
+- Look at what the model does, not only its score. Tool use fell from 53% to 1% of attempts and no score showed it.
+- Search for the finding before writing it up. The shorter-answers effect had been published a month earlier.

@@ -13,5 +13,13 @@ Tokens a second rose from about 6,800 to 8,300 (23%). Median acceptance time did
 **Reading it:** the connection limit caused most of the slow acceptance. The wide arm raises the connections kept alive
 (20 by default) as well as the limit (100), so this does not separate the two.
 
+**Separated later, for free** (`lab/pool_local.py`, `results/pool_local.json`, one run an arm): against a server on this machine that
+accepts at once, the same arrivals waited 16 s at p95 with 100 connections and 20 kept alive, 30 s with 100 and 100, and
+about 0.02 s with 512, whichever number was kept alive. The limit is the cause.
+
+**When it matters:** only past 100 requests in flight. The 20-step run peaked at 64, so it gained nothing from this. With the
+recipe's own 128 attempts sent at once, the local test finished in 41 s with 100 connections and 36 s with 512, one run each,
+and it has not been measured on Looper.
+
 **Limits:** two runs an arm, one rate, 15 s of arrivals, so no steady state. The recipe sets the same limits through
-`ServiceClient.Runtime`, which has not yet run against Looper; the first training run will exercise it.
+`ServiceClient.Runtime`. The training runs since then used it and worked.

@@ -10,7 +10,7 @@ as wrong, as the recipe does.
 | 2,048 (recipe default) | 28 | 13 | 8 | 176 | 8 |
 | 3,072 | 25 | 13 | 8 | 129 | 8 |
 | 4,096 | 21 | 16 | 5 | 129 | 10 |
-| 6,144 | 0 | 21 | 0 | 129 | 13 |
+| 6,144 (the sampling limit) | 17 | 21 | 0 | 129 | 13 |
 
 Median length 3,561 tokens; 17 of 48 reached 6,144. 35 of 48 first answers called the tool.
 
