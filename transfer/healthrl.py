@@ -333,11 +333,17 @@ async def answer(service, meter, arm, checkpoint):
 
 
 async def grade(service, meter, arm, model):
-    """One grader's verdicts on one arm's answers, by the cookbook's HealthBench judge."""
+    """One grader's verdicts on one arm's answers, by the cookbook's HealthBench judge.
+
+    Each conversation is written as it is graded, so a lost session costs only what was in flight.
+    """
     from looper_cookbook.verifiers.llm_judge.health_eval import HealthEvalJudge
 
     out = OUT / f"health_grades_{arm}_{model.split('/')[-1]}.jsonl"
     refuse_to_overwrite(out)
+    partial_out = out.with_suffix(".partial")
+    done = partial_out.read_text().splitlines() if partial_out.exists() else []
+    done = {row["id"]: row for row in map(json.loads, done)}
     written = {row["id"]: row for row in map(json.loads, (ANSWERS / f"{arm}.jsonl").open())}
     rows = held_out()
     async with sampling(service, model) as sampler:
@@ -353,7 +359,7 @@ async def grade(service, meter, arm, model):
                 verdicts = await asyncio.gather(
                     *(judge._judge.ask(q, judge.read) for q in judge.questions(said))
                 )
-            return dict(
+            done[row["prompt_id"]] = graded_row = dict(
                 id=row["prompt_id"],
                 arm=arm,
                 grader=model,
@@ -362,9 +368,13 @@ async def grade(service, meter, arm, model):
                 met=verdicts,
                 tokens=answer["tokens"],
             )
+            with partial_out.open("a") as f:
+                f.write(json.dumps(graded_row) + "\n")
 
-        graded = await asyncio.gather(*(one(row) for row in rows))
+        await asyncio.gather(*(one(row) for row in rows if row["prompt_id"] not in done))
+    graded = [done[row["prompt_id"]] for row in rows]
     out.write_text("".join(json.dumps(row) + "\n" for row in graded))
+    partial_out.unlink()
     await meter.settle()
     print(arm, model, f"score {summary(graded)['score']:.1f}", dict(meter.tokens), flush=True)
 
