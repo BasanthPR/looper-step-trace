@@ -65,12 +65,13 @@ Answers grew from 825 to 984 tokens on average.
 
 ## Cost, and what went wrong
 
-About $21 on the bill: roughly $9 to train, $10 to score and $2 to check the graders. At the training rate I measured, the recipe's own 500 steps at 32
-prompts would cost roughly $290 with the judge on Looper. That is a straight-line estimate, not a run.
+About $22 on the bill: roughly $9 to train, $10 to score, $2 to check the graders and $1 lost to failed attempts. At the training rate I measured, 500 steps
+of 32 prompts, the recipe's default, would cost roughly $290 with the judge on Looper and my shorter answers. That is a straight-line estimate, not a run.
 
-Two early probes died when the judge's sampler was dropped, once it had sat idle and once while other jobs of mine were holding samplers and my
-connection was unsteady. The judge sampler is now opened at the first request and opened again if it is gone, training saves its state every 10 steps,
-and grades are written as they arrive. A rehearsal with made-up verdicts caught a bug in the score table before any paid grading.
+Three early attempts at the 2-step probe died on the judge's sampler. The first found it gone before its first use. The other two were told it was
+stopping, while other jobs of mine were holding samplers and my connection was dropping. I haven't established either cause. The judge sampler is now
+opened at the first request and again if it is gone, which covers the first case; for the other I ran one job at a time, and nothing died after that.
+Training saves its state every 10 steps, though I never had to resume from a real lost session, and grades are written as they arrive. A rehearsal with made-up verdicts caught a bug in the score table before any paid grading.
 
 ## What this doesn't show
 

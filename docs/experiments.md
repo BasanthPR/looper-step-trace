@@ -22,6 +22,7 @@ Every paid run, in order. A forecast is committed before the run it is about, so
 | 16 | Does also valuing the last board make a better reward? | [forecast](../results/transfer/worth_forecast.md) | [2048](../results/transfer/game2048_what_happened.md#my-reward-taught-the-model-not-to-move) | No. The model learned not to move |
 | 17 | Can a model on Looper grade the health recipe? | [forecast](../results/transfer/health_forecast.md) | [health](../results/transfer/health_what_happened.md) | On average yes. Not on factual accuracy |
 | 18 | Does charging for missed moves fix that reward? | [forecast](../results/transfer/fixed_forecast.md) | [2048](../results/transfer/game2048_what_happened.md#the-fix-run) | It stopped the collapse. 3 of 4 forecasts wrong |
+| 19 | Does the health recipe gain with its judge on Looper? | [forecast](../results/transfer/health_rl_forecast.md) | [health](../results/transfer/health_rl_what_happened.md) | Not clearly. The grader moved the score more than the training |
 
 Experiments 12 and 13 came out of a review of the first eleven, and so did the free connection test in `lab/pool_local.py`. Reviews on
 31 December corrected how several results were explained. They changed no raw data.

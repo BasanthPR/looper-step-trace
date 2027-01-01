@@ -126,6 +126,9 @@ I ran them on the other three in Goaly's Recipe Hub.
 - **Health** ([`healthbench`](results/transfer/health_what_happened.md)). It needs graders from outside Goaly, so I asked whether a model on Looper could
   grade instead. On 1,000 physician-graded rubric checks, a 35B agreed with physicians about as well as they agree with each other (macro F1 0.652 and
   0.655). On strict factual accuracy it passed 9% of answers where physicians passed 85%.
+- **Health, trained** ([forecasts and result](results/transfer/health_rl_what_happened.md)). I then ran the recipe's training with its judge on Looper. After
+  60 steps the HealthBench score on 200 held-out conversations rose 1.4 points, within noise. A second grader from another model family scored the same
+  answers 11 points lower than the first, before and after training alike. Here the choice of grader moved the score more than the training did.
 
 ## What broke along the way
 
@@ -152,7 +155,8 @@ I ran them on the other three in Goaly's Recipe Hub.
 2. Find what slows training beside sampling. That needs server timings for the update, the publication and the samples in flight.
 3. Repeat the main run with a third turn and see whether the agent keeps testing its code.
 4. Score the 2048 recipe over whole games at each check, not only its 24 moves. With the fixed reward, the two ranked the trained models differently.
-5. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
+5. Score the health model on about 700 conversations, which is what a 1.4-point gain needs, before training it longer.
+6. Give grading its own queue. [SandWeaver](https://arxiv.org/abs/2612.11230) separates the tool calls an agent waits on from the grading that can wait.
    In my traces grading mattered more as the answers got shorter.
 
 ## How I worked

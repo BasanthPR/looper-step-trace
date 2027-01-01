@@ -105,3 +105,8 @@ the game and includes none of its code.
 nothing and the model stopped moving ([what happened](../results/transfer/game2048_what_happened.md#my-reward-taught-the-model-not-to-move)). A free check
 against a player that does nothing would have caught it before I paid. With 50 points charged for each missed move the model kept moving, but the reward
 did not beat the recipe's: clearly behind at 24 moves, not clearly ahead over whole games. The recipe's stays.
+
+**Health RL, reconsidered.** I had set it aside because its judges are billed by other providers. Its judge client takes any address, so I pointed it at
+models on Looper: one to grade training, and one from another family that only scores. Both had to reach a macro F1 of 0.60 against physicians before any
+training. This keeps the run on Looper credits, at the price of scores that don't compare with HealthBench's published ones
+([what happened](../results/transfer/health_rl_what_happened.md)).
