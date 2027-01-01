@@ -34,6 +34,7 @@ from pathlib import Path
 from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
 from transfer import health
 from transfer.game2048 import Meter
+from transfer.samplers import Reopening
 from transfer.stats import paired
 
 OUT = Path("results/transfer")
@@ -97,40 +98,6 @@ def on_looper(judges):
         return await judges[self.config.model].ask(messages, self.config)
 
     JudgeClient._send = send
-
-
-class Reopening:
-    """A sampler started at the first request, and started again if Looper has dropped it.
-
-    The training recipe takes minutes to start its trainer. A judge's sampler opened before that
-    sat unused and was gone by the first request.
-    """
-
-    def __init__(self, open_one):
-        self.open_one = open_one
-        self.sampler = None
-        self.lock = asyncio.Lock()
-        self.opened = 0
-
-    async def current(self, dropped=None):
-        async with self.lock:
-            if self.sampler is None or self.sampler is dropped:
-                self.sampler = await self.open_one()
-                self.opened += 1
-            return self.sampler
-
-    async def sample(self, prompt, params):
-        from looper_sdk.errors import NotFound
-
-        sampler = await self.current()
-        try:
-            return await sampler.sample(prompt, params=params)
-        except NotFound:
-            return await (await self.current(dropped=sampler)).sample(prompt, params=params)
-
-    async def stop(self):
-        if self.sampler is not None:
-            await self.sampler.stop()
 
 
 async def open_sampler(service, name, model=None):

@@ -17,6 +17,7 @@ the rules are the recipe's own. RECIPE is the path of the clone.
 """
 
 import asyncio
+import contextlib
 import dataclasses
 import json
 import statistics as st
@@ -30,6 +31,7 @@ from pathlib import Path
 from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
 from transfer.players import CAP, FIRST_BOARD, MODEL_BOARDS, merge_share
 from transfer.playouts import CHARGE, BoardWorth
+from transfer.samplers import Reopening
 
 MODEL = "Qwen/Qwen3.5-4B"
 CODE_MODEL = "Qwen/Qwen3.5-9B"
@@ -48,6 +50,7 @@ CODE_SEQ_LEN = 8192  # its checkpoint resumes only at this length; 24 moves take
 STEPS = 40  # of the recipe's 200
 SLOTS = (16, 32, 32, 16)  # the recipe's 16 against one for every game in flight
 STOP_USD = 7.0
+AT_ONCE = 96  # games in flight, under the HTTP client's default of 100 connections
 MOST_MOVES = 2_000
 # Qwen3.5-9B's prices per token, used to estimate every run. The bill later showed the 4B charges
 # more than this for prompt, cached and generated tokens, and about half for training.
@@ -448,8 +451,12 @@ async def compact(service, games, meter, out):
 
     The trained model learned from the full one, so its short arm is also a check that the weights
     hold when the prompt they were trained on changes.
+
+    Each game is written as it ends, and a dropped sampler is opened again, so a run that fails
+    costs only the games in flight. Running it again plays only what is missing.
     """
     from looper_sdk import SamplerConfig
+    from looper_sdk.errors import NotFound, SamplerFailed
 
     runtime, boards = greedy(chat_formatter(MODEL)), games.tasks(BOARDS)
     short = [dataclasses.replace(t, environment=Compact(t.environment)) for t in boards]
@@ -457,34 +464,63 @@ async def compact(service, games, meter, out):
     saved = f"game2048_fixed-{STEPS}-steps"
     assert fixed["after"], "the fixed run has not finished"
     models = dict(untrained=f"base:{MODEL}", trained=saved)
-    found = json.loads(out.read_text())["arms"] if out.exists() else {}
+    partial_out = out.with_suffix(".partial")
+    lines = partial_out.read_text().splitlines() if partial_out.exists() else []
+    done = {(row["arm"], row["seed"]): row for row in map(json.loads, lines)}
+    in_flight = asyncio.Semaphore(AT_ONCE)
 
-    async def arm(name, sampler, form, tasks):
-        own = Meter()
-        played = await play_all(tasks, runtime, sampler, own, whole=True)
-        told(f"{name}, {form}", played)
-        found[f"{name}, {form}"] = dict(played, tokens=dict(own.tokens))
-        meter.tokens.update(own.tokens)
-        save(out, meter, model=MODEL, checkpoint=saved, arms=found)
-
-    async def model(name, checkpoint):
-        left = [
-            (f, t) for f, t in (("full", boards), ("short", short)) if f"{name}, {f}" not in found
-        ]
-        if not left:
+    async def one(arm, sampler, task):
+        key = (arm, task.environment.seed)
+        if key in done:
             return
+        async with in_flight:
+            for tries_left in (2, 1, 0):
+                own = Meter()
+                try:
+                    row = await play(task, runtime, own.watch(sampler), whole=True)
+                    await own.settle()
+                    break
+                except (NotFound, SamplerFailed):
+                    if not tries_left:
+                        raise
+        meter.tokens.update(own.tokens)
+        done[key] = dict(row, arm=arm, tokens=dict(own.tokens))
+        with partial_out.open("a") as f:
+            f.write(json.dumps(done[key]) + "\n")
+
+    for name, checkpoint in models.items():
         config = SamplerConfig(
             checkpoint_name=checkpoint,
             max_seq_len=EPISODE_TOKENS,
-            max_concurrent_sequences=2 * MODEL_BOARDS,
+            max_concurrent_sequences=AT_ONCE,
         )
-        sampler = await service.create_sampling_client(config, timeout_s=1800)
+        sampler = Reopening(partial(service.create_sampling_client, config, timeout_s=1800))
         try:
-            await asyncio.gather(*(arm(name, sampler, *each) for each in left))
+            await asyncio.gather(
+                *(
+                    one(f"{name}, {form}", sampler, task)
+                    for form, tasks in (("full", boards), ("short", short))
+                    for task in tasks
+                )
+            )
         finally:
-            await sampler.stop()
+            with contextlib.suppress(NotFound):
+                await sampler.stop()
 
-    await asyncio.gather(*(model(name, checkpoint) for name, checkpoint in models.items()))
+    found = {}
+    for arm in (f"{name}, {form}" for name in models for form in ("full", "short")):
+        rows = [done[arm, task.environment.seed] for task in boards]
+        tokens = Counter()
+        for row in rows:
+            tokens.update(row["tokens"])
+        found[arm] = dict(rows=rows, tokens=dict(tokens))
+        print(
+            f"{arm}: {len(rows)} boards, {st.fmean(r['score_24'] for r in rows):.1f} at 24 moves, "
+            f"{st.fmean(r['score_end'] for r in rows):,.0f} at the end",
+            flush=True,
+        )
+    save(out, meter, model=MODEL, checkpoint=saved, arms=found)
+    partial_out.unlink()
 
 
 class Scripted:

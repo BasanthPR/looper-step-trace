@@ -12,6 +12,7 @@ from unittest import mock
 import fakes
 
 from transfer import game2048, health, healthrl, players, playouts, translate
+from transfer.samplers import Reopening
 from transfer.stats import paired, verdict
 
 BOARD = [2, 2, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 2]
@@ -387,7 +388,7 @@ class JudgeSamplerThatReopens(unittest.TestCase):
             return made[-1]
 
         async def run():
-            sampler = healthrl.Reopening(open_one)
+            sampler = Reopening(open_one)
             self.assertEqual(made, [])
             self.assertEqual(await sampler.sample("a", None), "a")
             made[0].gone = True
