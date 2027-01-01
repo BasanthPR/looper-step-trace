@@ -7,7 +7,7 @@ class Reopening:
     """A sampler started at the first request, and started again if Looper has dropped it.
 
     A judge's sampler opened while the training recipe was still starting was gone by its first
-    request, and the 2048 test lost one about a minute into a run.
+    request.
     """
 
     def __init__(self, open_one):

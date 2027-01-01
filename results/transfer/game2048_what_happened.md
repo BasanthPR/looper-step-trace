@@ -85,11 +85,40 @@ would make that pay, I don't know.
 
 **I would keep the recipe's reward.** It is ahead at 24 moves, not clearly behind over whole games, refuses far fewer moves, and needs no playouts.
 
+## A shorter board
+
+The recipe sends the whole game history on every move, so each board is paid for again on every move after it, and a board is 109 tokens, mostly decimals and
+fields the prompt never names. I kept the two it does name, `info_state` and `legal_actions`, as whole numbers
+([forecasts](compact_forecast.md), [result](game2048_compact.json)). Same 64 boards, whole games, before and after training. The trained model is the one with
+the fixed reward, which had only seen the long form.
+
+| Model | Board | Whole game | Refused moves a game | Prompt tokens a move | Cost, 64 games |
+|---|---|---|---|---|---|
+| untrained | full | 1,512 | 3.6 | 2,520 | $1.16 |
+| untrained | short | 1,401 | 2.8 | 1,730 | $0.80 |
+| trained | full | 2,132 | 4.2 | 2,544 | $1.56 |
+| trained | short | 2,230 | 2.5 | 1,741 | $1.13 |
+
+| Forecast | What happened | Verdict |
+|---|---|---|
+| Prompt tokens a move fall 25% to 40% | 31%, for both models | Right |
+| Untrained score does not change clearly | -111 (95% -375 to +147) | Right |
+| Trained score does not change clearly | +97 (-306 to +503) | Right |
+| Refused moves do not change clearly | Down 0.8 (0.1 to 1.6) and 1.7 (0.8 to 2.6) a game | Wrong, for the better |
+
+Playing costs 29% less and I found no loss of score. The intervals are wide: a change of 15% either way would not show on 64 boards. The trained model also
+took the biggest merge more often on the short board, 54% against 44%, which I had not forecast; I don't know why. I would use the short board for evaluation
+now. Training on it should save on trained tokens too, but I haven't trained on it.
+
 ## What went wrong along the way
 
 The first run of the recipe's training finished its 40 steps, then its Looper session expired during the final games. My script saved the weights only after
 those games, so they were lost. It now saves them first, and a test holds that order. [The lost run](game2048_train_expired.json) is kept; the numbers
 above are from the repeat. A session expires when a program's heartbeats stop for a minute. I don't know why they stopped.
+
+The shorter-board test took four attempts. The first three lost their session five to seven minutes in, before any arm had been saved; my connection was
+dropping during one of them, and I don't know why the others expired. It now writes each game as it ends, so a rerun plays only what is missing, checked
+offline with faked failures. The fourth attempt also played one model at a time with 96 games in flight, and it finished. It cost $4.67.
 
 ## What this doesn't show
 

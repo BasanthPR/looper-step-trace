@@ -123,6 +123,8 @@ I ran them on the other three in Goaly's Recipe Hub.
   out the discount that the [method I cited](https://arxiv.org/abs/1712.00378) relies on. A charge for each missed move fixed the collapse, checked for free
   first. Whole games then rose to 2,115 against the recipe's 1,892, too small a gap to call, while the 24-move score stayed clearly below the recipe's. I'd
   keep the recipe's reward.
+- **2048 with a shorter board** ([result](results/transfer/game2048_what_happened.md#a-shorter-board)). The recipe resends every earlier board on every move.
+  Dropping the fields its prompt never names cut prompt tokens by 31% and the cost of playing by 29%, with no clear change in score on 64 boards.
 - **Health** ([`healthbench`](results/transfer/health_what_happened.md)). It needs graders from outside Goaly, so I asked whether a model on Looper could
   grade instead. On 1,000 physician-graded rubric checks, a 35B agreed with physicians about as well as they agree with each other (macro F1 0.652 and
   0.655). On strict factual accuracy it passed 9% of answers where physicians passed 85%.
@@ -134,6 +136,8 @@ I ran them on the other three in Goaly's Recipe Hub.
 
 | What happened | What I did |
 |---|---|
+| The grader's sampler was gone from a live session before its first request | Open it at the first request, and again if it is dropped |
+| Three attempts at the shorter-board test lost their session before any result was saved | Save each game as it ends, so a rerun plays only what is missing |
 | A Looper session expired during a 15-minute final test, and weights I had not yet saved were lost | Save the weights before the test, with a check that holds the order |
 | In the first trial 81% of the generated tokens went to groups where every attempt scored the same, which teach GRPO nothing | Screened 300 problems and kept the 93 the base model solves sometimes. The main run wasted 17%, though it differed in other ways as well |
 | Past 100 requests in flight, requests waited up to 16.5 s (p95) just to be accepted | Traced it to the HTTP client's default of [100 connections](https://www.python-httpx.org/advanced/resource-limits/). With 512 it was 2.3 to 3.7 s. This was a separate [load test](results/pool_what_happened.md); the main run never had more than 64 in flight |
