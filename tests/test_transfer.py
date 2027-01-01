@@ -328,6 +328,40 @@ class HealthGraderOnLooper(unittest.TestCase):
         self.assertEqual(said, f"{healthrl.JUDGE}: hi")
 
 
+class JudgeSamplerThatReopens(unittest.TestCase):
+    def test_opens_at_the_first_request_and_again_when_dropped(self):
+        try:
+            from looper_sdk.errors import NotFound
+        except ImportError:
+            self.skipTest("this SDK has no NotFound")
+        made = []
+
+        class Sampler:
+            def __init__(self):
+                self.gone = False
+
+            async def sample(self, prompt, params):
+                if self.gone:
+                    raise NotFound("No sampler")
+                return prompt
+
+        async def open_one():
+            made.append(Sampler())
+            return made[-1]
+
+        async def run():
+            sampler = healthrl.Reopening(open_one)
+            self.assertEqual(made, [])
+            self.assertEqual(await sampler.sample("a", None), "a")
+            made[0].gone = True
+            self.assertEqual(
+                await asyncio.gather(*(sampler.sample(n, None) for n in "bcd")), list("bcd")
+            )
+            return sampler.opened
+
+        self.assertEqual(asyncio.run(run()), 2)
+
+
 class ShorterBoard(unittest.TestCase):
     FULL = json.dumps(
         dict(done=False, reward=None, info_state=[0.0, 2.0] * 8, legal_actions=[0, 3]),

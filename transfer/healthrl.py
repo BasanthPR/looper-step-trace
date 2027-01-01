@@ -28,6 +28,7 @@ import sys
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 
 from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
@@ -98,9 +99,42 @@ def on_looper(judges):
     JudgeClient._send = send
 
 
-@asynccontextmanager
-async def sampling(service, name, model=None):
-    """A sampler of a model, or of a checkpoint by name, stopped on the way out."""
+class Reopening:
+    """A sampler started at the first request, and started again if Looper has dropped it.
+
+    The training recipe takes minutes to start its trainer. A judge's sampler opened before that
+    sat unused and was gone by the first request.
+    """
+
+    def __init__(self, open_one):
+        self.open_one = open_one
+        self.sampler = None
+        self.lock = asyncio.Lock()
+        self.opened = 0
+
+    async def current(self, dropped=None):
+        async with self.lock:
+            if self.sampler is None or self.sampler is dropped:
+                self.sampler = await self.open_one()
+                self.opened += 1
+            return self.sampler
+
+    async def sample(self, prompt, params):
+        from looper_sdk.errors import NotFound
+
+        sampler = await self.current()
+        try:
+            return await sampler.sample(prompt, params=params)
+        except NotFound:
+            return await (await self.current(dropped=sampler)).sample(prompt, params=params)
+
+    async def stop(self):
+        if self.sampler is not None:
+            await self.sampler.stop()
+
+
+async def open_sampler(service, name, model=None):
+    """A sampler of a model, or of a checkpoint by name."""
     from looper_sdk import SamplerConfig
 
     config = SamplerConfig(
@@ -108,7 +142,13 @@ async def sampling(service, name, model=None):
         max_seq_len=SEQ_LEN,
         max_concurrent_sequences=SLOTS,
     )
-    sampler = await service.create_sampling_client(config, timeout_s=1_800)
+    return await service.create_sampling_client(config, timeout_s=1_800)
+
+
+@asynccontextmanager
+async def sampling(service, name, model=None):
+    """``open_sampler``, stopped on the way out."""
+    sampler = await open_sampler(service, name, model)
     try:
         yield sampler
     finally:
@@ -234,11 +274,14 @@ async def train(service, meter, steps):
         )
 
     recipe.show = show
-    async with sampling(service, JUDGE) as sampler:
-        on_looper({JUDGE: Judge(sampler, formatter_for(JUDGE), meter)})
+    sampler = Reopening(partial(open_sampler, service, JUDGE))
+    on_looper({JUDGE: Judge(sampler, formatter_for(JUDGE), meter)})
+    try:
         await recipe.main(args)
         await meter.settle()
-    print("judge tokens", dict(meter.tokens), flush=True)
+    finally:
+        await sampler.stop()
+    print("judge tokens", dict(meter.tokens), "judge samplers opened", sampler.opened, flush=True)
 
 
 def held_out():

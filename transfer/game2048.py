@@ -457,7 +457,7 @@ async def compact(service, games, meter, out):
     saved = f"game2048_fixed-{STEPS}-steps"
     assert fixed["after"], "the fixed run has not finished"
     models = dict(untrained=f"base:{MODEL}", trained=saved)
-    found = {}
+    found = json.loads(out.read_text())["arms"] if out.exists() else {}
 
     async def arm(name, sampler, form, tasks):
         own = Meter()
@@ -468,6 +468,11 @@ async def compact(service, games, meter, out):
         save(out, meter, model=MODEL, checkpoint=saved, arms=found)
 
     async def model(name, checkpoint):
+        left = [
+            (f, t) for f, t in (("full", boards), ("short", short)) if f"{name}, {f}" not in found
+        ]
+        if not left:
+            return
         config = SamplerConfig(
             checkpoint_name=checkpoint,
             max_seq_len=EPISODE_TOKENS,
@@ -475,9 +480,7 @@ async def compact(service, games, meter, out):
         )
         sampler = await service.create_sampling_client(config, timeout_s=1800)
         try:
-            await asyncio.gather(
-                arm(name, sampler, "full", boards), arm(name, sampler, "short", short)
-            )
+            await asyncio.gather(*(arm(name, sampler, *each) for each in left))
         finally:
             await sampler.stop()
 
@@ -549,7 +552,8 @@ async def main(command):
             await rehearse(games, meter)
             return
         out = OUT / f"game2048_{command}.json"
-        refuse_to_overwrite(out)
+        if command != "compact":  # it keeps the arms a lost session had finished
+            refuse_to_overwrite(out)
         require_key()
         async with await connect(f"game2048-{command}") as service:
             await PAID[command](service, games, meter, out)
