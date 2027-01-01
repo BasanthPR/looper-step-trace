@@ -1,0 +1,78 @@
+{
+ "at": "2026-12-31T16:22:16-0800",
+ "judge_tokens": {
+  "prompt": 573858,
+  "cached": 62592,
+  "generated": 37127
+ },
+ "reports": [
+  {
+   "step": 1,
+   "wall_s": 518.4,
+   "checkpoint": "12f75a75-9fd8-43f1-be87-7e9b7add9f9a-step-1",
+   "metrics": {
+    "reward": 0.6646487421393223,
+    "criteria_met": 0.675091958962362,
+    "judge/requests": 1.984375,
+    "judge/retries": 0.0,
+    "judge/http_429": 0.0,
+    "judge/http_5xx": 0.0,
+    "self_talk": 0.015625,
+    "turns": 1.0,
+    "sampled_tokens": 862.484375,
+    "truncated": 0.0,
+    "no_answer": 0.0,
+    "stop/answer": 1.0,
+    "stop/max_turns": 0.0,
+    "stop/max_turn_tokens": 0.0,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 64.0,
+    "groups": 8.0,
+    "groups_trained": 8.0,
+    "length_penalty": 0.0,
+    "length_penalized": 0.0,
+    "policy_lag": 0.0,
+    "policy_lag_max": 0.0,
+    "groups_stale": 0.0,
+    "groups_dropped_tied": 0.0,
+    "time/wait_s": 250.80623879199266,
+    "time/train_s": 82.4510777079995
+   }
+  },
+  {
+   "step": 2,
+   "wall_s": 529.7,
+   "checkpoint": "12f75a75-9fd8-43f1-be87-7e9b7add9f9a-step-2",
+   "metrics": {
+    "reward": 0.44989713572126716,
+    "criteria_met": 0.4810148867709351,
+    "judge/requests": 2.0634920634920637,
+    "judge/retries": 0.1111111111111111,
+    "judge/http_429": 0.0,
+    "judge/http_5xx": 0.0,
+    "self_talk": 0.047619047619047616,
+    "turns": 1.0,
+    "sampled_tokens": 820.515625,
+    "truncated": 0.015625,
+    "no_answer": 0.0,
+    "stop/answer": 0.984375,
+    "stop/max_turns": 0.0,
+    "stop/max_turn_tokens": 0.015625,
+    "stop/max_episode_tokens": 0.0,
+    "stop/no_answer": 0.0,
+    "episodes": 64.0,
+    "groups": 8.0,
+    "groups_trained": 8.0,
+    "length_penalty": -0.011443823313782991,
+    "length_penalized": 0.046875,
+    "policy_lag": 1.0,
+    "policy_lag_max": 1.0,
+    "groups_stale": 0.0,
+    "groups_dropped_tied": 0.0,
+    "time/wait_s": 0.002071916009299457,
+    "time/train_s": 11.269453500004602
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@ Runs in the recipe's environment. RECIPE is the path of the clone.
     uv run --project $RECIPE python -m transfer.healthrl validate training    is this grader any good?
     uv run --project $RECIPE python -m transfer.healthrl validate scoring
     uv run --project $RECIPE python -m transfer.healthrl train 2     a probe of 2 steps
-    uv run --project $RECIPE python -m transfer.healthrl train 60
+    uv run --project $RECIPE python -m transfer.healthrl train 60 [SAVE]    SAVE continues a run
     uv run --project $RECIPE python -m transfer.healthrl answers NAME=CHECKPOINT ...
     uv run --project $RECIPE python -m transfer.healthrl grade ARM GRADER
     uv run --project $RECIPE python -m transfer.healthrl score       free
@@ -229,11 +229,15 @@ async def validate(service, meter, which, limit=None):
     )
 
 
-async def train(service, meter, steps):
-    """The cookbook's health recipe, with its judge on Looper."""
+async def train(service, meter, steps, resume=None):
+    """The cookbook's health recipe, with its judge on Looper.
+
+    The state is saved every 10 steps. If a session is lost, pass the last save's name as
+    ``resume`` and the run continues from it.
+    """
     from looper_cookbook.recipes.health_rl import train as recipe
 
-    out = OUT / f"health_train_{steps}.json"
+    out = OUT / f"health_train_{steps}{'_resumed' if resume else ''}.json"
     refuse_to_overwrite(out)
     args = recipe.parse(
         [
@@ -253,8 +257,9 @@ async def train(service, meter, steps):
             "--max-policy-lag", str(LAG),
             "--concurrency", str(SLOTS),
             "--steps", str(steps),
-            "--save-every", str(max(1, steps // 2)),
+            "--save-every", str(min(10, steps)),
             "--checkpoint", f"health-looper-judge-{steps}",
+            *(["--resume-from", resume] if resume else []),
         ]
     )  # fmt: skip
     reports, began, shown = [], time.monotonic(), recipe.show
@@ -437,7 +442,7 @@ async def main(command, rest):
         if command == "validate":
             await validate(service, meter, rest[0], *map(int, rest[1:]))
         elif command == "train":
-            await train(service, meter, int(rest[0]))
+            await train(service, meter, int(rest[0]), *rest[1:])
         elif command == "answers":
             for arm in rest:
                 name, _, saved = arm.partition("=")
