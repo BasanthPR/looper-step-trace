@@ -394,10 +394,11 @@ def score():
             s, change = summary(list(rows.values())), ""
             if base and arm != "untrained":
                 ids = sorted(rows)
-                mean, low, high = paired(
+                p = paired(
                     [100 * base[i]["score"] for i in ids], [100 * rows[i]["score"] for i in ids]
                 )
-                change = f"{mean:+.1f} ({low:+.1f} to {high:+.1f})"
+                low, high = p["interval_95"]
+                change = f"{p['change']:+.1f} ({low:+.1f} to {high:+.1f})"
             print(
                 f"| {grader.split('/')[-1]} | {arm} | {s['score']:.1f} | {change} "
                 f"| {s['positive']:.0f}% | {s['penalties']:.0f}% | {s['tokens']:.0f} |"

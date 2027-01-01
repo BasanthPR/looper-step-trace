@@ -328,6 +328,43 @@ class HealthGraderOnLooper(unittest.TestCase):
         self.assertEqual(said, f"{healthrl.JUDGE}: hi")
 
 
+class HealthScoreTable(unittest.TestCase):
+    def test_compares_each_arm_with_the_untrained_one_under_each_grader(self):
+        def rows(arm, scores, tokens):
+            return "".join(
+                json.dumps(
+                    dict(
+                        id=i,
+                        arm=arm,
+                        grader="maker/grader",
+                        score=score,
+                        points=[5, -2],
+                        met=[True, False],
+                        tokens=tokens + 10 * i,
+                    )
+                )
+                + "\n"
+                for i, score in enumerate(scores)
+            )
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            mock.patch.object(healthrl, "OUT", Path(folder)),
+        ):
+            (Path(folder) / "health_grades_untrained_grader.jsonl").write_text(
+                rows("untrained", [0.2, 0.4, 0.6], 100)
+            )
+            (Path(folder) / "health_grades_trained_grader.jsonl").write_text(
+                rows("trained", [0.3, 0.5, 0.7], 100)
+            )
+            with mock.patch("builtins.print") as printed:
+                healthrl.score()
+        said = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+        self.assertIn("| grader | untrained | 40.0 |", said)
+        self.assertIn("| grader | trained | 50.0 | +10.0 (+10.0 to +10.0) |", said)
+        self.assertIn("trained, at equal length: +10.0", said)
+
+
 class JudgeSamplerThatReopens(unittest.TestCase):
     def test_opens_at_the_first_request_and_again_when_dropped(self):
         try:
