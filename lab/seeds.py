@@ -25,7 +25,7 @@ from pathlib import Path
 from lab.common import canary_load, chat_formatter, connect, docker_sandbox, now, require_key
 from lab.common import STUCK_S, stop_sampler
 from lab.overlap import TRAIN_FILE, dollars, pace, run_arm
-from lab.recheck import CHUNK, PROBLEMS, ROOM, base_sampler, trained_sampler
+from lab.recheck import CHUNK, PROBLEMS, ROOM, base_sampler, served, trained_sampler
 from step_trace.summarize import PRICE, cut_off
 
 SETUPS = {"in-turns": (0, 2), "overlap": (1, 2), "third": (1, 3)}  # policy lag, turns
@@ -34,6 +34,7 @@ STEPS = 20
 LIMITS = (2048, 16384)
 LAST = 320  # attempts in the last five steps
 STOP_USD = 60.0
+REUSE_S = 15 * 60  # wait for a sampler on the client that trained, before asking for a new one
 UNPRICED_USD = 5.0  # counted for a run whose usage could not be read, about twice the estimate
 OUT = Path("results/seeds")
 
@@ -152,21 +153,25 @@ async def run(session, train_problems, held_out, formatter, sandbox, load, out=O
 
     `session` opens a Looper session. Every piece gets its own, so an expired one costs one piece.
     """
+    from looper_sdk import LooperError
+
     import train
 
     longest = max(episode_tokens(limit, 3) for limit in LIMITS)
+
+    async def score_with(sampler, path, turns):
+        try:
+            async with asyncio.timeout(STUCK_S):
+                found = await benchmark(sampler, turns, held_out, formatter, sandbox, load)
+        finally:
+            await stop_sampler(sampler)
+        keep(path, dict(turns=turns, **found))
 
     async def measured(path, opening, turns):
         if path.exists():
             return
         async with await session() as service:
-            sampler = await opening(service)
-            try:
-                async with asyncio.timeout(STUCK_S):
-                    found = await benchmark(sampler, turns, held_out, formatter, sandbox, load)
-            finally:
-                await stop_sampler(sampler)
-        keep(path, dict(turns=turns, **found))
+            await score_with(await opening(service), path, turns)
 
     for turns in (2, 3):
         model = settings(2048, turns).model
@@ -178,20 +183,35 @@ async def run(session, train_problems, held_out, formatter, sandbox, load, out=O
     for setup, seed in order():
         lag, turns = SETUPS[setup]
         trained = out / f"train-{setup}-{seed}.json"
+        scored = out / f"score-{setup}-{seed}.json"
         if not trained.exists():
             if spent_so_far(out) > STOP_USD:
                 raise SystemExit(f"stopping before {trained.stem}: ${STOP_USD:.0f} is spent")
             args = settings(2048, turns, seed)
             tasks = tasks_for(train_problems, 2048, turns, sandbox)
             tasks = [train.on_demand(task) for task in tasks]
+            trainers = []
             async with await session() as service:
                 made = await run_arm(
-                    service, lag, tasks, formatter, load, args, steps=steps, save=True
+                    service,
+                    lag,
+                    tasks,
+                    formatter,
+                    load,
+                    args,
+                    steps=steps,
+                    save=True,
+                    opened=trainers.append,
                 )
-            keep(trained, dict(setup=setup, seed=seed, usd_at_most=run_dollars(made), **made))
+                keep(trained, dict(setup=setup, seed=seed, usd_at_most=run_dollars(made), **made))
+                try:  # the client that trained already has its GPUs
+                    sampler = await served(trainers[-1], longest, wait_s=REUSE_S)
+                    await score_with(sampler, scored, turns)
+                except (LooperError, TimeoutError) as error:
+                    print(f"scoring from the checkpoint instead: {error!r}", flush=True)
         checkpoint = json.loads(trained.read_text())["checkpoint"]
         await measured(
-            out / f"score-{setup}-{seed}.json",
+            scored,
             lambda s, checkpoint=checkpoint: trained_sampler(s, checkpoint, longest),
             turns,
         )

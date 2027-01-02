@@ -99,11 +99,17 @@ async def trained_sampler(service, checkpoint, longest):
         optimizer=AdamW(learning_rate=train.LEARNING_RATES["lora"]),
     )
     trainer = await service.create_training_client(config, timeout_s=QUEUE_S)
-    trained = await trainer.create_sampling_client(
-        max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=QUEUE_S
+    return await served(trainer, longest)
+
+
+async def served(trainer, longest, wait_s=QUEUE_S):
+    """A sampler that serves the weights a training client holds now."""
+    sampler = await trainer.create_sampling_client(
+        max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=wait_s
     )
-    await (await trainer.publish_weights()).result(timeout_s=600)  # Looper refuses this before a sampler exists
-    return trained
+    # Looper refuses this before a sampler exists.
+    await (await trainer.publish_weights()).result(timeout_s=600)
+    return sampler
 
 
 async def base_sampler(service, model, longest):

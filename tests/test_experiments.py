@@ -94,8 +94,9 @@ class ExperimentTest(unittest.TestCase):
             patch.object(seeds, "STEPS", 3),
         ):
             asyncio.run(seeds.main())
-            Path("results/seeds/score-third-3.json").unlink()
             trained = len(self.service.trainers)
+            self.assertEqual(trained, 9)  # each run is scored on the client that trained it
+            Path("results/seeds/score-third-3.json").unlink()
             asyncio.run(seeds.main())
         self.assertEqual(len(self.service.trainers), trained + 1)  # the one it scores again
         self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
@@ -130,6 +131,26 @@ class ExperimentTest(unittest.TestCase):
             asyncio.run(seeds.main())
         self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
         self.assertEqual(len(asked), 9 + 1)
+
+    def test_a_run_is_scored_from_its_checkpoint_if_its_client_is_gone(self):
+        given = train.arguments
+        small = ["--batch-size", "2", "--group-size", "2"]
+
+        async def save_state(trainer, name):
+            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
+
+        async def gone(trainer, longest, wait_s):
+            raise TimeoutError
+
+        with (
+            patch.object(fakes.Trainer, "save_state", save_state),
+            patch.object(seeds, "served", gone),
+            patch.object(train, "arguments", lambda flags: given([*flags, *small])),
+            patch.object(seeds, "STEPS", 3),
+        ):
+            asyncio.run(seeds.main())
+        self.assertEqual(len(self.service.trainers), 9 + 9)
+        self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
 
     def test_asking_again_gives_up_after_its_last_try(self):
         asked = []

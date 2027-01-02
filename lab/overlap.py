@@ -170,10 +170,13 @@ def keep(made, arms, spent, out=OUT):
     return spent
 
 
-async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=False):
+async def run_arm(
+    service, lag, tasks, formatter, load, args, steps=STEPS, save=False, opened=lambda trainer: None
+):
     """Trains one fresh LoRA for `steps` steps. Step times come from the loop's own reports.
 
-    `save` keeps the final weights as a checkpoint, named in the result.
+    `save` keeps the final weights as a checkpoint, named in the result. `opened` is given the
+    training client, so a benchmark can use it afterwards.
     """
     from looper_cookbook import train_rl_async
     from looper_cookbook.datasets.tasks import TaskDataset
@@ -196,8 +199,11 @@ async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=
         optimizer=optimizer,
     )
     trainer = await service.create_training_client(config, timeout_s=QUEUE_S)
+    opened(trainer)
     sampler = await trainer.create_sampling_client(
-        max_seq_len=args.max_episode_tokens, max_concurrent_sequences=2 * attempts, timeout_s=QUEUE_S
+        max_seq_len=args.max_episode_tokens,
+        max_concurrent_sequences=2 * attempts,
+        timeout_s=QUEUE_S,
     )
     recipe = train.loop_config(args)
     settings = {field.name: getattr(recipe, field.name) for field in dataclasses.fields(recipe)}

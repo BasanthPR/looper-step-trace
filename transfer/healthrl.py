@@ -33,6 +33,7 @@ from pathlib import Path
 
 from lab.common import QUEUE_S, again, chat_formatter, connect, now
 from lab.common import refuse_to_overwrite, require_key, stop_sampler
+from lab.recheck import trained_sampler
 from transfer import health
 from transfer.game2048 import Meter
 from transfer.samplers import Reopening
@@ -106,8 +107,11 @@ async def open_sampler(service, name, model=None):
     """A sampler of a model, or of a checkpoint by name."""
     from looper_sdk import SamplerConfig
 
+    if model:  # the route lab.recheck uses: a standalone sampler of a LoRA waited over 3 hours
+        checkpoint = await service.get_checkpoint_by_name(name)
+        return await trained_sampler(service, checkpoint.id, SEQ_LEN)
     config = SamplerConfig(
-        checkpoint_name=name if model else f"base:{name}",
+        checkpoint_name=f"base:{name}",
         max_seq_len=SEQ_LEN,
         max_concurrent_sequences=SLOTS,
     )
