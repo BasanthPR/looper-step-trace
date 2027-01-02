@@ -31,7 +31,7 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 
-from lab.common import QUEUE_S, chat_formatter, connect, now, refuse_to_overwrite, require_key
+from lab.common import QUEUE_S, chat_formatter, connect, now, refuse_to_overwrite, require_key, stop_sampler
 from transfer import health
 from transfer.game2048 import Meter
 from transfer.samplers import Reopening
@@ -120,7 +120,7 @@ async def sampling(service, name, model=None):
     try:
         yield sampler
     finally:
-        await sampler.stop()
+        await stop_sampler(sampler)
 
 
 def judge_config(model, temperature, max_tokens):
@@ -253,7 +253,7 @@ async def train(service, meter, steps, resume=None):
         await recipe.main(args)
         await meter.settle()
     finally:
-        await sampler.stop()
+        await stop_sampler(sampler)
     print("judge tokens", dict(meter.tokens), "judge samplers opened", sampler.opened, flush=True)
 
 

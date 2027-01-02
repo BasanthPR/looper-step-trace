@@ -106,6 +106,25 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual([len(scores[limit]["rows"]) for limit in ("2048", "16384")], [6, 6])
         seeds.score(draws=100)
 
+    def test_a_sampler_that_will_not_stop_loses_nothing(self):
+        given = train.arguments
+        small = ["--batch-size", "2", "--group-size", "2"]
+
+        async def save_state(trainer, name):
+            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
+
+        async def stop(sampler):
+            raise ConnectionError("no answer to stop")
+
+        with (
+            patch.object(fakes.Trainer, "save_state", save_state),
+            patch.object(fakes.Sampler, "stop", stop),
+            patch.object(train, "arguments", lambda flags: given([*flags, *small])),
+            patch.object(seeds, "STEPS", 3),
+        ):
+            asyncio.run(seeds.main())
+        self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
+
     def recheck(self, report):
         Path("report.json").write_text(json.dumps(report))
         with patch.object(sys, "argv", ["recheck", "report.json", "--limits", "2048"]):

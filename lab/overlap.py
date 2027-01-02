@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from lab.common import QUEUE_S, canary_load, chat_formatter, connect, docker_sandbox, now
-from lab.common import require_key
+from lab.common import require_key, stop_sampler
 from step_trace.summarize import cost
 
 ORDER = (0, 1, 1, 0)
@@ -226,7 +226,7 @@ async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=
     finally:
         usage = asyncio.wait_for(recorder.usage(), 60)
         await asyncio.gather(usage, return_exceptions=True)
-        await sampler.stop()
+        await stop_sampler(sampler)
 
     waits = [s["end"] - s["start"] for s in recorder.spans if s["stage"] == "grade_wait"]
     return dict(

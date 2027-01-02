@@ -21,6 +21,15 @@ def refuse_to_overwrite(*paths):
 QUEUE_S = 3 * 3600
 
 
+async def stop_sampler(sampler):
+    """Stops a sampler whose work is done. A failed stop is reported, not raised: raising here
+    would throw away the results the sampler was used for."""
+    try:
+        await sampler.stop()
+    except Exception as error:
+        print(f"a sampler did not stop: {error!r}", flush=True)
+
+
 async def connect(name, runtime=None):
     """Opens a Looper session. Use as `async with await connect(...) as service`."""
     from looper_sdk import ServiceClient

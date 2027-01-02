@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 from lab.common import canary_load, chat_formatter, connect, docker_sandbox, now, require_key
+from lab.common import stop_sampler
 from lab.overlap import TRAIN_FILE, dollars, pace, run_arm
 from lab.recheck import CHUNK, PROBLEMS, ROOM, base_sampler, trained_sampler
 from step_trace.summarize import PRICE, cut_off
@@ -163,7 +164,7 @@ async def run(session, train_problems, held_out, formatter, sandbox, load, out=O
             try:
                 found = await benchmark(sampler, turns, held_out, formatter, sandbox, load)
             finally:
-                await sampler.stop()
+                await stop_sampler(sampler)
         keep(path, dict(turns=turns, **found))
 
     for turns in (2, 3):

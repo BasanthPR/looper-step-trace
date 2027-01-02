@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from lab.common import canary_load, chat_formatter, connect, docker_sandbox, now
-from lab.common import QUEUE_S, refuse_to_overwrite, require_key
+from lab.common import QUEUE_S, refuse_to_overwrite, require_key, stop_sampler
 from step_trace.summarize import cost, cut_off
 
 LIMITS = (2048, 6144)
@@ -210,7 +210,7 @@ async def main():
                     break
         finally:
             for sampler in models.values():
-                await sampler.stop()
+                await stop_sampler(sampler)
     for limit in given.limits:
         print(json.dumps(compare(rows, limit)))
 
