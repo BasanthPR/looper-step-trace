@@ -241,7 +241,7 @@ async def run_arm(
         if save:
             kept = await again(saved, (LooperError, TimeoutError))
     finally:
-        usage = asyncio.wait_for(recorder.usage(), 60)
+        usage = asyncio.wait_for(recorder.usage(), 300)
         await asyncio.gather(usage, return_exceptions=True)
         await stop_sampler(sampler)
 

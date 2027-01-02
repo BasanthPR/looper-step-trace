@@ -27,6 +27,10 @@ from looper_cookbook.verifiers.base import Verifier
 
 from step_trace.lazy import LazyEnvironment
 
+# The session's heartbeats share the connections these calls use. Asking about 2,000 requests at
+# once starved them, and the session expired.
+USAGE_CALLS = 32
+
 
 class Recorder:
     """Holds one rollout's spans, attempts and token counts.
@@ -79,7 +83,13 @@ class Recorder:
 
         A count that can't be read is reported as unread. It does not stop the run.
         """
-        asked = [op.usage() for op in self.operations if hasattr(op, "usage")]
+        slots = asyncio.Semaphore(USAGE_CALLS)
+
+        async def ask(operation):
+            async with slots:
+                return await operation.usage()
+
+        asked = [ask(op) for op in self.operations if hasattr(op, "usage")]
         answers = await asyncio.gather(*asked, return_exceptions=True)
         read = [u for u in answers if u is not None and not isinstance(u, BaseException)]
         self.tokens = dict(
