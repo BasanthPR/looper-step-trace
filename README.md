@@ -12,7 +12,7 @@ What I found, in short:
   slower with the two running side by side. ([test](results/overlap.md))
 - **The benchmark went from 84 to 111 of 279, and the gain depended on the token limit.** With more room to answer, I could no longer show
   that the trained model was better. ([check](results/long_run/README.md#the-check))
-- **The agent almost stopped calling its testing tool,** from 53% of attempts to 1%, while its score went up.
+- **The agent almost stopped calling its testing tool,** from 53% of attempts in steps 1 to 9 to 1% in steps 16 to 20, while its score went up.
   ([details](results/long_run/README.md#the-model-stopped-using-its-tool))
 
 It is one training run and a four-run speed test, for about $16 of Looper credit. [What it doesn't show](#what-it-doesnt-show) matters as much
@@ -104,8 +104,8 @@ models. I found the paper after seeing the result. Mine is one small case of it,
 ![Share of attempts that called the testing tool at each training step](docs/figures/tool_use.svg)
 
 By the end the agent had almost stopped calling the tool that runs its code. I missed this in my first write-up. The score was going up, and
-my training loop had dropped `turns`, a number the stock recipe prints that would have hinted at it. My first explanation, that the reward had punished the tool all along, was wrong too. In steps 1 to 9 the attempts
-that used the tool scored better than the rest of their groups.
+my training loop had dropped `turns`, a number the stock recipe prints that would have hinted at it. My first explanation, that the
+reward had punished the tool all along, was wrong too. In steps 1 to 9 the attempts that used the tool scored better than the rest of their groups.
 
 I don't know the cause. The two-turn limit is my main suspect, because an attempt that spends its last turn on a tool call can't answer
 afterwards. A run with a third turn would test that. `used_tool` is now printed at every step.

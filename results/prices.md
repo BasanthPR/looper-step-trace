@@ -12,5 +12,5 @@ Read from the Billing page, "Usage this month", after one run of `lab/price_prob
 - The billed token counts equal the counts the SDK's `usage()` returned.
 - The balance moved from $50.00 to $49.98. Each line is charged rounded to the cent.
 - Token lines appeared a few minutes after the run; the client fee appeared first.
-- Not measured yet: training tokens, cached prompt tokens, evaluations.
+- This probe did not cover training or cached prompt tokens. Later bills showed $0.75 and $0.03 per million for the 9B.
 - Same run: the base sampler was ready after 117 s.
