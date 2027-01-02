@@ -19,7 +19,8 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from lab.common import canary_load, chat_formatter, connect, docker_sandbox, now, require_key
+from lab.common import QUEUE_S, canary_load, chat_formatter, connect, docker_sandbox, now
+from lab.common import require_key
 from step_trace.summarize import cost
 
 ORDER = (0, 1, 1, 0)
@@ -194,9 +195,9 @@ async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=
         tokens_per_step=attempts * args.max_episode_tokens,
         optimizer=optimizer,
     )
-    trainer = await service.create_training_client(config, timeout_s=1200)
+    trainer = await service.create_training_client(config, timeout_s=QUEUE_S)
     sampler = await trainer.create_sampling_client(
-        max_seq_len=args.max_episode_tokens, max_concurrent_sequences=2 * attempts, timeout_s=1200
+        max_seq_len=args.max_episode_tokens, max_concurrent_sequences=2 * attempts, timeout_s=QUEUE_S
     )
     recipe = train.loop_config(args)
     settings = {field.name: getattr(recipe, field.name) for field in dataclasses.fields(recipe)}

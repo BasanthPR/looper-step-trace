@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from lab.common import canary_load, chat_formatter, connect, docker_sandbox, now
-from lab.common import refuse_to_overwrite, require_key
+from lab.common import QUEUE_S, refuse_to_overwrite, require_key
 from step_trace.summarize import cost, cut_off
 
 LIMITS = (2048, 6144)
@@ -98,9 +98,9 @@ async def trained_sampler(service, checkpoint, longest):
         tokens_per_step=64 * 8192,
         optimizer=AdamW(learning_rate=train.LEARNING_RATES["lora"]),
     )
-    trainer = await service.create_training_client(config, timeout_s=1200)
+    trainer = await service.create_training_client(config, timeout_s=QUEUE_S)
     trained = await trainer.create_sampling_client(
-        max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=1200
+        max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=QUEUE_S
     )
     await (await trainer.publish_weights()).result()  # Looper refuses this before a sampler exists
     return trained
@@ -113,7 +113,7 @@ async def base_sampler(service, model, longest):
         SamplerConfig(
             checkpoint_name=f"base:{model}", max_seq_len=longest, max_concurrent_sequences=CHUNK
         ),
-        timeout_s=1800,
+        timeout_s=QUEUE_S,
     )
 
 

@@ -31,7 +31,7 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 
-from lab.common import chat_formatter, connect, now, refuse_to_overwrite, require_key
+from lab.common import QUEUE_S, chat_formatter, connect, now, refuse_to_overwrite, require_key
 from transfer import health
 from transfer.game2048 import Meter
 from transfer.samplers import Reopening
@@ -110,7 +110,7 @@ async def open_sampler(service, name, model=None):
         max_seq_len=SEQ_LEN,
         max_concurrent_sequences=SLOTS,
     )
-    return await service.create_sampling_client(config, timeout_s=1_800)
+    return await service.create_sampling_client(config, timeout_s=QUEUE_S)
 
 
 @asynccontextmanager

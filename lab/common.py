@@ -17,6 +17,10 @@ def refuse_to_overwrite(*paths):
             raise SystemExit(f"{path} exists. Move it away before paying for another run.")
 
 
+# A new client can sit in Looper's queue. Giving up and asking again joins the back of it.
+QUEUE_S = 3 * 3600
+
+
 async def connect(name, runtime=None):
     """Opens a Looper session. Use as `async with await connect(...) as service`."""
     from looper_sdk import ServiceClient
