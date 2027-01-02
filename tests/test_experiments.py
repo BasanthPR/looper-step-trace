@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -17,12 +18,12 @@ from looper_cookbook.sandboxes.local import LocalSandbox
 
 import fakes
 import train
-from lab import overlap, recheck, repeat, screen
+from lab import overlap, recheck, repeat, screen, seeds
 
 RIGHT = "```python\nprint(input())\n```"
 WRONG = "```python\nprint('no')\n```"
 CHECKPOINT = "00000000-0000-4000-8000-000000000000"
-MODULES = (overlap, recheck, repeat, screen)
+MODULES = (overlap, recheck, repeat, screen, seeds)
 
 
 def alternating(number, params):
@@ -79,6 +80,31 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual(overlap.compare(arms)["seconds_a_step"].keys(), {0, 1})
         with self.assertRaisesRegex(SystemExit, "Move it away"):
             overlap.main(["run"])
+
+    def test_seeds_trains_and_scores_every_run_and_continues_where_it_stopped(self):
+        given = train.arguments
+        small = ["--batch-size", "2", "--group-size", "2"]
+
+        async def save_state(trainer, name):
+            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
+
+        with (
+            patch.object(fakes.Trainer, "save_state", save_state),
+            patch.object(train, "arguments", lambda flags: given([*flags, *small])),
+            patch.object(seeds, "STEPS", 3),
+        ):
+            asyncio.run(seeds.main())
+            Path("results/seeds/score-third-3.json").unlink()
+            trained = len(self.service.trainers)
+            asyncio.run(seeds.main())
+        self.assertEqual(len(self.service.trainers), trained + 1)  # the one it scores again
+        self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
+        run = self.result("seeds/train-third-3")
+        self.assertEqual((run["lag"], len(run["step_ends"])), (1, 3))
+        self.assertEqual(run["checkpoint"], CHECKPOINT)
+        scores = self.result("seeds/score-third-3")["scores"]
+        self.assertEqual([len(scores[limit]["rows"]) for limit in ("2048", "16384")], [6, 6])
+        seeds.score(draws=100)
 
     def recheck(self, report):
         Path("report.json").write_text(json.dumps(report))

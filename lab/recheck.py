@@ -85,9 +85,9 @@ def arguments():
     return cli.parse_args()
 
 
-async def samplers(service, model, checkpoint, longest):
-    """Samplers for the base model and for the trained checkpoint."""
-    from looper_sdk import AdamW, Lora, SamplerConfig, TrainingConfig
+async def trained_sampler(service, checkpoint, longest):
+    """A sampler that serves a saved LoRA."""
+    from looper_sdk import AdamW, Lora, TrainingConfig
 
     import train
 
@@ -103,13 +103,24 @@ async def samplers(service, model, checkpoint, longest):
         max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=1200
     )
     await (await trainer.publish_weights()).result()  # Looper refuses this before a sampler exists
-    base = await service.create_sampling_client(
+    return trained
+
+
+async def base_sampler(service, model, longest):
+    from looper_sdk import SamplerConfig
+
+    return await service.create_sampling_client(
         SamplerConfig(
             checkpoint_name=f"base:{model}", max_seq_len=longest, max_concurrent_sequences=CHUNK
         ),
         timeout_s=1800,
     )
-    return dict(base=base, trained=trained)
+
+
+async def samplers(service, model, checkpoint, longest):
+    """Samplers for the base model and for the trained checkpoint."""
+    trained = await trained_sampler(service, checkpoint, longest)
+    return dict(base=await base_sampler(service, model, longest), trained=trained)
 
 
 async def main():

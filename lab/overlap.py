@@ -169,8 +169,11 @@ def keep(made, arms, spent, out=OUT):
     return spent
 
 
-async def run_arm(service, lag, tasks, formatter, load, args):
-    """Trains one fresh LoRA for STEPS steps. Step times come from the loop's own reports."""
+async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=False):
+    """Trains one fresh LoRA for `steps` steps. Step times come from the loop's own reports.
+
+    `save` keeps the final weights as a checkpoint, named in the result.
+    """
     from looper_cookbook import train_rl_async
     from looper_cookbook.datasets.tasks import TaskDataset
     from looper_sdk import AdamW, Lora, TrainingConfig
@@ -180,7 +183,7 @@ async def run_arm(service, lag, tasks, formatter, load, args):
 
     attempts = args.batch_size * args.group_size
     recorder = Recorder(args.graders)
-    ends, reports = [], []
+    ends, reports, kept = [], [], {}
     optimizer = AdamW(
         learning_rate=train.LEARNING_RATES["lora"], betas=(0.9, 0.95), max_grad_norm=1.0
     )
@@ -212,8 +215,13 @@ async def run_arm(service, lag, tasks, formatter, load, args):
     try:
         async with load() as slowdowns, lagging(recorder):
             await train_rl_async.train(
-                trainer, sampler, dataset, loop, formatter=formatter, steps=STEPS, on_step=on_step
+                trainer, sampler, dataset, loop, formatter=formatter, steps=steps, on_step=on_step
             )
+        if save:
+            saving = await trainer.save_state(f"{trainer.run_id}-step-{steps}")
+            state = await saving.result(timeout_s=300)
+            await service.wait_checkpoint(state.id, timeout_s=900)
+            kept = dict(checkpoint=state.id)
     finally:
         usage = asyncio.wait_for(recorder.usage(), 60)
         await asyncio.gather(usage, return_exceptions=True)
@@ -222,6 +230,7 @@ async def run_arm(service, lag, tasks, formatter, load, args):
     waits = [s["end"] - s["start"] for s in recorder.spans if s["stage"] == "grade_wait"]
     return dict(
         lag=lag,
+        **kept,
         step_ends=ends,
         reports=reports,
         canary_slowdown=max(slowdowns),
