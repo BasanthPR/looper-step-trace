@@ -1,6 +1,7 @@
 """Setup the paid experiments share. The imports are inside the functions so that the free commands
 do not need the SDK."""
 
+import asyncio
 import json
 import os
 import time
@@ -19,6 +20,23 @@ def refuse_to_overwrite(*paths):
 
 # A new client can sit in Looper's queue. Giving up and asking again joins the back of it.
 QUEUE_S = 3 * 3600
+
+
+# A run or a benchmark takes 10 to 20 minutes once its clients are ready. Past this, it is stuck.
+STUCK_S = 90 * 60
+PAUSE_S = 30
+
+
+async def again(make, wrong, tries=3):
+    """Awaits `make()`, and asks again after one of the errors in `wrong`, up to `tries` times."""
+    for left in reversed(range(tries)):
+        try:
+            return await make()
+        except wrong as error:
+            if not left:
+                raise
+            print(f"trying again after {type(error).__name__}", flush=True)
+            await asyncio.sleep(PAUSE_S)
 
 
 async def stop_sampler(sampler):

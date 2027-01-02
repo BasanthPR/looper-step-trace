@@ -18,7 +18,7 @@ from looper_cookbook.sandboxes.local import LocalSandbox
 
 import fakes
 import train
-from lab import overlap, recheck, repeat, screen, seeds
+from lab import common, overlap, recheck, repeat, screen, seeds
 
 RIGHT = "```python\nprint(input())\n```"
 WRONG = "```python\nprint('no')\n```"
@@ -106,17 +106,22 @@ class ExperimentTest(unittest.TestCase):
         self.assertEqual([len(scores[limit]["rows"]) for limit in ("2048", "16384")], [6, 6])
         seeds.score(draws=100)
 
-    def test_a_sampler_that_will_not_stop_loses_nothing(self):
+    def test_a_failed_save_or_stop_loses_no_finished_run(self):
         given = train.arguments
         small = ["--batch-size", "2", "--group-size", "2"]
-
-        async def save_state(trainer, name):
-            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
 
         async def stop(sampler):
             raise ConnectionError("no answer to stop")
 
+        async def save_state(trainer, name):
+            asked.append(name)
+            if len(asked) == 1:
+                raise TimeoutError
+            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
+
+        asked = []
         with (
+            patch.object(common, "PAUSE_S", 0),
             patch.object(fakes.Trainer, "save_state", save_state),
             patch.object(fakes.Sampler, "stop", stop),
             patch.object(train, "arguments", lambda flags: given([*flags, *small])),
@@ -124,6 +129,18 @@ class ExperimentTest(unittest.TestCase):
         ):
             asyncio.run(seeds.main())
         self.assertEqual(len(list(Path("results/seeds").glob("*.json"))), 2 + 9 + 9)
+        self.assertEqual(len(asked), 9 + 1)
+
+    def test_asking_again_gives_up_after_its_last_try(self):
+        asked = []
+
+        async def refuse():
+            asked.append(1)
+            raise TimeoutError
+
+        with patch.object(common, "PAUSE_S", 0), self.assertRaises(TimeoutError):
+            asyncio.run(common.again(refuse, TimeoutError))
+        self.assertEqual(len(asked), 3)
 
     def recheck(self, report):
         Path("report.json").write_text(json.dumps(report))

@@ -102,7 +102,7 @@ async def trained_sampler(service, checkpoint, longest):
     trained = await trainer.create_sampling_client(
         max_seq_len=longest, max_concurrent_sequences=CHUNK, timeout_s=QUEUE_S
     )
-    await (await trainer.publish_weights()).result()  # Looper refuses this before a sampler exists
+    await (await trainer.publish_weights()).result(timeout_s=600)  # Looper refuses this before a sampler exists
     return trained
 
 

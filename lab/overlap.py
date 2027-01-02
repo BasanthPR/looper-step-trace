@@ -19,8 +19,8 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from lab.common import QUEUE_S, canary_load, chat_formatter, connect, docker_sandbox, now
-from lab.common import require_key, stop_sampler
+from lab.common import QUEUE_S, STUCK_S, again, canary_load, chat_formatter, connect
+from lab.common import docker_sandbox, now, require_key, stop_sampler
 from step_trace.summarize import cost
 
 ORDER = (0, 1, 1, 0)
@@ -177,7 +177,7 @@ async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=
     """
     from looper_cookbook import train_rl_async
     from looper_cookbook.datasets.tasks import TaskDataset
-    from looper_sdk import AdamW, Lora, TrainingConfig
+    from looper_sdk import AdamW, LooperError, Lora, TrainingConfig
 
     import train
     from step_trace.record import Recorder, Traced, lagging
@@ -215,14 +215,25 @@ async def run_arm(service, lag, tasks, formatter, load, args, steps=STEPS, save=
 
     try:
         async with load() as slowdowns, lagging(recorder):
-            await train_rl_async.train(
-                trainer, sampler, dataset, loop, formatter=formatter, steps=steps, on_step=on_step
-            )
-        if save:
+            async with asyncio.timeout(STUCK_S):
+                await train_rl_async.train(
+                    trainer,
+                    sampler,
+                    dataset,
+                    loop,
+                    formatter=formatter,
+                    steps=steps,
+                    on_step=on_step,
+                )
+
+        async def saved():
             saving = await trainer.save_state(f"{trainer.run_id}-step-{steps}")
-            state = await saving.result(timeout_s=300)
-            await service.wait_checkpoint(state.id, timeout_s=900)
-            kept = dict(checkpoint=state.id)
+            state = await saving.result(timeout_s=600)
+            await service.wait_checkpoint(state.id, timeout_s=1800)
+            return dict(checkpoint=state.id)
+
+        if save:
+            kept = await again(saved, (LooperError, TimeoutError))
     finally:
         usage = asyncio.wait_for(recorder.usage(), 60)
         await asyncio.gather(usage, return_exceptions=True)

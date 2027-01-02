@@ -31,7 +31,8 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 
-from lab.common import QUEUE_S, chat_formatter, connect, now, refuse_to_overwrite, require_key, stop_sampler
+from lab.common import QUEUE_S, again, chat_formatter, connect, now
+from lab.common import refuse_to_overwrite, require_key, stop_sampler
 from transfer import health
 from transfer.game2048 import Meter
 from transfer.samplers import Reopening
@@ -313,6 +314,7 @@ async def grade(service, meter, arm, model, more=False):
 
     Each conversation is written as it is graded, so a lost session costs only what was in flight.
     """
+    from looper_cookbook.verifiers.llm_judge.base import JudgeError
     from looper_cookbook.verifiers.llm_judge.health_eval import HealthEvalJudge
 
     tail = "_more" if more else ""
@@ -334,7 +336,10 @@ async def grade(service, meter, arm, model, more=False):
             said = [*row["prompt"], {"role": "assistant", "content": answer["reply"]}]
             async with slots:
                 verdicts = await asyncio.gather(
-                    *(judge._judge.ask(q, judge.read) for q in judge.questions(said))
+                    *(
+                        again(lambda q=q: judge._judge.ask(q, judge.read), JudgeError)
+                        for q in judge.questions(said)
+                    )
                 )
             done[row["prompt_id"]] = graded_row = dict(
                 id=row["prompt_id"],
