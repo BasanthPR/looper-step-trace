@@ -33,6 +33,7 @@ STEPS = 20
 LIMITS = (2048, 16384)
 LAST = 320  # attempts in the last five steps
 STOP_USD = 60.0
+UNPRICED_USD = 5.0  # counted for a run whose usage could not be read, about twice the estimate
 OUT = Path("results/seeds")
 
 
@@ -124,6 +125,15 @@ async def benchmark(sampler, turns, held_out, formatter, sandbox, load):
     )
 
 
+def run_dollars(made):
+    """A training run's cost. A finished run is kept even if Looper did not report its usage."""
+    try:
+        return dollars(made)
+    except SystemExit as unread:
+        print(unread, flush=True)
+        return UNPRICED_USD
+
+
 def spent_so_far(out):
     return sum(json.loads(path.read_text())["usd_at_most"] for path in out.glob("*.json"))
 
@@ -176,7 +186,7 @@ async def run(session, train_problems, held_out, formatter, sandbox, load, out=O
                 made = await run_arm(
                     service, lag, tasks, formatter, load, args, steps=steps, save=True
                 )
-            keep(trained, dict(setup=setup, seed=seed, usd_at_most=dollars(made), **made))
+            keep(trained, dict(setup=setup, seed=seed, usd_at_most=run_dollars(made), **made))
         checkpoint = json.loads(trained.read_text())["checkpoint"]
         await measured(
             out / f"score-{setup}-{seed}.json",

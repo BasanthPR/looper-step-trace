@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 
 from lab import seeds
@@ -29,6 +31,13 @@ class SeedsTest(unittest.TestCase):
         self.assertEqual(change, 0)
         self.assertLess(low, -20)
         self.assertGreater(high, 20)
+
+    def test_a_run_with_unread_usage_is_kept_at_a_high_price(self):
+        unread = dict(prompt=1, generated=1, cached=0, requests=2, unread=1)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(seeds.run_dollars(dict(tokens=unread)), seeds.UNPRICED_USD)
+        read = dict(prompt=1_000_000, generated=0, cached=0, requests=2, unread=0)
+        self.assertAlmostEqual(seeds.run_dollars(dict(tokens=read)), 0.15 + 0.75)
 
 
 if __name__ == "__main__":
