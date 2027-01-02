@@ -413,3 +413,60 @@ def table(title, graded):
                     [rows[i]["tokens"] - base[i]["tokens"] for i in ids],
                 )
                 print(f"  {arm}, at equal length: {gain:+.1f} ({low:+.1f} to {high:+.1f})")
+
+
+def intercept(gains, longer):
+    """The gain where the answer's length did not change: the constant of a straight-line fit."""
+    mx, my = st.fmean(longer), st.fmean(gains)
+    spread = sum((x - mx) ** 2 for x in longer)
+    slope = sum((x - mx) * (y - my) for x, y in zip(longer, gains)) / spread if spread else 0.0
+    return my - slope * mx
+
+
+def at_equal_length(gains, longer, draws=2_000, seed=0):
+    """The length-controlled gain and its 95% bootstrap interval (after Dubois et al., 2024).
+
+    Longer answers meet more rubric lines by chance, so the change in score is fitted against the
+    change in length. It is a correction on observed lengths, not an experiment on them.
+    """
+    rng, n = random.Random(seed), len(gains)
+    seen = sorted(
+        intercept([gains[i] for i in drawn], [longer[i] for i in drawn])
+        for drawn in (rng.choices(range(n), k=n) for _ in range(draws))
+    )
+    return intercept(gains, longer), seen[int(0.025 * draws)], seen[int(0.975 * draws) - 1]
+
+
+async def main(command, rest):
+    meter, asked = Meter(), rest
+    more = rest[-1:] == ["more"]
+    rest = rest[:-1] if more else rest
+    require_key()
+    random.seed(0)
+    async with await connect(f"health-{command}") as service:
+        if command == "validate":
+            await validate(service, meter, rest[0], *map(int, rest[1:]))
+        elif command == "train":
+            await train(service, meter, int(rest[0]), *rest[1:])
+        elif command == "answers":
+            for arm in rest:
+                name, _, saved = arm.partition("=")
+                await answer(service, meter, name, saved or None, more)
+        else:
+            await grade(
+                service, meter, rest[0], {g.split("/")[-1]: g for g in GRADERS}[rest[1]], more
+            )
+        await meter.settle()
+    with (OUT / "health_rl_tokens.jsonl").open("a") as f:
+        f.write(json.dumps(dict(at=now(), command=[command, *asked], tokens=meter.tokens)) + "\n")
+    print(command, dict(meter.tokens))
+
+
+if __name__ == "__main__":
+    command, rest = sys.argv[1] if sys.argv[1:] else None, sys.argv[2:]
+    if command == "score":
+        score()
+    elif command in ("validate", "train", "answers", "grade"):
+        asyncio.run(main(command, rest))
+    else:
+        raise SystemExit(__doc__)
