@@ -174,6 +174,7 @@ class Service:
         self.new_sampler = new_sampler
         self.waited = []
         self.trainers = []
+        self.trained_len = {}  # by checkpoint; Looper loads one only at the length it trained with
 
     async def __aenter__(self):
         return self
@@ -182,7 +183,11 @@ class Service:
         pass
 
     async def create_training_client(self, config, timeout_s):
+        trained_len = self.trained_len.get(config.init_checkpoint_id, config.max_seq_len)
+        if config.max_seq_len != trained_len:
+            raise ValueError(f"trained with {trained_len}, resumed with {config.max_seq_len}")
         self.trainers.append(Trainer(self.new_sampler()))
+        self.trainers[-1].config = config
         return self.trainers[-1]
 
     async def create_sampling_client(self, config, timeout_s):

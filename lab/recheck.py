@@ -85,8 +85,8 @@ def arguments():
     return cli.parse_args()
 
 
-async def trained_sampler(service, checkpoint, longest):
-    """A sampler that serves a saved LoRA."""
+async def trained_sampler(service, checkpoint, longest, trained_len=8192):
+    """A sampler that serves a saved LoRA. Looper loads it only at the length it was trained with."""
     from looper_sdk import AdamW, Lora, TrainingConfig
 
     import train
@@ -94,8 +94,8 @@ async def trained_sampler(service, checkpoint, longest):
     config = TrainingConfig(
         init_checkpoint_id=checkpoint,
         kind=Lora(rank=32),
-        max_seq_len=8192,
-        tokens_per_step=64 * 8192,
+        max_seq_len=trained_len,
+        tokens_per_step=64 * trained_len,
         optimizer=AdamW(learning_rate=train.LEARNING_RATES["lora"]),
     )
     trainer = await service.create_training_client(config, timeout_s=QUEUE_S)

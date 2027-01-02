@@ -11,6 +11,7 @@ import sys
 import tempfile
 import types
 import unittest
+import uuid
 from pathlib import Path
 from unittest.mock import patch
 
@@ -137,7 +138,9 @@ class ExperimentTest(unittest.TestCase):
         small = ["--batch-size", "2", "--group-size", "2"]
 
         async def save_state(trainer, name):
-            return fakes.Done(types.SimpleNamespace(id=CHECKPOINT))
+            checkpoint = str(uuid.uuid4())
+            self.service.trained_len[checkpoint] = trainer.config.max_seq_len
+            return fakes.Done(types.SimpleNamespace(id=checkpoint))
 
         async def gone(trainer, longest, wait_s):
             raise TimeoutError

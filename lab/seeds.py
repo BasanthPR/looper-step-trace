@@ -212,7 +212,9 @@ async def run(session, train_problems, held_out, formatter, sandbox, load, out=O
         checkpoint = json.loads(trained.read_text())["checkpoint"]
         await measured(
             scored,
-            lambda s, checkpoint=checkpoint: trained_sampler(s, checkpoint, longest),
+            lambda s, checkpoint=checkpoint, turns=turns: trained_sampler(
+                s, checkpoint, longest, episode_tokens(2048, turns)
+            ),
             turns,
         )
 

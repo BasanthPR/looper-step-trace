@@ -109,7 +109,7 @@ async def open_sampler(service, name, model=None):
 
     if model:  # the route lab.recheck uses: a standalone sampler of a LoRA waited over 3 hours
         checkpoint = await service.get_checkpoint_by_name(name)
-        return await trained_sampler(service, checkpoint.id, SEQ_LEN)
+        return await trained_sampler(service, checkpoint.id, SEQ_LEN, EPISODE_TOKENS)
     config = SamplerConfig(
         checkpoint_name=f"base:{name}",
         max_seq_len=SEQ_LEN,
