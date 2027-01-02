@@ -15,7 +15,7 @@ Runs in the recipe's environment. RECIPE is the path of the clone.
     uv run --project $RECIPE python -m transfer.healthrl grade ARM GRADER
     uv run --project $RECIPE python -m transfer.healthrl score       free
 
-All but `score` need LOOPER_API_KEY.
+`answers` and `grade` take a last word, `more`, for 800 further conversations. All but `score` need LOOPER_API_KEY.
 """
 
 import asyncio
@@ -50,6 +50,7 @@ BATCH, GROUP, LAG = 8, 8, 2
 ANSWER_TOKENS, EPISODE_TOKENS = 2_048, 6_144
 PENALTY_BUFFER = ANSWER_TOKENS // 3  # the recipe's is a third of its limit
 CONVERSATIONS = 200  # held out, drawn by the recipe's own healthbench.sample
+MORE = 800  # drawn later, because 200 could not settle a change of 1.4 points
 SLOTS, SEQ_LEN = 192, 16_384
 
 
@@ -256,20 +257,28 @@ async def train(service, meter, steps, resume=None):
     print("judge tokens", dict(meter.tokens), "judge samplers opened", sampler.opened, flush=True)
 
 
-def held_out():
-    """The conversations scored, none of them trained on: the recipe's own sample."""
+def held_out(more=False):
+    """The conversations scored, none of them trained on: the recipe's own sample.
+
+    `more` gives a second sample, drawn the same way from the conversations the first left out.
+    """
     from looper_cookbook.recipes.health_rl import healthbench
 
-    return healthbench.sample(healthbench.conversations(), CONVERSATIONS)
+    everything = healthbench.conversations()
+    first = healthbench.sample(everything, CONVERSATIONS)
+    if not more:
+        return first
+    used = {row["prompt_id"] for row in first}
+    return healthbench.sample([r for r in everything if r["prompt_id"] not in used], MORE)
 
 
-async def answer(service, meter, arm, checkpoint):
+async def answer(service, meter, arm, checkpoint, more=False):
     """One arm's answer to each held-out conversation, kept outside the repo."""
     from looper_sdk import SamplingParams
 
-    formatter, rows = chat_formatter(MODEL), held_out()
+    formatter, rows = chat_formatter(MODEL), held_out(more)
     ANSWERS.mkdir(parents=True, exist_ok=True)
-    out = ANSWERS / f"{arm}.jsonl"
+    out = ANSWERS / f"{arm}{'_more' if more else ''}.jsonl"
     refuse_to_overwrite(out)
     params = SamplingParams(
         max_tokens=ANSWER_TOKENS,
@@ -299,20 +308,21 @@ async def answer(service, meter, arm, checkpoint):
     print(arm, len(written), "answers,", round(st.fmean(r["tokens"] for r in written)), "tokens")
 
 
-async def grade(service, meter, arm, model):
+async def grade(service, meter, arm, model, more=False):
     """One grader's verdicts on one arm's answers, by the cookbook's HealthBench judge.
 
     Each conversation is written as it is graded, so a lost session costs only what was in flight.
     """
     from looper_cookbook.verifiers.llm_judge.health_eval import HealthEvalJudge
 
-    out = OUT / f"health_grades_{arm}_{model.split('/')[-1]}.jsonl"
+    tail = "_more" if more else ""
+    out = OUT / f"health_grades_{arm}_{model.split('/')[-1]}{tail}.jsonl"
     refuse_to_overwrite(out)
     partial_out = out.with_suffix(".partial")
     done = partial_out.read_text().splitlines() if partial_out.exists() else []
     done = {row["id"]: row for row in map(json.loads, done)}
-    written = {row["id"]: row for row in map(json.loads, (ANSWERS / f"{arm}.jsonl").open())}
-    rows = held_out()
+    written = {row["id"]: row for row in map(json.loads, (ANSWERS / f"{arm}{tail}.jsonl").open())}
+    rows = held_out(more)
     async with sampling(service, model) as sampler:
         on_looper({model: Judge(sampler, formatter_for(model), meter)})
         config, slots = judge_config(model, 0.5, ANSWER_TOKENS), asyncio.Semaphore(SLOTS // 4)
@@ -359,10 +369,25 @@ def summary(rows):
 
 
 def score():
-    arms = defaultdict(dict)
+    """The first 200 conversations, the 800 added later, and all of them together."""
+    read = {True: [], False: []}
     for path in sorted(OUT.glob("health_grades_*.jsonl")):
         rows = [json.loads(line) for line in path.read_text().splitlines()]
-        arms[rows[0]["grader"]][rows[0]["arm"]] = {r["id"]: r for r in rows}
+        read[path.stem.endswith("_more")] += rows
+    for title, rows in (
+        ("first sample", read[False]),
+        ("added later", read[True]),
+        ("together", read[False] + read[True]),
+    ):
+        if rows and (title != "together" or read[True]):
+            table(title, rows)
+
+
+def table(title, graded):
+    arms = defaultdict(lambda: defaultdict(dict))
+    for row in graded:
+        arms[row["grader"]][row["arm"]][row["id"]] = row
+    print(f"{title}\n")
     print("| grader | model | score | change (95%) | positive lines met | penalties met | tokens |")
     print("|---" * 7 + "|")
     for grader, mine in arms.items():
@@ -388,56 +413,3 @@ def score():
                     [rows[i]["tokens"] - base[i]["tokens"] for i in ids],
                 )
                 print(f"  {arm}, at equal length: {gain:+.1f} ({low:+.1f} to {high:+.1f})")
-
-
-def intercept(gains, longer):
-    """The gain where the answer's length did not change: the constant of a straight-line fit."""
-    mx, my = st.fmean(longer), st.fmean(gains)
-    spread = sum((x - mx) ** 2 for x in longer)
-    slope = sum((x - mx) * (y - my) for x, y in zip(longer, gains)) / spread if spread else 0.0
-    return my - slope * mx
-
-
-def at_equal_length(gains, longer, draws=2_000, seed=0):
-    """The length-controlled gain and its 95% bootstrap interval (after Dubois et al., 2024).
-
-    Longer answers meet more rubric lines by chance, so the change in score is fitted against the
-    change in length. It is a correction on observed lengths, not an experiment on them.
-    """
-    rng, n = random.Random(seed), len(gains)
-    seen = sorted(
-        intercept([gains[i] for i in drawn], [longer[i] for i in drawn])
-        for drawn in (rng.choices(range(n), k=n) for _ in range(draws))
-    )
-    return intercept(gains, longer), seen[int(0.025 * draws)], seen[int(0.975 * draws) - 1]
-
-
-async def main(command, rest):
-    meter = Meter()
-    require_key()
-    random.seed(0)
-    async with await connect(f"health-{command}") as service:
-        if command == "validate":
-            await validate(service, meter, rest[0], *map(int, rest[1:]))
-        elif command == "train":
-            await train(service, meter, int(rest[0]), *rest[1:])
-        elif command == "answers":
-            for arm in rest:
-                name, _, saved = arm.partition("=")
-                await answer(service, meter, name, saved or None)
-        else:
-            await grade(service, meter, rest[0], {g.split("/")[-1]: g for g in GRADERS}[rest[1]])
-        await meter.settle()
-    with (OUT / "health_rl_tokens.jsonl").open("a") as f:
-        f.write(json.dumps(dict(at=now(), command=[command, *rest], tokens=meter.tokens)) + "\n")
-    print(command, dict(meter.tokens))
-
-
-if __name__ == "__main__":
-    command, rest = sys.argv[1] if sys.argv[1:] else None, sys.argv[2:]
-    if command == "score":
-        score()
-    elif command in ("validate", "train", "answers", "grade"):
-        asyncio.run(main(command, rest))
-    else:
-        raise SystemExit(__doc__)
